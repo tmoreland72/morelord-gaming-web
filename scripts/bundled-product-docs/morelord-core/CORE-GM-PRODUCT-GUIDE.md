@@ -4,7 +4,7 @@ description: Connect a Foundry VTT world to Morelord Gaming and manage shared pr
 slug: morelord-core
 product: morelord-core
 audience: game-master
-version: 0.9.5
+version: 0.9.6
 foundry: 14
 ---
 
@@ -82,7 +82,7 @@ The tools are listed alphabetically by title, ignoring capitalization and a lead
 
 ## Requirements
 
-- Foundry Virtual Tabletop 13 or later, within the installed manifest's supported range. The reviewed manifest records 14.368 as verified; this guide does not establish additional version testing.
+- Foundry Virtual Tabletop 13 or later, within the installed manifest's supported range. The reviewed manifest records 14.371 as verified; this guide does not establish additional version testing.
 - socketlib version 1.1.3 or later.
 - Permission to configure the world as a GM.
 - A Morelord Gaming account for account linking. Locations, reporting preferences, and troubleshooting do not require an account connection.
