@@ -4,7 +4,7 @@ description: Connect a Foundry VTT world to Morelord Gaming and manage shared pr
 slug: morelord-core
 product: morelord-core
 audience: game-master
-version: 0.9.6
+version: 0.9.7
 foundry: 14
 ---
 
@@ -517,3 +517,23 @@ If needed, disconnect and reconnect the world to create a fresh account connecti
 | Get a support report   | Morelord Core module settings  | **Download Troubleshooting File**                               |
 | Open the community     | Morelord Core module settings  | **Join Discord**                                                |
 | Remove the connection  | Morelord Account window        | **Disconnect**                                                  |
+
+
+## Shared confirmations and controls
+
+Morelord tools use Core's confirmation dialog. Closing it has the same effect as **No**. Destructive confirmations, including deleting a shop or Project and clearing a journey, default to **No**. The action occurs only after **Yes**.
+
+Numeric decrement and increment buttons explain when a minimum or maximum has been reached. Each feature retains its own quantities and increments. The **Select Training** and **Select Specialty** windows share Core's search, category filtering, and responsive layout. Selecting a training option applies that one choice; specialty selection retains **Selected**, **Clear all**, **Cancel**, and **Confirm**.
+
+
+### Shared UI API additions
+
+Integration authors can use `MorelordCore.ui.openOptionPicker({choices, selected, single: true, title, onConfirm})` for single selection. Each choice needs `value`, `label`, and `category`; other choice fields are preserved. `onConfirm(choice)` receives the full choice and must succeed before the picker closes. Omitting `single` retains multiple selection and `onConfirm(keys)`.
+
+`MorelordCore.ui.numberControl({name, label, value, min, max, step})` accepts an increment through `step` (default 1). Initialize newly inserted controls once with `MorelordCore.ui.activateNumberControls(root)`. Manually supplied Core stepper markup uses input `min`, `max`, and `step` and buttons with `data-ml-number-step="-1"` and `data-ml-number-step="1"`. An empty maximum is unbounded.
+
+`MorelordCore.inventory.addItems(actor, items, {stackIdentity})` accepts an optional synchronous `(item, sourceUuid) => identity` function for a module-owned material identity. It changes source matching only; type, name, identification, charges, attunement, and container checks still apply. Existing two-argument calls retain source-based matching. Return values remain `{created, updated}`.
+
+## Confirmation and numeric control styling
+
+The development build uses the standard orange primary action for **Yes** in Core confirmations, including destructive confirmations. **No** remains the safe default for destructive actions; closing still cancels. Shared numeric controls support compact width for short values. Journeys uses them for duration and Days fields.
