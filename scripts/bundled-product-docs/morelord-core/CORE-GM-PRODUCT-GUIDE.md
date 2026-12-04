@@ -537,3 +537,64 @@ Integration authors can use `MorelordCore.ui.openOptionPicker({choices, selected
 ## Confirmation and numeric control styling
 
 The development build uses the standard orange primary action for **Yes** in Core confirmations, including destructive confirmations. **No** remains the safe default for destructive actions; closing still cancels. Shared numeric controls support compact width for short values. Journeys uses them for duration and Days fields.
+
+## Integration Health (next update)
+
+Open **Game Settings → Morelord Core → Integration Health → Inspect Integrations** as a GM. The menu is GM-only. Opening runs a read-only inspection of active public Morelord modules: required and optional module dependencies and supported versions, published runtime APIs, Core’s shared API/socket availability, packs excluded by D&D5e Configure Sources, and stored UUID or recognized document-ID references in world settings. Account credentials and token/cache/telemetry settings are excluded. Only active modules in the Morelord Tools catalog are included; unrelated modules are inspected only as declared dependencies or referenced content. It does not scan all world documents or all compendium content.
+
+Findings are grouped by module. **error** indicates a required integration or enabled trigger is unavailable; **warning** indicates a missing association, manual review, or an inspection that could not establish a result; **info** includes successful checks, optional integrations, source restrictions, disabled triggers, and retained history. A source-disabled document is not loaded or labeled broken. Each finding explains what is affected and a repair or review action. Scanning never changes module activation, Configure Sources, settings, permissions, or documents. A separately reviewed and confirmed Fix It action changes only its owning record.
+
+| Field or action | Values and effect |
+| --- | --- |
+| **Show** | **Needs attention** (default) or **All findings**, which shows errors and warnings only. |
+| **Open Document** | When a finding has an affected document, opens its native sheet read-only. It respects Configure Sources and cannot open missing documents. |
+| **Scan Again** | Repeats the inspection; disabled with an explanation while scanning. Source changes refresh an open report. |
+| **Export Report** | Downloads `inspection-report.json` locally. Disabled while scanning. Reports may include private document names, settings paths, and UUIDs; no credentials or account tokens are included. Nothing is uploaded automatically. |
+| **Documentation** | Opens this website guide in a new browser tab. |
+| **Close** | Closes the report and cancels an active scan. |
+
+Long or unreadable records produce explicit incomplete-inspection findings. A clean result covers only the checks actually performed; it does not certify every integration, campaign document, asset, or external service.
+
+### Integration health and shared report APIs
+
+```js
+const report = await MorelordCore.health.scan(); // GM only: {findings, summary}
+await MorelordCore.health.open();
+await MorelordCore.ui.openChatMessage(game.messages.get(messageId));
+```
+
+`openChatMessage` reopens the existing native card at a readable on-screen size above other windows. It respects message visibility, creates no request or result, and changes no document data.
+
+`MorelordCore.ui.openFindingsReport({id, title, description, scan, documentation})` supplies the same shared report UI to independent consumers. `scan({signal, onProgress})` returns `{findings, summary}`; each finding has `group`, `severity` (`error`, `warning`, or `info`), `title`, `detail`, `remedy`, and optional `ownerUuid`. Only GMs may open reports. `signal` cancels work and `onProgress(text)` updates the status line. This UI helper does not register a consumer as a Morelord product.
+
+Dense panels can use Core’s compact label component, `<strong class="ml-section-label">Section title</strong>`, to match body-size section labels without local typography overrides.
+
+### Review and fix missing references (next update)
+
+The scan remains read-only. **Show** defaults to **Needs attention**; **All findings** includes disabled triggers, retained project outcomes, optional integrations, and intentional source exclusions. Harmless shop exclusions and legacy trigger snapshots are suppressed. Findings name affected records and combine duplicate UUID/ID references. **Technical details** expands the original setting paths and identifiers.
+
+| Field or action | Values, default, and effect |
+| --- | --- |
+| **Open Shop** | Selects the affected shop in Marketplace Shop Manager; requires its normal premium access. |
+| **Open Project** | Opens the affected Downtime project for manual review. |
+| **Open Trigger** | Opens Game Master's Triggers tab and scrolls to the named card. |
+| **Open Roll Requests** | Opens Game Master's Roll Requests tab for a remembered Death Save selection. |
+| **Fix It** | Appears only for supported references verified missing; opens **Review Fix** without saving. |
+| **Action** | Defaults to the first applicable choice: **Remove missing token association**, **Clear missing character selection**, or **Disable global trigger**. Character selections may offer **Choose another character**. Triggers also offer **Replace RollTable** and **Delete global trigger definition**; disabled triggers offer replacement or deletion. |
+| **Replacement** | Shown only for replacement actions. Defaults to **Choose a replacement**; selection is required. Characters come from Player Settings; tables are current world RollTables. |
+| **What will change** | Explains the chosen action, data retained, and cross-world effects. |
+| **Continue** | Opens **Confirm Fix**, naming the exact record and replacement. Disabled until required selections are made and while applying. |
+| **Confirm Fix** | Applies only the reviewed change and rescans. The confirmation defaults to **Cancel**. |
+| **Cancel** | In review or confirmation, makes no changes. |
+
+Shop cleanup preserves the profile, stock, inventory settings, Actor, and other links. Remembered-character cleanup preserves other selections, sent requests, results, and roll settings. Global trigger changes save to the shared catalog and world mirror, survive reloads, and affect other worlds using that definition. Deleting a trigger removes its definition only; tables, Actors, counters, and chat results are retained. Projects and recorded outcomes always require manual review, with no automatic project deletion.
+
+Repairs are GM-only, serialized, and executed on the confirming GM's client with explicit acknowledgement. Records and asset availability are rechecked before writing. Changed records, restored assets, disabled sources, and uncheckable references prevent repair; resolve access/loading errors and use **Scan Again**. No bulk cleanup is provided. The separate personal Compendium inspector remains read-only.
+
+For example, remove the broken association in **Shop “Village Supplies”: missing token association** after reviewing its preservation warning. For an unavailable recorded project alternative, use **Open Project** to inspect it rather than deleting the project.
+
+#### Shared repair APIs
+
+Providers expose `api.integrationHealth.describeReference({settingKey,data,path,uuid})` with optional `recordLabel`, `dedupeKey`, `lookupUuid`, `severity`, `ignore`, `openAction`, and a narrowly scoped `repair` target. `prepareRepair(target)` supplies the record label, missing `referenceUuid`, exact `expected` snapshot, choices, optional replacements, and preservation warning. `applyRepair(payload)` revalidates and saves through the owning module; `open(target)` opens native UI. Core provides `health.prepare(reference)`, `health.apply(payload)`, `health.openFinding(reference)`, and `health.requireMissing(uuid)`. Scanning never invokes repair methods.
+
+`ui.openFindingsReport` optionally accepts `defaultFilter`, `prepareRepair`, and `openFinding`. Findings may include `technicalDetails`, `repair: {moduleId,target}`, and `openAction: {moduleId,label,target}`. Independent consumers without those callbacks remain read-only and default to all findings.

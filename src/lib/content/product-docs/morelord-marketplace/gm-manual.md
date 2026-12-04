@@ -523,3 +523,7 @@ Both **Add Item** actions open Core's separate item-picker popup. Search enabled
 Buy and Sell begin with **Shopper and Payer**, with portraits inside Core selectors. Global Transfer uses **Sender and Recipient** above inventory, without a recipient control in the cart. Wishlist uses the previously selected shopper without showing that section. Shops offer Buy and Sell only. All carts use matching Core components. Existing screenshots show the previous layout.
 
 Unpriced source items receive a rarity-based base price: Common 100 gp, Uncommon 400 gp, Rare 4,000 gp, Very Rare 40,000 gp, and Legendary 200,000 gp. Blank/mundane rarity uses Common; artifacts and unknown rarities need an explicit price. Positive source prices and GM custom prices take priority. Normal buy/sell rates apply, and compendium data is unchanged.
+
+## Integration Health shop review (next update)
+
+Core's **Integration Health** names affected shops. **Open Shop** selects the shop in Shop Manager and requires its normal premium access. **Fix It** opens **Review Fix** for a verified missing token association. **Action** defaults to **Remove missing token association**. **What will change** explains that the shop, stock, inventory settings, Actor, and other token links are preserved. **Continue** opens **Confirm Fix**; **Confirm Fix** saves and rescans, while **Cancel** at either stage makes no changes. Changed shops or restored tokens require another scan. Missing entries in inventory exclusions are harmless and omitted. Other unavailable shop content requires manual review.

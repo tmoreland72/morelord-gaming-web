@@ -188,3 +188,7 @@ Project and Session details show history newest first, with timestamps and reada
 - **Project disappeared after cancellation:** enable **Show Completed**.
 
 Projects and Sessions are stored in the world. Back up world data before upgrading. Release preparation includes automated checks and live Foundry verification; the manifest's major-version declaration alone is not evidence that a specific build has been tested.
+
+## Integration Health project review (next update)
+
+Core's **Integration Health** names affected projects. **Open Project** opens the native project detail window for manual review. Missing recorded alternative outcomes and closed-project references appear as informational under **All findings**; duplicate UUID/pack references combine. Unavailable active dependencies require manual review. **Technical details** shows stored paths and identifiers. Projects offer no automatic **Fix It** deletion: restore missing content or review manually, preserving progress, invested resources, and outcomes. Scanning and opening the project do not save changes.
