@@ -515,3 +515,34 @@ If needed, disconnect and reconnect the world to create a fresh account connecti
 | Get a support report   | Morelord Core module settings  | **Download Troubleshooting File**                               |
 | Open the community     | Morelord Core module settings  | **Join Discord**                                                |
 | Remove the connection  | Morelord Account window        | **Disconnect**                                                  |
+
+## Integration Health (next update)
+
+Open **Game Settings → Morelord Core → Integration Health → Inspect Integrations** as a GM. The menu is GM-only. Opening runs a read-only inspection of active public Morelord modules: required and optional module dependencies and supported versions, published runtime APIs, Core’s shared API/socket availability, packs excluded by D&D5e Configure Sources, and stored UUID or recognized document-ID references in world settings. Account credentials and token/cache/telemetry settings are excluded. Only active modules in the Morelord Tools catalog are included; unrelated modules are inspected only as declared dependencies or referenced content. It does not scan all world documents or all compendium content.
+
+Findings are grouped by module. **error** indicates a required integration or reference is unavailable; **warning** indicates an inspection could not establish a result; **info** records successful checks, optional integrations, or intentional source restrictions. A source-disabled document is not loaded or labeled broken. Each finding explains what is affected and a repair or review action. The panel never changes module activation, Configure Sources, settings, permissions, or documents.
+
+| Field or action | Values and effect |
+| --- | --- |
+| **Show** | **All findings** (default) or **Needs attention**, which shows errors and warnings only. |
+| **Open Document** | When a finding has an affected document, opens its native sheet read-only. It respects Configure Sources and cannot open missing documents. |
+| **Scan Again** | Repeats the inspection; disabled with an explanation while scanning. Source changes refresh an open report. |
+| **Export Report** | Downloads `inspection-report.json` locally. Disabled while scanning. Reports may include private document names, settings paths, and UUIDs; no credentials or account tokens are included. Nothing is uploaded automatically. |
+| **Documentation** | Opens this website guide in a new browser tab. |
+| **Close** | Closes the report and cancels an active scan. |
+
+Long or unreadable records produce explicit incomplete-inspection findings. A clean result covers only the checks actually performed; it does not certify every integration, campaign document, asset, or external service.
+
+### Integration health and shared report APIs
+
+```js
+const report = await MorelordCore.health.scan(); // GM only: {findings, summary}
+await MorelordCore.health.open();
+await MorelordCore.ui.openChatMessage(game.messages.get(messageId));
+```
+
+`openChatMessage` reopens the existing native card at a readable on-screen size above other windows. It respects message visibility, creates no request or result, and changes no document data.
+
+`MorelordCore.ui.openFindingsReport({id, title, description, scan, documentation})` supplies the same shared report UI to independent consumers. `scan({signal, onProgress})` returns `{findings, summary}`; each finding has `group`, `severity` (`error`, `warning`, or `info`), `title`, `detail`, `remedy`, and optional `ownerUuid`. Only GMs may open reports. `signal` cancels work and `onProgress(text)` updates the status line. This UI helper does not register a consumer as a Morelord product.
+
+Dense panels can use Core’s compact label component, `<strong class="ml-section-label">Section title</strong>`, to match body-size section labels without local typography overrides.
