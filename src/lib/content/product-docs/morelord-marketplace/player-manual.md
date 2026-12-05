@@ -361,3 +361,9 @@ A vendor may accept only specific items. Its Sell tab then shows only matching i
 Marketplace omits enchantment templates, unresolved variants, and incomplete magic items from normal Buy listings. Your GM can correct an item's Marketplace price and rarity without changing its compendium. Mundane gear can display **Mundane** rather than a magic rarity.
 
 If the GM enables price variance, each shop keeps stable item prices until restocking; searching or refreshing does not reroll them. Manual prices take precedence. Prices are rechecked at checkout and approval: if the quote changed, review the cart or submit a new request. GM override/import controls are not shown to players.
+
+## Equipment choices and ammunition (next update)
+
+In Buy, **Variant** offers **Standard**, **+1**, **+2**, and **+3** where compatible choices are stocked. Medium/heavy armor except Hide may also offer **Adamantine** and **Mithral** as separate alternatives. The preview, price, rarity, wishlist action, and cart follow your choice. Buying grants the native enchanted item. Availability depends on configured sources and shop filters.
+
+Ammunition is priced and traded in **bundles of 20**: quantity 1 buys or sells 20 pieces; quantity 2 means 40. Selling preserves loose leftovers. Resubmit ammunition requests made before bundle support.

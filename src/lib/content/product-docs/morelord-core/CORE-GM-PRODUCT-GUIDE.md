@@ -580,3 +580,9 @@ Providers expose `api.integrationHealth.describeReference({settingKey,data,path,
 Confirmation text scrolls when the window has limited height; **Confirm Fix** and **Cancel** remain fully visible in the fixed footer. This is shared Core confirmation behavior.
 
 Item previews use a separate read-only sheet window, including for GMs reviewing unlocked compendiums. The normal source sheet retains its editing permissions.
+
+### Equipment preparation and compact item rows (next update)
+
+Catalog Review consumes Core's compact item row: a small thumbnail beside the outlined native item-name link opens its read-only preview. Other item rows retain their normal size.
+
+Developer helpers export from `/modules/morelord-core/scripts/services/item-enchantment.js` and `compendium-index.js`. `createEnchantedItem(base, activity, profileId)` validates a local native enchantment profile and compatibility, then returns an unsaved item with native prepared effects. It never writes the base or template. Missing native APIs fail explicitly. Callers must enforce Configure Sources and product restrictions. `getCompendiumIndex(pack, fields)` detaches frozen cached index rows before native expansion; it preserves source documents. Marketplace currently consumes both helpers.
