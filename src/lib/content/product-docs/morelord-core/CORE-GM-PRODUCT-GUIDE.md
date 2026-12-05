@@ -578,3 +578,5 @@ Providers expose `api.integrationHealth.describeReference({settingKey,data,path,
 `ui.openFindingsReport` optionally accepts `defaultFilter`, `prepareRepair`, and `openFinding`. Findings may include `technicalDetails`, `repair: {moduleId,target}`, and `openAction: {moduleId,label,target}`. Independent consumers without those callbacks remain read-only and default to all findings.
 
 Confirmation text scrolls when the window has limited height; **Confirm Fix** and **Cancel** remain fully visible in the fixed footer. This is shared Core confirmation behavior.
+
+Item previews use a separate read-only sheet window, including for GMs reviewing unlocked compendiums. The normal source sheet retains its editing permissions.
