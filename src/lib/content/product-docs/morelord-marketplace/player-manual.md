@@ -78,7 +78,7 @@ If your GM turns on **Enable Locations**, what you can buy and sell depends on t
 
 Your GM may turn on **Enable Locations**. While it is on, buying and selling require a Marketplace at the current place. That place is the location for the scene you are viewing. An active Downtime session with a chosen location uses that location instead. A session set to No Location keeps the scene's location, so a scene associated with Phandalin still counts as Phandalin. **On the Road** applies when that session has no location and the scene you are viewing has none either. On the Road has no Marketplace, so buying and selling are blocked. Your GM creates those places and their Marketplace capabilities in Morelord Core. The setup steps are in Core's [Shared Locations](https://morelordgaming.com/docs/morelord-core#shared-locations) guide.
 
-The Marketplace window names the limit. A place with a Marketplace shows **Location Marketplace** and which tier it trades: Common, Uncommon, Rare, Very Rare, or Legendary. That tier includes every lower rarity. An item with no rarity counts as Common. Artifact is above Legendary.
+The Marketplace window names the limit. A place with a Marketplace shows **Location Marketplace** and which tier it trades: Common, Uncommon, Rare, Very Rare, or Legendary. That tier includes every lower rarity. Mundane gear with no rarity counts as Common for location limits. Incomplete magic items require catalog review rather than being offered as Common. Artifact is above Legendary.
 
 **Buy** lists items of that tier or lower. Higher rarities are left out of the list. The item count, rarity filters, and pages follow the shorter list.
 
@@ -355,3 +355,9 @@ Save desired items to the selected shopper's Wishlist. A wishlist does not reser
 ## Shops with specific purchase lists
 
 A vendor may accept only specific items. Its Sell tab then shows only matching items owned by your selected shopper. Other items cannot be sold to that vendor, even if they belong to the same product category. The GM can change the list; refresh the shop if its configuration changes.
+
+## Corrected catalog entries and stable prices (next update)
+
+Marketplace omits enchantment templates, unresolved variants, and incomplete magic items from normal Buy listings. Your GM can correct an item's Marketplace price and rarity without changing its compendium. Mundane gear can display **Mundane** rather than a magic rarity.
+
+If the GM enables price variance, each shop keeps stable item prices until restocking; searching or refreshing does not reroll them. Manual prices take precedence. Prices are rechecked at checkout and approval: if the quote changed, review the cart or submit a new request. GM override/import controls are not shown to players.
