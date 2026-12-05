@@ -4,7 +4,7 @@ description: Install, configure, and operate Morelord Craftworks acquisition, cr
 slug: morelord-craftworks/gm
 product: morelord-craftworks
 audience: game-master
-version: 0.5.4
+version: 0.5.8
 foundry: 14
 ---
 
@@ -12,7 +12,7 @@ foundry: 14
 
 Morelord Craftworks gives a D&D world a connected system for harvesting creatures, gathering by terrain, generating encounter loot and hoards, managing materials and recipes, and running long-term crafting projects.
 
-This manual applies to Morelord Craftworks 0.5.4, Foundry VTT v14, and D&D.
+This manual applies to Morelord Craftworks 0.5.8, Foundry VTT v14, and D&D.
 
 ## Contents
 
@@ -33,15 +33,15 @@ This manual applies to Morelord Craftworks 0.5.4, Foundry VTT v14, and D&D.
 
 ## Feature access
 
-| Feature                              | Standard | Corresponding premium access |
-| ------------------------------------ | :------: | :--------------------------: |
-| Craftworks Standard materials        |   Yes    |             Yes              |
-| SRD 5.2 content when available       |   Yes    |             Yes              |
-| Materials and Recipes browsers       |   Yes    |             Yes              |
-| Harvest, Gather, Loot, and Hoard     |   Yes    |             Yes              |
-| Recipe planning and progress display |   Yes    |             Yes              |
-| Complete crafting execution          |    No    |             Yes              |
-| Premium content packs                |    No    |             Yes              |
+| Feature | Standard | Corresponding premium access |
+| --- | :---: | :---: |
+| Craftworks Standard materials | Yes | Yes |
+| SRD 5.2 content when available | Yes | Yes |
+| Materials and Recipes browsers | Yes | Yes |
+| Harvest, Gather, Loot, and Hoard | Yes | Yes |
+| Recipe planning and progress display | Yes | Yes |
+| Complete crafting execution | No | Yes |
+| Premium content packs | No | Yes |
 
 Premium access is managed by Morelord Core. A content pack may also depend on official Foundry content installed in the world. Enabling a pack does not grant access to a source product.
 
@@ -51,9 +51,9 @@ Premium access is managed by Morelord Core. A content pack may also depend on of
 
 - Foundry Virtual Tabletop v14
 - D&D
-- Morelord Core 0.9.2 or later. Update Core first, then refresh every connected GM and player client after updating Craftworks so each client registers the current source-availability socket handler. Coin conversion uses Core's currency API, which Core 0.9.1 does not include.
+- Morelord Core 0.9.7 or later. Update Core first, then refresh every connected GM and player client after updating Craftworks so each client registers the current source-availability socket handler. Coin conversion uses Core's currency API, which Core 0.9.1 does not include.
 - SocketLib 1.1.3 or later
-- Morelord Craftworks 0.5.4 or later
+- Morelord Craftworks 0.5.8 or later
 
 ### Install with the manifest
 
@@ -70,13 +70,13 @@ Premium access is managed by Morelord Core. A content pack may also depend on of
 
 ## Open Craftworks
 
-Open **Morelord Tools** on the left side of a scene and select **Morelord Craftworks**. The dashboard groups its tools into three areas:
+Open **Token Controls** on the left side of a scene and select **Morelord Craftworks**. The dashboard groups its tools into three areas:
 
-| Area        | Tools                                                                               |
-| ----------- | ----------------------------------------------------------------------------------- |
-| **Acquire** | Harvest, Gather, Loot, Hoard                                                        |
-| **Craft**   | Materials, Recipes, Craft                                                           |
-| **Tools**   | Magic Item Generator, Potion Generator, Spell Scroll Generator, Spellbook Generator |
+| Area | Tools |
+| --- | --- |
+| **Acquire** | Harvest, Gather, Loot, Hoard |
+| **Craft** | Materials, Recipes, Craft |
+| **Tools** | Magic Item Generator, Potion Generator, Spell Scroll Generator, Spellbook Generator |
 
 Acquisition and generator tools are GM-operated. Players can use the reference and crafting tools available to them and receive interactive Harvest or Gather windows when the GM starts a session.
 
@@ -111,7 +111,7 @@ An active pack can contribute materials, recipes, Harvest and Gather profiles, e
 
 Each content pack card shows the pack name, its access badge, availability, a short description, the rules version, and an **Enabled** or **Disabled** control. Cards for packs that depend on installed modules, such as Drakkenheim, also list those modules and each module's availability. The cards do not list material, recipe, harvest, gathering, loot, or encounter counts.
 
-**Available** on Craftworks Standard, SRD 5.2, and SRD 5.1 means the pack does not need another module. It does not mean the pack is turned on. The **Enabled** or **Disabled** checkbox is the saved world setting. Check the box and use **Save Changes** to turn a pack on. The first time a GM loads Craftworks in a world, Craftworks Standard and SRD 5.2 are saved on. That step does not run again, and it does not change SRD 5.1. SRD 5.1 uses its default of enabled until someone saves the Content Packs section.
+**Available** on Craftworks Standard, SRD 5.2, and SRD 5.1 means the pack does not need another module. It does not mean the pack is turned on. The **Enabled** or **Disabled** label updates immediately when you check or uncheck the box and describes your unsaved selection. Use **Save Changes** to apply it to the world. Closing without saving discards the selection. The first time a GM loads Craftworks in a world, Craftworks Standard and SRD 5.2 are saved on. That step does not run again, and it does not change SRD 5.1. SRD 5.1 uses its default of enabled until someone saves the Content Packs section.
 
 When the same recipe is in more than one enabled book, Craftworks loads that recipe once, from the highest-priority source that has its finished item. Setting and third-party packs such as Drakkenheim win, then the Dungeon Master's Guide, then the Player's Handbook, then SRD 5.2, then SRD 5.1. Disabling a pack lets the next enabled source supply the recipe. The dashboard **Recipes** total counts those unique loaded recipes. A custom recipe created in the world is included in that total.
 
@@ -147,22 +147,22 @@ The selected Group actor becomes the default recipient for supported acquisition
 
 ### Harvesting
 
-| Setting                          | Effect                                                    |
-| -------------------------------- | --------------------------------------------------------- |
-| **DC Modifier**                  | Adjusts every calculated Harvest DC.                      |
-| **Minimum Choices**              | Sets the lower bound for component choices.               |
-| **Maximum Choices**              | Sets the upper bound for component choices.               |
-| **Rare Result Bias (%)**         | Shifts random choices toward rarer components.            |
+| Setting | Effect |
+| --- | --- |
+| **DC Modifier** | Adjusts every calculated Harvest DC. |
+| **Minimum Choices** | Sets the lower bound for component choices. |
+| **Maximum Choices** | Sets the upper bound for component choices. |
+| **Rare Result Bias (%)** | Shifts random choices toward rarer components. |
 | **Natural 20 Grants Two Claims** | Gives a second claim when the active d20 is a natural 20. |
 
 ### Gathering
 
-| Setting                  | Effect                                                |
-| ------------------------ | ----------------------------------------------------- |
-| **Global DC Modifier**   | Adjusts every terrain's Gather DC.                    |
-| **Quantity Multiplier**  | Multiplies awarded material quantities.               |
-| **Rare Result Bias (%)** | Shifts successful results toward rarer materials.     |
-| **Terrain Gather DCs**   | Overrides the source-pack DC for individual terrains. |
+| Setting | Effect |
+| --- | --- |
+| **Global DC Modifier** | Adjusts every terrain's Gather DC. |
+| **Quantity Multiplier** | Multiplies awarded material quantities. |
+| **Rare Result Bias (%)** | Shifts successful results toward rarer materials. |
+| **Terrain Gather DCs** | Overrides the source-pack DC for individual terrains. |
 
 The final Gather DC is the terrain value plus the global modifier.
 
@@ -180,11 +180,11 @@ In **Craft**, clicking a crafted item's image opens that recipe in **Recipes** w
 
 Materials and Recipes use a search field and persistent filter rail. Facets cycle through three states:
 
-| Symbol       | State   | Meaning                                |
-| ------------ | ------- | -------------------------------------- |
-| Empty circle | Any     | This value does not affect the result. |
-| Plus         | Include | Results must match the value.          |
-| Minus        | Exclude | Matching results are removed.          |
+| Symbol | State | Meaning |
+| --- | --- | --- |
+| Empty circle | Any | This value does not affect the result. |
+| Plus | Include | Results must match the value. |
+| Minus | Exclude | Matching results are removed. |
 
 The match total always reflects the complete catalog. Filter rows do not show a count for each option. The browser initially renders up to 300 matching cards to keep very large catalogs responsive.
 
@@ -350,7 +350,7 @@ At least one defeated NPC and one player character must be selected. Each select
 
 ### Monitor checks and claims
 
-Each character sees one creature at a time in the larger right panel and their own reserved components in the left panel. Non-Drakkenheim creatures require one **Roll Harvest Check** each. Success exposes component choices; failure consumes that character’s attempt for that creature. Drakkenheim creatures open directly to component choices without a skill check. Reopening restores the current creature and its recorded outcomes; retrying delivery does not reroll. Before starting, the GM can enable **Skip Skill Checks** in the Skill Checks section to send all included characters directly to component choices, including Drakkenheim harvesting. Skipping does not grant a natural-20 bonus or reset previous attempts. When checks are enabled, the optional natural-20 double-component bonus still applies.
+Each character normally sees one creature at a time in the larger right panel and their own reserved components in the left panel. With both Skill Checks options unchecked, non-Drakkenheim creatures require a separate **Roll Harvest Check**; Drakkenheim creatures open directly to component choices. **One Check for All Creatures** instead requires one initial roll per character against the lowest Harvest DC of the selected creatures before showing the creature walkthrough. Success unlocks components for all creatures; failure shows **Failed to recover any components** with only **Done** available. **Skip Skill Checks** sends all included characters directly to component choices without rolling. Both checkboxes default to unchecked, and selecting either clears the other. Reopening restores the current creature and recorded outcome; retries do not reroll. Skipping does not grant a natural-20 bonus or reset previous attempts. When checks are enabled, the optional natural-20 double-component bonus still applies.
 
 A claim reserves a component but does not add it to inventory. Open Harvest windows synchronize reservations and claimants. Drakkenheim parts are exclusive; standard components can be harvested independently by each character.
 
@@ -573,6 +573,8 @@ If the official Drakkenheim creature or harvesting data cannot be resolved, Craf
 
 ## Troubleshooting
 
+If Hoard or Loot reports **No eligible magic items were found**, check D&D **Configure Sources** and enable a visible Item compendium containing magic items. Special treasure searches those enabled compendiums; world Items are not included. Craftworks 0.5.5 fixes a compendium-index error that could cause this warning even when eligible sources were enabled. After updating, reload Foundry and generate a new result.
+
 When harvesting gives unexpected materials, use Core's **Download Troubleshooting File** before **Sync with Compendiums**, and download a second file afterward. With updated Core and Craftworks, the report includes pack configuration and access, catalog counts, known compendium availability and source filters, sync status, and recent harvest fallback reasons. It contains no creature identities or raw console logs. Recent outcomes reset when that client reloads; reproduce the issue and export from the GM client that performed the harvest.
 
 ### Materials or recipes are missing
@@ -629,6 +631,25 @@ Report reproducible problems at [Morelord Craftworks Issues](https://github.com/
 
 Potion, treasure, recipe, and material workflows accept legacy rarity fields and v6 rarity collections. Where one rarity is needed, the lowest listed rarity is used, matching the system Item getter. Existing items and recipe identifiers do not need a migration.
 
+
 Generator category and school filters keep each checkbox with its label and wrap complete options as the window narrows.
 
 Encounter Stories can open Hoard with a selected starting profile via `game.modules.get("morelord-craftworks").api.openHoard({ profileId: "5-10" })`. Existing calls without options still start at Challenge 0–4; unknown profile IDs use that default. This only opens the normal interface: the GM must generate, review, and award explicitly.
+
+### Harvest skill check options
+
+In the GM Harvest preflight, **Skill Checks** offers two mutually exclusive checkboxes, both unchecked by default:
+
+- **Skip Skill Checks**: characters choose components without rolling. No natural-20 bonus is granted.
+- **One Check for All Creatures**: each character rolls once for the session. The check happens before creature navigation and uses the lowest Harvest DC among the selected creatures. Success unlocks components across all creatures; failure shows **Failed to recover any components** with only **Done** available; the optional natural-20 bonus still applies. The recorded roll survives retries and reopened windows.
+- Leave both unchecked to require a separate check for each non-Drakkenheim creature. Selecting either option clears the other.
+
+Drakkenheim creatures require no separate creature check; the single session check covers all creatures when **One Check for All Creatures** is selected. Characters still use Next, Skip Remaining, and Done to navigate and finish; claims are awarded only when the GM selects Finalize Harvest. Offline characters can be handled through Roll as GM. These choices apply to the Harvest being started and do not change an active session.
+
+### Delerium Search skill choices
+
+Delerium Search opens a character-specific window using the same layout as Gather: character portrait, a Search Check panel with **Arcana**, **Investigation**, and **Survival** skill buttons and signed bonuses, followed by **Decline** and **Close** footer actions. Select a skill to open the native D&D roll dialog, where advantage, disadvantage, and roll adjustments are configured. Cancelling leaves the search pending. **Decline** submits no roll. The GM summary offers **Reopen Search / Roll as GM** for pending characters; it reopens the connected player's window or opens it for the GM when that player is offline. The GM can use the same controls for offline characters, including players who disconnect while a request is pending. Each character resolves only once; search results and awards keep their existing visibility.
+
+## Upcoming Craft plan and Gathering features
+
+The development build adds plan-wide material totals, Marketplace shortage wishes, needed-material reward preferences, and deferred Gathering summaries. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan). These features are not yet in the published release.

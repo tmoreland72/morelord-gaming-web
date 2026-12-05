@@ -4,14 +4,14 @@ description: Install, configure, and run complete expeditions with Morelord Jour
 slug: morelord-journeys/gm-manual
 product: morelord-journeys
 audience: game-master
-version: 0.6.1
+version: 0.6.2
 foundry: 14
 order: 10
 ---
 
 # Morelord Journeys: Game Master Manual
 
-The **Morelord Journeys** button on **Morelord Tools**, and the expedition dashboard, are GM-only. Players follow public progress updates and respond to their characters’ chat roll requests; they cannot create, edit, advance, or clear journeys.
+The **Morelord Journeys** button on **Token Controls**, and the expedition dashboard, are GM-only. Players follow public progress updates and respond to their characters’ chat roll requests; they cannot create, edit, advance, or clear journeys.
 
 ## Requirements
 
@@ -30,9 +30,13 @@ Install the module using this manifest URL:
 
 Enable **Morelord Core** and **Morelord Journeys** in the world. Reload the world after installing or updating so Foundry loads the current module JavaScript and socket services.
 
+## Game Settings
+
+A GM can open **Configure Settings → Morelord Journeys → Configure Journeys**. **Save Changes** saves the world settings and closes the window after every write succeeds. A failed save leaves the window open for retry. Closing without saving discards edits.
+
 ## Opening Journeys
 
-Open **Morelord Tools** on the left scene-controls bar and select **Morelord Journeys**, the hiking-person button. If Journeys is not ready, that button warns "Morelord Journeys is still initializing." Opening Journeys refreshes the Supply Manifest from the current party and traveler inventories. The refresh button remains available when inventory changes while the window is already open.
+Open **Token Controls** on the left scene-controls bar and select **Morelord Journeys**, the hiking-person button. If Journeys is not ready, that button warns "Morelord Journeys is still initializing." Opening Journeys refreshes the Supply Manifest from the current party and traveler inventories. The refresh button remains available when inventory changes while the window is already open.
 
 ## Planning a journey
 
@@ -233,6 +237,7 @@ A triggered encounter is highlighted as combat or non-combat; the GM may close J
 
 Lost navigation removes base pace progress but balances delays against extra travel, with a minimum of zero travel credit. Thus a ⅓-day encounter delay plus ⅓-day Press On produces zero credit after a lost-navigation day. Previously completed historical logs are retained.
 
+
 ## Go Back
 
 The GM’s **Go Back** button restores the previous recorded step to its entry state, including journey progress, rolls, delays, and Journey-applied inventory, hunger, Exhaustion, and automatic Inspiration changes. It also undoes changes already applied in the current step. Resolve pending player requests first. Repeat the step to recalculate; old chat messages remain historical and are not deleted. Manually applied effects and activities in other modules are outside this undo record.
@@ -252,3 +257,16 @@ Configure the full planner setup, then click **Save Journey**, between **Save as
 Choosing restores route, travel time, ratings, enabled steps, party, individual Long Rest hours, and roles. Saved journeys contain no inventory or supply quantities. Choosing a saved journey loads only its setup; creating a journey reads supplies from current actor inventories. Missing actors are omitted, and roles should be reviewed. Loading never starts travel or changes world defaults; click **Create Journey** to begin a fresh journey without old progress, rolls, or interruptions.
 
 For a return trip, choose Neverwinter to Phandalin, exchange Origin and Destination, and save under Phandalin to Neverwinter. For camping, save the desired location and enabled Camp, Night Encounters, and Sleep & Shelter steps, disabling travel steps as appropriate. Existing positive route-length and role requirements apply. **Save as Default** remains independent of named journeys.
+
+
+### End and clear confirmations
+
+**End Journey** and the clear-journey action use Core's shared confirmation. **No** is selected by default. Choosing **No** or closing the dialog leaves the active expedition intact; **Yes** performs the requested action.
+
+## Upcoming: Skip Step
+
+The development build adds **Skip Step** to the GM's footer during an active travel-day step. This is not yet in the published release. It applies only to the current occurrence, leaves future days enabled, and records **Skipped by GM** in the expedition log and a step-skipped chat card.
+
+Choose **Skip Step**, then **Yes** to advance, or **No** to keep the current step. The shared confirmation explains that pending requests are cancelled and results already applied remain. Skipping does not perform missing rolls, grant rewards or rest, spend supplies, or apply a new delay or bonus. Skipping Pace assumes Normal pace; skipping Navigation assumes normal route progress without a bonus. Already applied costs or effects are not reversed. Use **Go Back** for the existing checkpoint/undo workflow.
+
+Disabled steps are still passed over normally. Skip Step is absent while planning, between travel days, after arrival, and at Day Complete; it does not complete the day or end the expedition. No new setting is required. Reload every connected GM client after updating so the authority GM has the new action available.

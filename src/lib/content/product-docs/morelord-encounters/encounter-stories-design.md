@@ -1,9 +1,9 @@
 ---
-title: 'Morelord Encounter Stories'
-description: 'Encounter Story journals, authoring, and optional integrations.'
-slug: 'morelord-encounters/stories'
-product: 'morelord-encounters'
-audience: 'game-master'
+title: "Morelord Encounter Stories"
+description: "Encounter Story journals, authoring, and optional integrations."
+slug: "morelord-encounters/stories"
+product: "morelord-encounters"
+audience: "game-master"
 foundry: 14
 ---
 

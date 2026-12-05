@@ -1,4 +1,5 @@
 ---
+version: 0.4.5
 title: Player Guide
 description: Player participation and document access in Morelord Encounters.
 slug: morelord-encounters/player-guide
@@ -19,12 +20,12 @@ The GM presents scenes, places creatures, and shares appropriate handouts. Encou
 
 ## Pages and controls
 
-There are currently no player-editable Encounters forms or settings. The builder, configuration window, saved encounter library, and story authoring controls are GM tools. The **Morelord Encounters** button in **Morelord Tools** is GM-only and is hidden from players. Player-facing campaign documents are handouts the GM explicitly shares.
+There are currently no player-editable Encounters forms or settings. The builder, configuration window, saved encounter library, and story authoring controls are GM tools. The **Morelord Encounters** button in **Token Controls** is GM-only and is hidden from players. Player-facing campaign documents are handouts the GM explicitly shares.
 
-| Visible control or content        | Explanation                                                                                                                                              |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Documentation**                 | Opens the module's documentation on the Morelord Gaming website in a new browser tab. Use the website's nested navigation to select sections and guides. |
-| **Shared journal page / handout** | Campaign content shared by the GM. Access follows Foundry document permissions; private GM notes are not revealed automatically.                         |
+| Visible control or content | Explanation |
+| --- | --- |
+| **Documentation** | Opens the module's documentation on the Morelord Gaming website in a new browser tab. Use the website's nested navigation to select sections and guides. |
+| **Shared journal page / handout** | Campaign content shared by the GM. Access follows Foundry document permissions; private GM notes are not revealed automatically. |
 
 ## Troubleshooting
 

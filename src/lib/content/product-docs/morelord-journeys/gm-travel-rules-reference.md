@@ -4,7 +4,7 @@ description: Detailed rules for movement, weather, encounters, discoveries, supp
 slug: morelord-journeys/gm-travel-rules
 product: morelord-journeys
 audience: game-master
-version: 0.3.9
+version: 0.6.2
 foundry: 14
 order: 15
 ---
@@ -23,13 +23,13 @@ When creating a route, enter its length as whole **Days** plus **Additional Thir
 
 Every route has five ratings.
 
-| Rating        | What it controls                                                            |
-| ------------- | --------------------------------------------------------------------------- |
-| Length        | The route's distance in travel days; each day contains three thirds         |
-| Danger        | How strongly encounter rolls shift toward Major Encounters or Night Attacks |
-| Discovery DC  | The Observer's Perception DC for noticing optional leads                    |
-| Resources DC  | Each traveler's Survival DC for finding food and a water source             |
-| Navigation DC | The Navigator's Survival DC for making progress without becoming lost       |
+| Rating | What it controls |
+| --- | --- |
+| Length | The route's distance in travel days; each day contains three thirds |
+| Danger | How strongly encounter rolls shift toward Major Encounters or Night Attacks |
+| Discovery DC | The Observer's Perception DC for noticing optional leads |
+| Resources DC | Each traveler's Survival DC for finding food and a water source |
+| Navigation DC | The Navigator's Survival DC for making progress without becoming lost |
 
 A safe road is normally longer, has low Danger, few discoveries, poor foraging, and easy or automatic navigation. A shortcut may be shorter and rich in resources but more dangerous and difficult to navigate.
 
@@ -56,11 +56,11 @@ Weather has two rolls. First, Journeys prompts you to determine whether extreme 
 An extreme day cannot produce an ordinary forecast such as Clear Skies. Journeys limits the second roll to extreme results:
 
 | Spring and summer | Fall and winter |
-| ----------------- | --------------- |
-| Gale-force winds  | Blizzard        |
-| Thunderstorm      | Freezing rain   |
-| Flash flooding    | Ice storm       |
-| Heat wave         | Cold snap       |
+| --- | --- |
+| Gale-force winds | Blizzard |
+| Thunderstorm | Freezing rain |
+| Flash flooding | Ice storm |
+| Heat wave | Cold snap |
 
 Extreme weather has three automatic effects:
 
@@ -112,18 +112,18 @@ Ignoring the clue costs nothing. Any duration greater than zero means the lead w
 
 Use the optional d100 prompt when you need inspiration:
 
-| d100   | Lead                                                          |
-| ------ | ------------------------------------------------------------- |
-| 01–10  | Fresh tracks leave the main route                             |
-| 11–20  | Smoke, light, or movement is visible in the distance          |
-| 21–30  | An unexplained sound carries across the terrain               |
-| 31–40  | Blood, remains, or abandoned equipment marks a side trail     |
-| 41–50  | An unusual cave, spring, grove, or geological feature appears |
-| 51–60  | Ruined or worked stone is visible nearby                      |
-| 61–70  | Wildlife behaves strangely or gathers around a location       |
-| 71–80  | A camp, banner, message, shrine, or trade marker is found     |
-| 81–90  | Signs warn of a hazard, predator, or approaching disaster     |
-| 91–100 | A magical anomaly alters light, weather, plants, or tracks    |
+| d100 | Lead |
+| --- | --- |
+| 01–10 | Fresh tracks leave the main route |
+| 11–20 | Smoke, light, or movement is visible in the distance |
+| 21–30 | An unexplained sound carries across the terrain |
+| 31–40 | Blood, remains, or abandoned equipment marks a side trail |
+| 41–50 | An unusual cave, spring, grove, or geological feature appears |
+| 51–60 | Ruined or worked stone is visible nearby |
+| 61–70 | Wildlife behaves strangely or gathers around a location |
+| 71–80 | A camp, banner, message, shrine, or trade marker is found |
+| 81–90 | Signs warn of a hazard, predator, or approaching disaster |
+| 91–100 | A magical anomaly alters light, weather, plants, or tracks |
 
 Examples of useful discovery leads:
 
@@ -144,11 +144,11 @@ Examples of useful discovery leads:
 
 The Navigator rolls Wisdom (Survival) against the route's Navigation DC. Extreme weather imposes disadvantage. A reliable map, good directions, or route knowledge may grant advantage.
 
-| Result                  | Route effect                                              |
-| ----------------------- | --------------------------------------------------------- |
-| Meets or exceeds the DC | Apply the day's movement                                  |
-| Fails by 1–4            | The party becomes lost and makes no route progress        |
-| Fails by 5 or more      | Turned Around; add one full day to the distance remaining |
+| Result | Route effect |
+| --- | --- |
+| Meets or exceeds the DC | Apply the day's movement |
+| Fails by 1–4 | The party becomes lost and makes no route progress |
+| Fails by 5 or more | Turned Around; add one full day to the distance remaining |
 
 Example: the party chooses Fast pace for four thirds, pursues a discovery for a cost of one third, and loses another third to weather. Its movement is two thirds. If Navigation succeeds, subtract two thirds from the route. If it becomes Lost, route distance does not change. If it is Turned Around, add one full day to the route.
 
@@ -207,14 +207,14 @@ A campfire is required for Craft, Cook, and Prepare. It makes camp setup excelle
 
 ## Camp actions
 
-| Action       | Resolution                                                                                                             |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| Take a Watch | Full attention; make night Perception normally if this watch is selected                                               |
-| Craft        | Resolve crafting manually or through Craftworks; Perception is at disadvantage                                         |
-| Cook         | Resolve verbally; on success may remove one Exhaustion from up to two chosen characters; Perception is at disadvantage |
-| Prepare      | Resolve the preparation benefit verbally; Perception is at disadvantage                                                |
-| Slumber      | Character sleeps; Perception automatically fails; completing the required sleep may grant a Peaceful Rest choice       |
-| Task         | Resolve the task verbally; Perception is normally at disadvantage unless the task assists observation                  |
+| Action | Resolution |
+| --- | --- |
+| Take a Watch | Full attention; make night Perception normally if this watch is selected |
+| Craft | Resolve crafting manually or through Craftworks; Perception is at disadvantage |
+| Cook | Resolve verbally; on success may remove one Exhaustion from up to two chosen characters; Perception is at disadvantage |
+| Prepare | Resolve the preparation benefit verbally; Perception is at disadvantage |
+| Slumber | Character sleeps; Perception automatically fails; completing the required sleep may grant a Peaceful Rest choice |
+| Task | Resolve the task verbally; Perception is normally at disadvantage unless the task assists observation |
 
 Journeys logs manual benefits but does not automatically apply Prepare, Cook, Slumber, or Peaceful Rest benefits to actors.
 
