@@ -4,7 +4,7 @@ description: Browse materials and recipes, manage crafting projects, and partici
 slug: morelord-craftworks/player
 product: morelord-craftworks
 audience: player
-version: 0.5.8
+version: 0.5.9
 foundry: 14
 ---
 
@@ -32,7 +32,7 @@ This manual applies to Morelord Craftworks 0.5.8.
 
 You normally need a character assigned to your Foundry user or an owned character token on the scene. Your GM controls the available Content Packs, recipe knowledge, acquisition settings, and whether acquired materials go to individual characters or a shared party Group actor.
 
-Materials are normal D&D loot Items. Their Craftworks identity includes information such as rarity, category, processing stage, tags, and source pack, so a recipe may require more than an item with a similar name.
+Materials are normal dnd5e loot Items. Their Craftworks identity includes information such as rarity, category, processing stage, tags, and source pack, so a recipe may require more than an item with a similar name.
 
 ## Open Craftworks
 
@@ -42,7 +42,7 @@ Materials are normal D&D loot Items. Their Craftworks identity includes informat
 
 The player dashboard shows that Craft section: **Materials**, **Recipes**, and **Craft**. Harvest and Gather windows open automatically when the GM starts a session in which your character can participate. Use **Documentation** at the top of the dashboard for the current in-Foundry guide.
 
-![The Craftworks dashboard gives players direct access to Materials, Recipes, and Craft.](/docs-assets/morelord-craftworks/assets/craftworks-dashboard.png)
+![The Craftworks dashboard gives players direct access to Materials, Recipes, and Craft.](assets/craftworks-dashboard.png)
 
 ## Browse materials
 
@@ -68,7 +68,7 @@ You can include several useful values while excluding unwanted families. Counts 
 
 Use **Recipes (N)** on a material card to open the recipes that accept it, and use a recipe requirement image to open that material.
 
-![The Materials browser combines full-catalog search, tri-state filters, and material details.](/docs-assets/morelord-craftworks/assets/materials-browser-overview.png)
+![The Materials browser combines full-catalog search, tri-state filters, and material details.](assets/materials-browser-overview.png)
 
 ## Browse and learn recipes
 
@@ -87,7 +87,7 @@ The Recipes browser can filter by Content Pack, category, recipe rarity, ingredi
 
 Changing the search text or a facet updates the matching catalog. The heading shows how many entries match. Filter rows do not show a count for each option.
 
-![The Recipes browser shows recipe knowledge, requirements, filters, and crafting status.](/docs-assets/morelord-craftworks/assets/recipes-browser-overview.png)
+![The Recipes browser shows recipe knowledge, requirements, filters, and crafting status.](assets/recipes-browser-overview.png)
 
 ### Mark a goal
 
@@ -132,7 +132,7 @@ If you cancel an active job, Craftworks returns materials consumed when that job
 
 Actual crafting execution requires the appropriate premium access. Standard users can still browse, evaluate requirements, mark goals, and review the Craft window.
 
-![The Craft workspace brings selected goals, actor context, requirements, and progress together.](/docs-assets/morelord-craftworks/assets/craft-workspace.png)
+![The Craft workspace brings selected goals, actor context, requirements, and progress together.](assets/craft-workspace.png)
 
 ## Shared Locations
 
@@ -158,7 +158,7 @@ When your current place does not qualify, the Craft card shows a warning such as
 
 When you are later at a place that meets the requirement, the crafting button returns. A job you have not started consumes no materials while it is blocked.
 
-Your GM creates these places in Morelord Core. The **Shared Locations** section of the [Morelord Core documentation](https://morelordgaming.com/docs/morelord-core) explains that setup. The [GM manual](/docs/morelord-craftworks/gm#shared-locations) explains how each tool is checked.
+Your GM creates these places in Morelord Core. The **Shared Locations** section of the [Morelord Core documentation](https://morelordgaming.com/docs/morelord-core) explains that setup. The [GM manual](gm-manual.md#shared-locations) explains how each tool is checked.
 
 ## Participate in Harvest
 
@@ -175,7 +175,7 @@ Each creature uses its own Harvest DC. A success reveals claimable components; a
 
 The GM chooses the characters included in the Harvest. Each character makes their own checks for non-Drakkenheim creatures; the GM can roll on behalf of offline players. If you control multiple included characters, Craftworks opens an independently titled Harvest window for each one; their checks and claims remain separate.
 
-![The player Harvest window presents a personal claim ledger beside the current creature and its skill check.](/docs-assets/morelord-craftworks/assets/harvest-player-ready.png)
+![The player Harvest window presents a personal claim ledger beside the current creature and its skill check.](assets/harvest-player-ready.png)
 
 ### Claim a component
 
@@ -185,10 +185,10 @@ A claim is a reservation, not an immediate inventory award. Your character’s r
 
 The GM must select **Finalize Harvest** before reserved items enter their resolved inventories. If the GM resets or cancels the session, unfinalized claims are discarded.
 
-![Drakkenheim opens directly to component choices; narrow windows stack the claim ledger above the current creature.](/docs-assets/morelord-craftworks/assets/harvest-player-results.png)
+![Drakkenheim opens directly to component choices; narrow windows stack the claim ledger above the current creature.](assets/harvest-player-results.png)
 
 
-![Finalization posts the delivered Harvest materials as linked chat results.](/docs-assets/morelord-craftworks/assets/harvest-award-chat-card.png)
+![Finalization posts the delivered Harvest materials as linked chat results.](assets/harvest-award-chat-card.png)
 
 ## Participate in Gather
 
@@ -197,28 +197,28 @@ Gather is an individual opportunity tied to the current scene and its terrain.
 1. Wait for the GM to start Gather.
 2. Review the terrain and displayed DC.
 3. Choose an allowed Gathering skill.
-4. Make the configured D&D roll, or decline the opportunity.
+4. Make the configured dnd5e roll, or decline the opportunity.
 5. On a success, Craftworks awards an appropriate material from the active terrain content.
 
 The GM selects participating characters using the same party-priority picker as Harvest. If you own multiple included characters, each receives an independently titled Gather window and a separate scene-tracked attempt.
 
 An attempt is tracked for your character on that scene, so closing and reopening the application does not provide another roll. Your GM can reset the scene's Gather state when a new opportunity is appropriate.
 
-![The player Gather window shows the terrain, DC, available skills, and decline option.](/docs-assets/morelord-craftworks/assets/gather-player-ready.png)
+![The player Gather window shows the terrain, DC, available skills, and decline option.](assets/gather-player-ready.png)
 
-![Gather uses the normal D&D roll-configuration dialog for the selected skill.](/docs-assets/morelord-craftworks/assets/gather-player-roll-configuration.png)
+![Gather uses the normal dnd5e roll-configuration dialog for the selected skill.](assets/gather-player-roll-configuration.png)
 
-![A successful Gather attempt displays the resulting material and outcome.](/docs-assets/morelord-craftworks/assets/gather-player-success.png)
+![A successful Gather attempt displays the resulting material and outcome.](assets/gather-player-success.png)
 
 ## Understand awards and storage
 
-Your GM can configure acquired Craftworks materials to go directly to participating characters or to a shared D&D Group actor. Loot and Hoard awards also let the GM choose a player character or Group actor as recipient.
+Your GM can configure acquired Craftworks materials to go directly to participating characters or to a shared dnd5e Group actor. Loot and Hoard awards also let the GM choose a player character or Group actor as recipient.
 
 When Craftworks commits an award, it posts a consolidated public chat card. When Morelord Core provides its item card, Craftworks uses that card. The card can include the recipient, linked item names, images, rarities, quantities, and currency. Select a linked item to inspect its document. Clicking the row outside that link opens the same document when Configure Sources allows it. A disabled source warns that the source is disabled in Configure Sources and does not open.
 
 Harvest is different while it is in progress: a component appears on the final award card only after the GM finalizes the session.
 
-![Craftworks award cards summarize delivered items for the recipient.](/docs-assets/morelord-craftworks/assets/hoard-award-chat-card.png)
+![Craftworks award cards summarize delivered items for the recipient.](assets/hoard-award-chat-card.png)
 
 ## Optional Drakkenheim content
 
@@ -231,9 +231,9 @@ When available, you may encounter:
 - creature-specific Harvest choices drawn from official Harvestable Components data
 - special harvesting instructions presented by the GM
 
-![Drakkenheim materials appear as optional, setting-specific families within the normal Materials browser.](/docs-assets/morelord-craftworks/assets/materials-drakkenheim-families.png)
+![Drakkenheim materials appear as optional, setting-specific families within the normal Materials browser.](assets/materials-drakkenheim-families.png)
 
-![Drakkenheim recipes use the same recipe cards, knowledge rules, and crafting workflow as other content.](/docs-assets/morelord-craftworks/assets/recipes-drakkenheim.png)
+![Drakkenheim recipes use the same recipe cards, knowledge rules, and crafting workflow as other content.](assets/recipes-drakkenheim.png)
 
 The normal Craftworks controls do not change. You still search with the same filters, mark recipes in the same way, make Harvest checks against individual creatures, reserve components, and receive them when the GM finalizes the session.
 
@@ -251,7 +251,7 @@ If the pack or its official source content is unavailable, Craftworks can use st
 
 - Clear Search and active filters.
 - Ask the GM whether the relevant Content Pack is enabled.
-- Ask the GM to confirm the required official source is installed and selected in D&D **Configure Sources**. A recipe whose finished item comes from a source that is turned off there is hidden, and it returns when that source is turned back on.
+- Ask the GM to confirm the required official source is installed and selected in dnd5e **Configure Sources**. A recipe whose finished item comes from a source that is turned off there is hidden, and it returns when that source is turned back on.
 - Ask the GM to run **Sync with Compendiums**.
 
 ### A recipe is Unknown
@@ -298,7 +298,7 @@ Drakkenheim creatures require no separate creature check; the single session che
 
 ### Delerium Search skill choices
 
-Delerium Search opens a character-specific window using the same layout as Gather: character portrait, a Search Check panel with **Arcana**, **Investigation**, and **Survival** skill buttons and signed bonuses, followed by **Decline** and **Close** footer actions. Select a skill to open the native D&D roll dialog, where advantage, disadvantage, and roll adjustments are configured. Cancelling leaves the search pending. **Decline** submits no roll. The GM summary offers **Reopen Search / Roll as GM** for pending characters; it reopens the connected player's window or opens it for the GM when that player is offline. The GM can use the same controls for offline characters, including players who disconnect while a request is pending. Each character resolves only once; search results and awards keep their existing visibility.
+Delerium Search opens a character-specific window using the same layout as Gather: character portrait, a Search Check panel with **Arcana**, **Investigation**, and **Survival** skill buttons and signed bonuses, followed by **Decline** and **Close** footer actions. Select a skill to open the native D&D5e roll dialog, where advantage, disadvantage, and roll adjustments are configured. Cancelling leaves the search pending. **Decline** submits no roll. The GM summary offers **Reopen Search / Roll as GM** for pending characters; it reopens the connected player's window or opens it for the GM when that player is offline. The GM can use the same controls for offline characters, including players who disconnect while a request is pending. Each character resolves only once; search results and awards keep their existing visibility.
 
 
 ### Awarded item quantities
@@ -307,6 +307,16 @@ Craftworks uses Core to add awarded items to the selected inventory. Compatible 
 
 Potion, Spell Scroll, and Spellbook quantity controls use Core's numeric buttons. A disabled button explains when its minimum or maximum has been reached; the displayed availability and generator rules determine the applicable limits.
 
-## Upcoming Craft plan and Gathering features
+## Craft plan and Gathering features
 
-The development build adds plan-wide material totals, Marketplace shortage wishes, needed-material reward preferences, and deferred Gathering summaries. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan). These features are not yet in the published release.
+Version 0.5.9 adds plan-wide material totals, Marketplace shortage wishes, needed-material reward preferences, and deferred Gathering summaries. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
+
+
+## Research
+
+In the development build, **Recipes → Research** discovers recipes from acquired ingredients in the selected character and member Party inventories without consuming them. Purchased supplies such as vials can be missing. The GM setting **Discover Recipes Through Research** is enabled by default. See [Research](https://morelordgaming.com/docs/morelord-craftworks#research) for ingredient classification, quantities, character knowledge, and all controls. Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview) combines craft shortages and recent discoveries. This feature is not yet included in a published release.
+
+
+### Research chat card
+
+Each successful **Research** action posts one **Recipes Learned** chat card naming every newly learned recipe. The card is whispered to the character's owners and GMs. Click a recipe name to open it in **Recipes** for that character; normal ownership, Content Pack, and Configure Sources restrictions still apply. The count notification remains. Research with no new discoveries creates no card, and earlier discoveries are not retroactively posted. Cards remain in chat until deleted.

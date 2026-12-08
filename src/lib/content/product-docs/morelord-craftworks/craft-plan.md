@@ -4,14 +4,14 @@ description: Plan materials and crafting time, find shortages, and finalize Gath
 slug: morelord-craftworks/craft-plan
 product: morelord-craftworks
 audience: all
-version: 0.5.8
+version: 0.5.9
 foundry: 14
 order: 30
 ---
 
 # Craft Plan and Acquisition
 
-These features are implemented in the development checkout and are not yet included in the published release.
+These features are available in version 0.5.9.
 
 ## Craft Plan
 
@@ -39,3 +39,13 @@ Marketplace's existing random-restock preference gives eligible wishlist items 2
 Gathering checks and material awards are held until the GM chooses **Finalize Gathering**. The GM can finish with characters unresolved; those characters are reported as **Not rolled** and receive nothing.
 
 Finalize delivers successful finds, aggregates identical materials per recipient, and posts one **Gathering Results** chat summary. It includes character outcomes and roll totals against the DC, including failed and declined attempts. Individual Gathering roll and award cards are not posted during the session. Finalization retries do not duplicate delivered items or the summary. If a delivery fails, retry Finalize Gathering to deliver the remaining finds.
+
+## Development API
+
+```js
+const craftworks = game.modules.get('morelord-craftworks').api;
+const plan = craftworks.materialDemand.summary(actor);
+await craftworks.markedRecipes.setQuantity(actor, recipeId, 3);
+```
+
+`summary(actor)` is a read-only snapshot of that character's full plan. It returns recipe and batch counts, remaining hours and successful checks, unknown-duration count, assumed ingredient paths, and material rows with `required`, `onHand`, `reserved`, and `missing` quantities. `markedRecipes.quantity(actor, recipeId)` reads the batch count with a default of 1. `setQuantity` accepts integer counts from 1 through 999, marks the recipe, and requires Foundry permission to update that actor. Existing marked-recipe identifiers remain unchanged.

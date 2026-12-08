@@ -3,7 +3,7 @@ title: Morelord Downtime Documentation
 description: Manage persistent Projects, downtime Sessions, training, commissions, and item sourcing.
 slug: morelord-downtime
 product: morelord-downtime
-version: 0.3.2
+version: 0.3.3
 foundry: 14
 order: 0
 ---
@@ -14,7 +14,7 @@ Downtime tracks long-running character Projects across GM-managed downtime Sessi
 
 ## Setup
 
-Requires Foundry VTT 14, D&D, and Morelord Core 0.9.7 or newer. Enable Core and Downtime in your world. Open **Morelord Downtime** from the timer icon in **Token Controls** on the scene controls. GMs and players both see it. Core provides the shared interface, website documentation links, character eligibility, Locations, and the currency totals used by the Xanathar activities.
+Requires Foundry VTT 14, D&D5e 5.3 or newer, and Morelord Core 0.9.7 or newer. Enable Core and Downtime in your world. Open **Morelord Downtime** from the timer icon in **Token Controls** on the scene controls. GMs and players both see it. Core provides the shared interface, website documentation links, character eligibility, Locations, and the currency totals used by the Xanathar activities.
 
 Optional integrations are Journeys 0.2.1+, Craftworks 0.4.3+, and Marketplace 0.9.2+. Journeys supplies travel-day advancement; Craftworks supplies crafting Projects; Marketplace supplies Source Item wishlist choices, currency handling, and offers. Missing integrations disable their related features without preventing the base module from loading.
 
@@ -201,3 +201,10 @@ Cancellation, deletion, forced finalization, and **Advance Day** use Core confir
 ## Integration Health project review (next update)
 
 Core's **Integration Health** names affected projects. **Open Project** opens the native project detail window for manual review. Missing recorded alternative outcomes and closed-project references appear as informational under **All findings**; duplicate UUID/pack references combine. Unavailable active dependencies require manual review. **Technical details** shows stored paths and identifiers. Projects offer no automatic **Fix It** deletion: restore missing content or review manually, preserving progress, invested resources, and outcomes. Scanning and opening the project do not save changes.
+
+
+<div id="party-overview"></div>
+
+## Party Overview
+
+The development build contributes permitted records to Core's **Party Overview**, opened with **Morelord Party Activity** under Token Controls. **Character** and **Module** narrow the view; Open actions return to this module's existing workflows. No separate persistent log is created. See the [Core Party Overview guide](https://morelordgaming.com/docs/morelord-core#party-overview) for procurement, visibility, and history limits. This integration is not yet included in a published release.

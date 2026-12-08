@@ -4,7 +4,7 @@ description: Browse, buy, sell, transfer items, and use wishlists through Market
 slug: morelord-marketplace/player
 product: morelord-marketplace
 audience: player
-version: 0.12.3
+version: 0.12.4
 foundry: 14
 ---
 
@@ -49,13 +49,13 @@ You need a character actor that you own. The Marketplace chooses your actor in t
 
 Select your character token before opening the global Marketplace when you want to be certain which character is used.
 
-Your character needs enough D&D currency to purchase an item. The Marketplace automatically converts denominations when checking funds and applying a transaction.
+Your character needs enough dnd5e currency to purchase an item. The Marketplace automatically converts denominations when checking funds and applying a transaction.
 
 Buying a filled container such as **Explorer's Pack** includes the items stored in its source compendium document, at the listed pack price. Each purchased copy keeps its own contents and nested container organization. Items mentioned only in a description are not added automatically. This applies to global purchases, shops, and GM-approved purchases. When **Buy** lists that container, it does not also list the items stored inside it, including items in a nested container. A top-level item that is not inside the container, such as a loose rope, remains its own listing. The container's item link still opens its contents. Sell and Transfer still show items you already own, including items inside containers.
 
 ## Open the global Marketplace
 
-![The global Morelord Marketplace open in a player session](/docs-assets/morelord-marketplace/assets/player-marketplace-overview.png)
+![The global Morelord Marketplace open in a player session](assets/player-marketplace-overview.png)
 
 *The player Marketplace identifies the active character, shows available coin, and provides Sell, Transfer, Buy, and Wishlist tabs without GM-only controls. The screenshot predates the Transfer tab.*
 
@@ -94,7 +94,7 @@ While your current place has a Marketplace, a scene shop still shows the items i
 
 Open the **Buy** tab. The item count updates as you filter the catalog.
 
-![The Marketplace Buy tab with included and excluded item-type filters](/docs-assets/morelord-marketplace/assets/global-buy-filters.png)
+![The Marketplace Buy tab with included and excluded item-type filters](assets/global-buy-filters.png)
 
 *Combine search, affordability, price, and tri-state facets to narrow the catalog; this example includes Consumables and excludes Equipment.*
 
@@ -218,7 +218,7 @@ Double-click the shop token. Shop tokens grant players Observer access, so the s
 
 ### Choose the shopper and funding actor
 
-![A scene shop open in a player session with shopper, payment, stock, and cart information](/docs-assets/morelord-marketplace/assets/player-shop-overview.png)
+![A scene shop open in a player session with shopper, payment, stock, and cart information](assets/player-shop-overview.png)
 
 *The player shop keeps the receiving character, payment source, available coin, stock, cart totals, remaining funds, and Purchase state visible without GM-only controls.*
 
@@ -231,7 +231,7 @@ These may be different. For example, your character can receive an item while a 
 
 ### Buy with the shop cart
 
-![A limited-stock scene shop with two products reserved in the cart](/docs-assets/morelord-marketplace/assets/shop-cart.png)
+![A limited-stock scene shop with two products reserved in the cart](assets/shop-cart.png)
 
 *Cart lines show reserved quantities and line totals while the catalog reflects the remaining unreserved stock.*
 
@@ -268,7 +268,7 @@ Your GM controls the reputation assigned to each shop.
 
 ### Refresh a changed shop
 
-![A stale scene shop with a warning and Refresh control](/docs-assets/morelord-marketplace/assets/shop-stale-warning.png)
+![A stale scene shop with a warning and Refresh control](assets/shop-stale-warning.png)
 
 *When a shop changes after opening, use Refresh before purchasing; the previous cart is cleared.*
 
@@ -280,7 +280,7 @@ Select **Refresh** to load current stock and prices. Refreshing clears your cart
 
 Your GM may require approval for player purchases or sales in the global Marketplace.
 
-![Pending Marketplace purchase cards awaiting a GM decision](/docs-assets/morelord-marketplace/assets/gm-approval-card.png)
+![Pending Marketplace purchase cards awaiting a GM decision](assets/gm-approval-card.png)
 
 *Pending chat cards show the requested item and total while the transaction waits for a GM decision.*
 
@@ -305,7 +305,7 @@ Completed transaction cards may also be posted to chat when the GM enables that 
 
 ### No funding actor is available
 
-- Confirm your character has a D&D currency section.
+- Confirm your character has a dnd5e currency section.
 - Ask the GM to grant character Owner permission or add your character to the intended party Group. A connected GM is needed for Group transactions without ownership.
 - Reopen the shop after permissions change.
 
@@ -361,13 +361,13 @@ A vendor may accept only specific items. Its Sell tab then shows only matching i
 
 Item rows use flat icon-only buttons, white by default and orange on hover or keyboard focus. The cart-plus icon adds an item to the Buy cart. On Sell, the coin icon adds one item and the sack-of-coins icon adds the full stack. Hover or focus a button for its action label. Cart minus, plus, and trash icons decrease quantity, increase quantity, and remove the line. Disabled controls explain why the action is unavailable.
 
-## Upcoming: Craft material wishes
+## Craft material wishes
 
-The development integration with Craftworks adds purchasable shortages from a character's **Craft Plan** to their **Wishlist** automatically. This is not yet in the published release. **Craft: N missing** shows the current shortage after counting that character and member-party inventory and materials already set aside. A generated entry clears when its shortage is filled or the recipe leaves the plan. A manually saved wish remains independently. Generated-only entries have a disabled Remove button explaining that the material must be acquired or its recipe removed from Craft; there is no additional setting or configuration.
+The integration with Craftworks adds purchasable shortages from a character's **Craft Plan** to their **Wishlist** automatically. **Craft: N missing** shows the current shortage after counting that character and member-party inventory and materials already set aside. A generated entry clears when its shortage is filled or the recipe leaves the plan. A manually saved wish remains independently. Generated-only entries have a disabled Remove button explaining that the material must be acquired or its recipe removed from Craft; there is no additional setting or configuration.
 
-These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
+These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D 5e Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
 
-The development Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
+The Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
 
 ## Corrected catalog entries and stable prices (next update)
 
@@ -375,8 +375,7 @@ Marketplace omits enchantment templates, unresolved variants, and incomplete mag
 
 If the GM enables price variance, each shop keeps stable item prices until restocking; searching or refreshing does not reroll them. Manual prices take precedence. Prices are rechecked at checkout and approval: if the quote changed, review the cart or submit a new request. GM override/import controls are not shown to players.
 
-## Equipment choices and ammunition (next update)
 
-In Buy, **Variant** offers **Standard**, **+1**, **+2**, and **+3** where compatible choices are stocked. Medium/heavy armor except Hide may also offer **Adamantine** and **Mithral** as separate alternatives. The preview, price, rarity, wishlist action, and cart follow your choice. Buying grants the native enchanted item. Availability depends on configured sources and shop filters.
+## Party Overview
 
-Ammunition is priced and traded in **bundles of 20**: quantity 1 buys or sells 20 pieces; quantity 2 means 40. Selling preserves loose leftovers. Resubmit ammunition requests made before bundle support.
+The development build contributes permitted wishes, pending transactions, and new transaction-card history to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). **Open Wishlist** opens the selected character's Wishlist. Craft shortages come from Craftworks and allocate shared stock once; manual wishes remain separate. No second transaction log is created. This integration is not yet included in a published release.

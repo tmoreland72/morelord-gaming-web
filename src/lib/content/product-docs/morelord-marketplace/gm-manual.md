@@ -4,21 +4,21 @@ description: Install, configure, and operate Morelord Marketplace, including pre
 slug: morelord-marketplace/gm
 product: morelord-marketplace
 audience: game-master
-version: 0.12.3
+version: 0.12.4
 foundry: 14
 ---
 
 # Morelord Marketplace Game Master Manual
 
-This guide covers Morelord Marketplace 0.12.3, Foundry VTT v14, D&D, and Morelord Core 0.9.2 or later. Open Marketplace and Shop Manager from **Token Controls**. The global tabs run **Sell → Transfer → Buy → Wishlist**. Sell eligible inventory items at rates set by the GM; wishlists save desired items without reserving stock.
+This guide covers Morelord Marketplace 0.12.3, Foundry VTT v14, dnd5e, and Morelord Core 0.9.2 or later. Open Marketplace and Shop Manager from **Token Controls**. The global tabs run **Sell → Transfer → Buy → Wishlist**. Sell eligible inventory items at rates set by the GM; wishlists save desired items without reserving stock.
 
 ## Inventory transfers
 
 The **Transfer** tab lets players move physical inventory quantities or whole stacks to another eligible character or Group, including inventories they cannot edit. An active, non-ignored GM client must be connected to apply transfers automatically through Core. Transfers require no approval or premium access, do not change currency, and post a transaction chat card. Containers include all their contents and nested containers, with containment preserved at the recipient. The player selects **Sender**, adds one item or a whole stack to the cart, adjusts quantities, selects **Recipient**, and chooses **Transfer Items**. A character source requires ownership; a Group source requires only membership through the player's assigned or owned character. Recipient edit permission is not required. Transfer the whole container stack to include its contents. Overlapping individual and container selections move each item only once. Individual contents can be sent separately. If inventory rollback is incomplete, review both actors before retrying.
 
-Morelord Marketplace gives a Foundry VTT world a global catalog for buying and selling D&D items. With Tools Premium or Tools Champion access, it also provides GM transaction approvals and Shop Manager for configurable scene vendors.
+Morelord Marketplace gives a Foundry VTT world a global catalog for buying and selling dnd5e items. With Tools Premium or Tools Champion access, it also provides GM transaction approvals and Shop Manager for configurable scene vendors.
 
-This manual applies to Morelord Marketplace 0.12.3, Foundry VTT v14, and the D&D system.
+This manual applies to Morelord Marketplace 0.12.3, Foundry VTT v14, and the dnd5e system.
 
 ## Contents
 
@@ -58,7 +58,7 @@ The global Marketplace remains usable if premium access expires. Saved premium s
 ### Requirements
 
 - Foundry Virtual Tabletop v14
-- The D&D game system
+- The dnd5e game system
 - Morelord Core 0.9.2 or later
 - Morelord Marketplace v0.12.3
 
@@ -79,7 +79,7 @@ The global Marketplace remains usable if premium access expires. Saved premium s
 
 Open **Game Settings → Configure Settings → Module Settings → Morelord Marketplace → Configure Marketplace**.
 
-![Morelord Marketplace world settings in Foundry VTT](/docs-assets/morelord-marketplace/assets/marketplace-configuration.png)
+![Morelord Marketplace world settings in Foundry VTT](assets/marketplace-configuration.png)
 
 *The Marketplace world settings control global trading, approval requirements, transaction cards, and access to compendium configuration.*
 
@@ -112,7 +112,7 @@ Changing **Configure Sources** or the buy and sell rates refreshes open Marketpl
 
 ### Choose catalog sources
 
-Marketplace uses the D&D system's **Configure Sources** selection. Enable or disable compendiums there; Marketplace does not maintain a separate source list. Catalog browsing, shop search, prefab matching, checkout, GM approval, and compendium item links all use that selection. A compendium that is turned off is not listed, purchased, previewed, or used as a fallback. Shop product filters only narrow this set.
+Marketplace uses the D&D5e system's **Configure Sources** selection. Enable or disable compendiums there; Marketplace does not maintain a separate source list. Catalog browsing, shop search, prefab matching, checkout, GM approval, and compendium item links all use that selection. A compendium that is turned off is not listed, purchased, previewed, or used as a fallback. Shop product filters only narrow this set.
 
 ## Shared Locations
 
@@ -164,7 +164,7 @@ The player guide's **Marketplace field and action reference** covers all shared 
 | **Temporarily ignore buy and sell rates** | Uses list prices for global purchases and sales until cleared. Does not alter stored default rates or shop prices. |
 | **Approve / Deny** on a pending transaction card | Resolves the player's pending request after current permissions, item availability, and prices are checked. Approval applies inventory/currency changes once; denial leaves them unchanged. |
 
-![The global Morelord Marketplace open for a selected character](/docs-assets/morelord-marketplace/assets/global-marketplace-overview.png)
+![The global Morelord Marketplace open for a selected character](assets/global-marketplace-overview.png)
 
 *The global Marketplace shows the active character, available coin, Sell, Transfer, Buy, and Wishlist tabs, and—when available—the GM-only Manage Shops control. The screenshot predates the Transfer tab.*
 
@@ -182,7 +182,7 @@ For the global Marketplace, the selected token's actor is used when the user own
 
 Approvals apply only to player-initiated transactions in the unrestricted global Marketplace.
 
-![Pending Marketplace purchase cards with Approve and Deny controls](/docs-assets/morelord-marketplace/assets/gm-approval-card.png)
+![Pending Marketplace purchase cards with Approve and Deny controls](assets/gm-approval-card.png)
 
 *A pending approval card identifies the requester, item, total, and current status before the GM approves or denies the transaction.*
 
@@ -220,7 +220,7 @@ The panel reports the current tier and the most recent access check. Marketplace
 
 Shop Manager requires Tools Premium or Tools Champion access.
 
-![Shop Manager with the vendor library, store templates, and selected-shop editor](/docs-assets/morelord-marketplace/assets/shop-manager-overview.png)
+![Shop Manager with the vendor library, store templates, and selected-shop editor](assets/shop-manager-overview.png)
 
 *Shop Manager combines existing vendors, quick-start templates, import controls, and detailed identity, pricing, product, inventory, and restocking settings.*
 
@@ -363,7 +363,7 @@ Examples: an Uncommon capability permits Common and Uncommon normal products, bu
 
 Marketplace creates a linked shop actor with Observer access for players. A player opens the shop by double-clicking its token. Users who can open the token's HUD—normally a GM—also receive a Marketplace cart control there.
 
-![A selected scene-shop token with the Marketplace cart control in its Token HUD](/docs-assets/morelord-marketplace/assets/scene-shop-token.png)
+![A selected scene-shop token with the Marketplace cart control in its Token HUD](assets/scene-shop-token.png)
 
 *The Marketplace cart button appears in the Token HUD for GMs and other users allowed to open that HUD. Players normally open the same vendor by double-clicking its token.*
 
@@ -371,13 +371,13 @@ Opening the generated shop actor also redirects to the Marketplace shop interfac
 
 Within a shop, **Shopping As** controls which character or Group receives purchased items. **Paying From** controls which character or Group supplies the coins. Character inventories require Owner permission. A Group requires only membership through the player's assigned or owned character; no Group Owner grant is needed. A connected GM applies restricted Group mutations after validating membership. Group actors are listed first as eligible funding sources.
 
-![A scene shop showing reputation, shopper, funding actor, funds, stock, and cart](/docs-assets/morelord-marketplace/assets/shop-shopping-context.png)
+![A scene shop showing reputation, shopper, funding actor, funds, stock, and cart](assets/shop-shopping-context.png)
 
 *A vendor keeps the receiving character and payment source explicit while showing current reputation, funds, stock, and cart state.*
 
 ## Manage stock and restocking
 
-![Shop Manager product, inventory, random-stock, and restocking controls](/docs-assets/morelord-marketplace/assets/shop-manager-products-stock.png)
+![Shop Manager product, inventory, random-stock, and restocking controls](assets/shop-manager-products-stock.png)
 
 *Older screenshots show the previous inventory controls. The current editor uses Stock Plan and distinct product counts, without repeat-selection or separate Restocking controls.*
 
@@ -401,7 +401,7 @@ Select **Restock Now** to save the visible settings and apply the Stock Plan. Ne
 
 ### Carts, reservations, and stale shops
 
-![A scene shop warning that its configuration or stock changed after opening](/docs-assets/morelord-marketplace/assets/shop-stale-warning.png)
+![A scene shop warning that its configuration or stock changed after opening](assets/shop-stale-warning.png)
 
 *A stale shop disables the old transaction state and directs the shopper to Refresh, which reloads current data and clears the cart.*
 
@@ -442,7 +442,7 @@ Deleting a shop removes its shop definition, generated shop actor, and associate
 
 ### No items appear in Buy
 
-- Open **D&D → Configure Sources** and enable at least one Item compendium.
+- Open **D&D5e → Configure Sources** and enable at least one Item compendium.
 - Confirm the source compendium is available and not turned off there.
 - Clear active filters in the Buy sidebar.
 - For a shop, confirm its product options and rarities match the intended items.
@@ -465,7 +465,7 @@ Deleting a shop removes its shop definition, generated shop actor, and associate
 
 - Assign the user a character or grant Owner permission to an eligible character.
 - For shops, verify both **Shopping As** and **Paying From** have eligible actors.
-- Confirm the funding actor has a D&D currency record and enough coin.
+- Confirm the funding actor has a dnd5e currency record and enough coin.
 - Confirm global or shop-specific buying/selling is enabled.
 - If **Enable Locations** is on, confirm the shopper's current place has a Marketplace capability. Global Buy and Sell then follow that tier. A shop still trades the items in its own stock, and it is blocked where the current place has no Marketplace. See [Shared Locations](#shared-locations).
 - Check reputation; Hostile parties cannot trade.
@@ -480,7 +480,7 @@ Marketplace lists supported sellable item types with a positive price. Items fla
 
 ## Support
 
-Report reproducible problems at [Morelord Marketplace Issues](https://github.com/tmoreland72/morelord-marketplace/issues). Include the Marketplace version, Foundry version, D&D version, relevant console error, and steps to reproduce the problem.
+Report reproducible problems at [Morelord Marketplace Issues](https://github.com/tmoreland72/morelord-marketplace/issues). Include the Marketplace version, Foundry version, dnd5e version, relevant console error, and steps to reproduce the problem.
 
 ## Current catalog and shop controls
 
@@ -492,7 +492,7 @@ Eligible wishlist items receive a 1.25x selection weight during random restockin
 
 Use the shared Manage Locations action to edit Core Locations. Shopping As and Paying As remain separate choices, now with Core character portraits. Page and tab scroll positions are retained while browsing and updating carts.
 
-## D&D rarity compatibility
+## D&D 5e rarity compatibility
 
 Catalogs and shops accept legacy rarity fields and v6 rarity collections. Items with multiple rarities use the lowest listed rarity for classification and shop limits, matching the system single-rarity Item getter. An empty rarity collection is mundane; nonmagical items retain their existing Common catalog grouping.
 
@@ -500,7 +500,7 @@ Catalogs and shops accept legacy rarity fields and v6 rarity collections. Items 
 
 The GM’s **Temporarily ignore buy and sell rates (both ×1)** toggle applies list prices to global purchases and sales for everyone. Switch it off to resume the unchanged configured rates. It persists across reloads, leaves shop pricing alone, and clears global carts when changed. New shops copy the configured buy/sell rates; their values remain editable.
 
-Prefab choices show one entry per normalized shop name, keeping the variant with the most available matches. Previously saved prefab IDs remain resolvable. SRD items copied into other packs still honor their canonical D&D source exclusions.
+Prefab choices show one entry per normalized shop name, keeping the variant with the most available matches. Previously saved prefab IDs remain resolvable. SRD items copied into other packs still honor their canonical D&D5e source exclusions.
 
 ## Manually configured shop items
 
@@ -512,7 +512,7 @@ Choose **Manually added items only** under Stock Plan to offer only manual inven
 
 Older shops with generation disabled show **Keep existing stock (previous setup)**. This does not remove existing generated stock, restrict catalog products to manual additions, or replenish manual stock. Choose another plan to change that behavior.
 
-**Common** includes both mundane items (no rarity) and common magic items. It is not a mundane-only filter. Enable **Exclude magical items** under Products to reject the D&D Magical (`mgc`) property regardless of rarity. This also filters manually added and prefab listings, restock candidates, and checkout. The option defaults to off and does not alter the purchase list or player-selling rules. It depends on items having their Magical property correctly set.
+**Common** includes both mundane items (no rarity) and common magic items. It is not a mundane-only filter. Enable **Exclude magical items** under Products to reject the D&D5e Magical (`mgc`) property regardless of rarity. This also filters manually added and prefab listings, restock candidates, and checkout. The option defaults to off and does not alter the purchase list or player-selling rules. It depends on items having their Magical property correctly set.
 
 The purchase list and Current Inventory use the same Core section headings, count badges, Add Item actions, and item rows. Both show item artwork, a document link, available source details, and removal controls; inventory also has stock quantity controls.
 
@@ -529,13 +529,13 @@ Unpriced source items receive a rarity-based base price: Common 100 gp, Uncommon
 
 **Delete Shop** uses Core's shared confirmation. **Yes** deletes the selected shop and its shop actor/tokens. **No** is selected by default; **No** or closing the dialog cancels deletion.
 
-## Upcoming: Craft material wishes
+## Craft material wishes
 
-The development integration with Craftworks adds purchasable shortages from a character's **Craft Plan** to their **Wishlist** automatically. This is not yet in the published release. **Craft: N missing** shows the current shortage after counting that character and member-party inventory and materials already set aside. A generated entry clears when its shortage is filled or the recipe leaves the plan. A manually saved wish remains independently. Generated-only entries have a disabled Remove button explaining that the material must be acquired or its recipe removed from Craft; there is no additional setting or configuration.
+The integration with Craftworks adds purchasable shortages from a character's **Craft Plan** to their **Wishlist** automatically. **Craft: N missing** shows the current shortage after counting that character and member-party inventory and materials already set aside. A generated entry clears when its shortage is filled or the recipe leaves the plan. A manually saved wish remains independently. Generated-only entries have a disabled Remove button explaining that the material must be acquired or its recipe removed from Craft; there is no additional setting or configuration.
 
-These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
+These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D 5e Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
 
-The development Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
+The Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
 
 ## Integration Health shop review (next update)
 
@@ -557,7 +557,7 @@ The GM can browse Buy and edit an individual compendium product using **Edit ite
 | **Reset Override** | Opens **Reset Item Override**. **Reset Override** confirms removal of this item's corrections; **Cancel** keeps them. The source item is preserved. |
 | **Cancel** | Closes the editor without saving. A Configure Sources change also closes an open editor. |
 
-For example, correct a concrete magic item's missing rarity to **Rare**, enter **2500** in **Price (GP)**, and choose **Save Override**. The product uses a 2,500 GP base value while its compendium remains unchanged. Use a compatible base item and its Variant selector for a supported enchantment; supplying a price never makes the bare template merchandise.
+For example, correct a concrete magic item's missing rarity to **Rare**, enter **2500** in **Price (GP)**, and choose **Save Override**. The product uses a 2,500 GP base value while its compendium remains unchanged. Choose a compatible base item and Variant for supported enchantments; supplying a price never makes the bare template merchandise.
 
 ### Catalog Review and portable overrides
 
@@ -621,3 +621,8 @@ Default pricing uses the base item price plus the native template surcharge. Amm
 Ammunition always trades in **bundles of 20**. Buy/cart quantity **1** delivers 20 pieces; **2** delivers 40. Prices, stock counts, variance, and **Price (GP per bundle of 20)** apply to the whole bundle. Authored source prices are normalized from their quantity to 20. Sell quantity **1** removes 20 pieces, preserving loose leftovers; partial bundles cannot be sold. Pending ammunition requests created before bundle support are rejected without changing inventory or funds and must be resubmitted.
 
 Exports use **version 2**, storing a real base Item UUID and an optional `variant` field: `1`, `2`, `3`, `"adamantine"`, or `"mithral"`. Standard omits the field. **Import Overrides** accepts both version 1 and version 2. Matching uses UUID plus variant, so importing Mithral corrections does not change Standard or Adamantine. For example, a 600 GP Mithral correction exports `"variant": "mithral"` and `"priceCp": 60000` alongside the base armor UUID.
+
+
+## Party Overview
+
+The development build contributes permitted wishes, pending transactions, and new transaction-card history to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). **Open Wishlist** opens the selected character's Wishlist. Craft shortages come from Craftworks and allocate shared stock once; manual wishes remain separate. No second transaction log is created. This integration is not yet included in a published release.

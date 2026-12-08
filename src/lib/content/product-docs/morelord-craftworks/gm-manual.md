@@ -4,15 +4,15 @@ description: Install, configure, and operate Morelord Craftworks acquisition, cr
 slug: morelord-craftworks/gm
 product: morelord-craftworks
 audience: game-master
-version: 0.5.8
+version: 0.5.9
 foundry: 14
 ---
 
 # Morelord Craftworks Game Master Manual
 
-Morelord Craftworks gives a D&D world a connected system for harvesting creatures, gathering by terrain, generating encounter loot and hoards, managing materials and recipes, and running long-term crafting projects.
+Morelord Craftworks gives a dnd5e world a connected system for harvesting creatures, gathering by terrain, generating encounter loot and hoards, managing materials and recipes, and running long-term crafting projects.
 
-This manual applies to Morelord Craftworks 0.5.8, Foundry VTT v14, and D&D.
+This manual applies to Morelord Craftworks 0.5.8, Foundry VTT v14, and dnd5e 5.3 or later.
 
 ## Contents
 
@@ -50,7 +50,7 @@ Premium access is managed by Morelord Core. A content pack may also depend on of
 ### Requirements
 
 - Foundry Virtual Tabletop v14
-- D&D
+- dnd5e 5.3 or later
 - Morelord Core 0.9.7 or later. Update Core first, then refresh every connected GM and player client after updating Craftworks so each client registers the current source-availability socket handler. Coin conversion uses Core's currency API, which Core 0.9.1 does not include.
 - SocketLib 1.1.3 or later
 - Morelord Craftworks 0.5.8 or later
@@ -82,13 +82,13 @@ Acquisition and generator tools are GM-operated. Players can use the reference a
 
 Every Craftworks page has a **Documentation** button. Sections use the shared title and description layout; the page scrolls as a whole, with bottom actions in a separate footer. Recipe dialogs and catalog pickers use the same Core styling.
 
-![The Morelord Craftworks dashboard groups acquisition, crafting, and generator tools.](/docs-assets/morelord-craftworks/assets/craftworks-dashboard.png)
+![The Morelord Craftworks dashboard groups acquisition, crafting, and generator tools.](assets/craftworks-dashboard.png)
 
 ## Configure content and storage
 
 Open **Game Settings → Configure Settings → Module Settings → Morelord Craftworks**, then select **Configure Craftworks**.
 
-![Craftworks settings show account access, content packs, synchronization, storage, and acquisition rules.](/docs-assets/morelord-craftworks/assets/craftworks-settings-overview.png)
+![Craftworks settings show account access, content packs, synchronization, storage, and acquisition rules.](assets/craftworks-settings-overview.png)
 
 ### Account and content access
 
@@ -121,24 +121,24 @@ The recipe catalog does not include **1st-Level Spell** through **9th-Level Spel
 
 Ingredients stay with the recipe. A book pack does not have its own material list; Kibbles materials still come from Craftworks Standard, and Drakkenheim materials still come from the Drakkenheim pack, whichever book won the finished item.
 
-With Craftworks Standard, SRD 5.1, SRD 5.2, Player's Handbook, Dungeon Master's Guide, and Drakkenheim all enabled, and with those item compendiums installed and enabled in D&D **Configure Sources**, the dashboard total is **279**: SRD 5.1 supplies 4, the Player's Handbook supplies 55, the Dungeon Master's Guide supplies 144, and Drakkenheim supplies 76. SRD 5.2 adds no further recipe while the Dungeon Master's Guide is enabled. The four SRD 5.1 recipes are **Saddle, Exotic**, **Saddle, Pack**, **Saddlebag**, and **Merchant's Scale**, which have no matching handbook item. Recipe linking uses a book's item compendium only when **Configure Sources** allows that compendium. A recipe whose finished item comes from a compendium that is off there is omitted from the catalog, the crafting list, and the dashboard **Recipes** total. Craftworks does not leave the card up with the item link removed. An ingredient name is resolved only in that recipe's source book. It is not replaced with the same name from another pack. Changing **Configure Sources** rebuilds the recipe and material indexes and refreshes open Craftworks windows. Turning the compendium back on lists the recipe again. A custom recipe remains in **Recipe Manager** so its output can be pointed at an allowed item; it stays out of the catalog while that output compendium is off. If the SRD item compendiums are not installed, or those compendiums are disabled in **Configure Sources** or in the SRD content packs, those four recipes are absent and the total is 275. The renamed items above still load from the Dungeon Master's Guide when that compendium is allowed.
+With Craftworks Standard, SRD 5.1, SRD 5.2, Player's Handbook, Dungeon Master's Guide, and Drakkenheim all enabled, and with those item compendiums installed and enabled in dnd5e **Configure Sources**, the dashboard total is **279**: SRD 5.1 supplies 4, the Player's Handbook supplies 55, the Dungeon Master's Guide supplies 144, and Drakkenheim supplies 76. SRD 5.2 adds no further recipe while the Dungeon Master's Guide is enabled. The four SRD 5.1 recipes are **Saddle, Exotic**, **Saddle, Pack**, **Saddlebag**, and **Merchant's Scale**, which have no matching handbook item. Recipe linking uses a book's item compendium only when **Configure Sources** allows that compendium. A recipe whose finished item comes from a compendium that is off there is omitted from the catalog, the crafting list, and the dashboard **Recipes** total. Craftworks does not leave the card up with the item link removed. An ingredient name is resolved only in that recipe's source book. It is not replaced with the same name from another pack. Changing **Configure Sources** rebuilds the recipe and material indexes and refreshes open Craftworks windows. Turning the compendium back on lists the recipe again. A custom recipe remains in **Recipe Manager** so its output can be pointed at an allowed item; it stays out of the catalog while that output compendium is off. If the SRD item compendiums are not installed, or those compendiums are disabled in **Configure Sources** or in the SRD content packs, those four recipes are absent and the total is 275. The renamed items above still load from the Dungeon Master's Guide when that compendium is allowed.
 
 The Drakkenheim card keeps one enable/disable control and a Champion badge, with separate availability statuses for Dungeons of Drakkenheim and Monsters of Drakkenheim.
 
 ### Synchronize compendiums
 
-Craftworks automatically synchronizes when the first active GM enters the world and a relevant content signature has changed. The signature includes Craftworks and D&D versions, enabled content packs, Item compendiums allowed by D&D **Configure Sources**, and versions of active modules that supply those Item compendiums.
+Craftworks automatically synchronizes when the first active GM enters the world and a relevant content signature has changed. The signature includes Craftworks and dnd5e versions, enabled content packs, Item compendiums allowed by dnd5e **Configure Sources**, and versions of active modules that supply those Item compendiums.
 
-**Save Changes** is in the footer at the bottom right of the window, at the button’s own width. It saves the settings and waits for a fresh compendium sync before closing. If synchronization fails, saved settings remain and the window stays open with an error so you can retry. Select **Sync with Compendiums** after installing or updating source content, changing D&D's configured sources, or troubleshooting a missing material or recipe. Synchronization updates Craftworks material compendiums, refreshes external Item discovery, and rebuilds the recipe index.
+**Save Changes** is in the footer at the bottom right of the window, at the button’s own width. It saves the settings and waits for a fresh compendium sync before closing. If synchronization fails, saved settings remain and the window stays open with an error so you can retry. Select **Sync with Compendiums** after installing or updating source content, changing dnd5e's configured sources, or troubleshooting a missing material or recipe. Synchronization updates Craftworks material compendiums, refreshes external Item discovery, and rebuilds the recipe index.
 
-Generated compendium-backed rewards respect the D&D **Configure Sources** selection. A disabled source is excluded when results are generated and checked again before an award is committed.
+Generated compendium-backed rewards respect the dnd5e **Configure Sources** selection. A disabled source is excluded when results are generated and checked again before an award is committed.
 
 ### Choose the acquisition recipient
 
 By default, Harvest and Gather materials go to the participating character. To centralize resources:
 
 1. Enable **Use Party Actor for Acquired Materials**.
-2. Choose a D&D Group actor under **Party Recipient Actor**.
+2. Choose a dnd5e Group actor under **Party Recipient Actor**.
 3. Save the configuration.
 
 The selected Group actor becomes the default recipient for supported acquisition awards. Loot and Hoard also let the GM choose from player characters and Group actors before awarding a result.
@@ -170,7 +170,7 @@ The final Gather DC is the terrain value plus the global modifier.
 
 The Loot settings independently enable materials, coin, and special treasure. Chance modifiers tune the frequency of each category, while material-quantity and coin multipliers adjust result sizes.
 
-Potion and spell-scroll rewards use enabled D&D Item sources. Material components remain the most common results and potions are more common than spell scrolls.
+Potion and spell-scroll rewards use enabled dnd5e Item sources. Material components remain the most common results and potions are more common than spell scrolls.
 
 ## Manage materials and recipes
 
@@ -204,9 +204,9 @@ The **Loot** pill appears only for materials with a positive-weight result in th
 
 Standard material loot now includes all 172 Standard catalog materials. Newly added Trivial/Common materials appear in CR 0–4, Uncommon in CR 5–10, Rare in CR 11–16, and Very Rare/Legendary in CR 17+. The pools contain 116, 25, 18, and 25 distinct results respectively, including retained original results. Original quantities and weights remain; additions yield one unit with weight 2. The material-drop chance is unchanged, but the broader pools change each material's selection odds. Creature type does not restrict material loot; gathered and processed goods can be found among possessions.
 
-![The Materials browser combines catalog totals, search, tri-state filters, and rich material cards.](/docs-assets/morelord-craftworks/assets/materials-browser-overview.png)
+![The Materials browser combines catalog totals, search, tri-state filters, and rich material cards.](assets/materials-browser-overview.png)
 
-![Drakkenheim materials are organized into concise setting-specific families.](/docs-assets/morelord-craftworks/assets/materials-drakkenheim-families.png)
+![Drakkenheim materials are organized into concise setting-specific families.](assets/materials-drakkenheim-families.png)
 
 Recipe filters cover Knowledge, Content Pack, Category, Preferred Artisan Tool, Rarity, and ingredient tags. Those rows do not show a catalog count. The heading above the results shows how many recipes match.
 
@@ -218,9 +218,9 @@ Recipes are either **Known** or **Unknown**. An Unknown recipe remains discovera
 
 Use **Mark Context Known** or **Mark Context Unknown** to update only the recipes matched by the current search and filters. This makes it possible to reveal a family of recipes without changing unrelated entries.
 
-![The Recipes browser exposes knowledge controls, filters, requirements, and crafting status.](/docs-assets/morelord-craftworks/assets/recipes-browser-overview.png)
+![The Recipes browser exposes knowledge controls, filters, requirements, and crafting status.](assets/recipes-browser-overview.png)
 
-![Drakkenheim recipes remain visibly attributed while using the normal Craftworks recipe workflow.](/docs-assets/morelord-craftworks/assets/recipes-drakkenheim.png)
+![Drakkenheim recipes remain visibly attributed while using the normal Craftworks recipe workflow.](assets/recipes-drakkenheim.png)
 
 ### Create and manage custom recipes
 
@@ -244,7 +244,7 @@ Craftworks exposes marked and active crafting projects to Morelord Downtime. Ope
 
 Standard Craftworks recipes advance through two-hour crafting attempts. Starting a project sets the chosen materials and items aside from inventory. Successful checks advance progress. The recipe card never shows more successes than the craft requires. A failed check spends the two hours and does not advance the project. Those materials and items are not lost. They stay set aside for the next attempt. On the recipe card, each reserved ingredient in **Requirements** shows a **Set aside for this craft** badge with the quantity held. The section also says: Materials are set aside, not lost, until the craft finishes or is abandoned. **Cancel** returns them to the inventories they came from. The Craft window and the failed check’s chat card both say so. Recipe cards show the artisan tool and recipe DC. Missing tool possession or proficiency imposes disadvantage at that same DC. Drakkenheim recipes complete without a roll once their requirements are met.
 
-![The Craft workspace separates filtering, crafter and inventory context, requirements, and project progress.](/docs-assets/morelord-craftworks/assets/craft-workspace.png)
+![The Craft workspace separates filtering, crafter and inventory context, requirements, and project progress.](assets/craft-workspace.png)
 
 ## Shared Locations
 
@@ -337,14 +337,14 @@ Harvest is a synchronized session in which players test their characters against
 
 1. Keep defeated creature tokens on the active scene.
 2. Open **Craftworks → Harvest**.
-3. Review the detected defeated D&D NPC tokens.
+3. Review the detected defeated dnd5e NPC tokens.
 4. Include actual harvestable creatures and exclude shopkeepers, traps, or other defeated NPC-based tokens.
 5. Use **Select All** or **Clear All** when useful.
 6. Review creature type, CR, Harvest DC, rarity, components, and special instructions.
 7. Select the participating player characters. Defaults follow the primary populated party, then player-owned characters, and the last successful selection is remembered.
 8. Select **Start Harvest**.
 
-![The GM Harvest preflight identifies defeated creatures and lets the GM include participants and select participating characters.](/docs-assets/morelord-craftworks/assets/harvest-gm-preflight.png)
+![The GM Harvest preflight identifies defeated creatures and lets the GM include participants and select participating characters.](assets/harvest-gm-preflight.png)
 
 At least one defeated NPC and one player character must be selected. Each selected character controlled by a connected player receives an independent Harvest window. One user controlling two selected characters receives two character-titled windows with separate checks and claims. Offline characters receive a character-specific window on the GM’s client. Use **Roll as GM** to open it again and make checks or choose components on their behalf.
 
@@ -356,7 +356,7 @@ A claim reserves a component but does not add it to inventory. Open Harvest wind
 
 **Next** replaces the current creature after its check and available claims are resolved. **Skip Remaining** ends the character’s remaining opportunities; on the last creature, **Done** is the only navigation button and can also finish without taking a remaining claim. Both finish actions mark that character **Harvesting Completed** in the GM’s progress view and close their window. Existing claims remain reserved for **Finalize Harvest**. Reopening a completed character shows their claim ledger without further checks or claims.
 
-![The GM view tracks every participant's checks, outcomes, and component claims in real time.](/docs-assets/morelord-craftworks/assets/harvest-gm-results.png)
+![The GM view tracks every participant's checks, outcomes, and component claims in real time.](assets/harvest-gm-results.png)
 
 ### Finalize, reset, or cancel
 
@@ -366,7 +366,7 @@ A claim reserves a component but does not add it to inventory. Open Harvest wind
 
 Finalization is designed to avoid duplicate delivery if it is retried after an interruption.
 
-![A finalized Harvest produces a consolidated, linked award card.](/docs-assets/morelord-craftworks/assets/harvest-award-chat-card.png)
+![A finalized Harvest produces a consolidated, linked award card.](assets/harvest-award-chat-card.png)
 
 ## Run Gather
 
@@ -377,16 +377,16 @@ Gather is a GM-started, scene-based opportunity for individual characters.
 3. Review the displayed DC and active participants.
 4. Select participants using the same party-priority character picker as Harvest. The previous successful selection is remembered.
 5. Start the session. Connected players receive independent character windows. Offline characters open on the GM’s client; **Roll as GM** reopens their Gathering window. The character’s skills and inventory recipient are used in either case.
-6. Players choose an allowed skill and make the configured D&D roll, or decline.
+6. Players choose an allowed skill and make the configured dnd5e roll, or decline.
 7. Successful results award a material appropriate to the terrain.
 
 Gather attempts are tracked per character and scene. Reopening the tool does not grant unlimited repeat attempts. Use the GM reset control only when the scene should offer a new opportunity.
 
-![The GM Gather preflight selects terrain, shows its DC, and identifies eligible participants.](/docs-assets/morelord-craftworks/assets/gather-gm-preflight.png)
+![The GM Gather preflight selects terrain, shows its DC, and identifies eligible participants.](assets/gather-gm-preflight.png)
 
-![The reset state makes the scene-level attempt controls explicit.](/docs-assets/morelord-craftworks/assets/gather-gm-reset-state.png)
+![The reset state makes the scene-level attempt controls explicit.](assets/gather-gm-reset-state.png)
 
-![A completed Gather award is summarized in chat with its material and recipient.](/docs-assets/morelord-craftworks/assets/gather-reward-chat-card.png)
+![A completed Gather award is summarized in chat with its material and recipient.](assets/gather-reward-chat-card.png)
 
 ## Generate encounter loot
 
@@ -399,13 +399,13 @@ Loot is a party-level post-combat workflow and resolves applicable defeated crea
 5. Choose a player character or Group actor under **Recipient**.
 6. Select **Award Encounter Loot**.
 
-A result can include materials, coin, potions, spell scrolls, and special treasure. Loot and Hoard convert coin amounts with Morelord Core's D&D rates for pp, gp, ep, sp, and cp. The standard rates remain 1 pp = 10 gp and 1 gp = 2 ep = 10 sp = 100 cp. A world that changes the D&D currency conversion uses those rates. The final award is summarized in a consolidated public chat card with clickable item references. When Core provides its item card, Craftworks uses that card. Clicking the row outside the item name opens that document when Configure Sources allows it. A disabled source warns that the source is disabled in Configure Sources and does not open.
+A result can include materials, coin, potions, spell scrolls, and special treasure. Loot and Hoard convert coin amounts with Morelord Core's dnd5e rates for pp, gp, ep, sp, and cp. The standard rates remain 1 pp = 10 gp and 1 gp = 2 ep = 10 sp = 100 cp. A world that changes the dnd5e currency conversion uses those rates. The final award is summarized in a consolidated public chat card with clickable item references. When Core provides its item card, Craftworks uses that card. Clicking the row outside the item name opens that document when Configure Sources allows it. A disabled source warns that the source is disabled in Configure Sources and does not open.
 
-![Encounter Loot begins with the resolved creatures, enabled reward categories, and recipient context.](/docs-assets/morelord-craftworks/assets/loot-gm-setup.png)
+![Encounter Loot begins with the resolved creatures, enabled reward categories, and recipient context.](assets/loot-gm-setup.png)
 
-![The generated Encounter Haul can be inspected, rerolled, reset, and awarded.](/docs-assets/morelord-craftworks/assets/loot-gm-results.png)
+![The generated Encounter Haul can be inspected, rerolled, reset, and awarded.](assets/loot-gm-results.png)
 
-![The Encounter Loot award card consolidates the delivered result.](/docs-assets/morelord-craftworks/assets/loot-award-chat-card.png)
+![The Encounter Loot award card consolidates the delivered result.](assets/loot-award-chat-card.png)
 
 ## Generate a treasure hoard
 
@@ -419,13 +419,13 @@ Use Hoard for a vault, cache, lair, reward chest, or other accumulated treasure 
 
 Every generated hoard includes potion and spell-scroll rewards in addition to its other configured results. The open icon on a special-treasure row opens that item. Choosing an item from search adds it to the hoard and does not open its sheet. Awards produce a consolidated chat card. When Core provides its item card, that card is the one posted.
 
-![Hoard setup provides a challenge range and recipient before generation.](/docs-assets/morelord-craftworks/assets/hoard-gm-setup.png)
+![Hoard setup provides a challenge range and recipient before generation.](assets/hoard-gm-setup.png)
 
-![A generated hoard combines materials, consumables, currency, and special treasure.](/docs-assets/morelord-craftworks/assets/hoard-gm-results.png)
+![A generated hoard combines materials, consumables, currency, and special treasure.](assets/hoard-gm-results.png)
 
-![The hoard summary presents the generated cache before delivery.](/docs-assets/morelord-craftworks/assets/hoard-summary-chat-card.png)
+![The hoard summary presents the generated cache before delivery.](assets/hoard-summary-chat-card.png)
 
-![The final hoard card records what the chosen recipient received.](/docs-assets/morelord-craftworks/assets/hoard-award-chat-card.png)
+![The final hoard card records what the chosen recipient received.](assets/hoard-award-chat-card.png)
 
 ## Delerium Search
 
@@ -461,9 +461,9 @@ Each potion or scroll result defaults to **Quantity 1**. Change the result’s Q
 
 ### Magic Item Generator
 
-Open **Tools → Magic Item Generator**, select categories and a rarity, then select **Generate** to draw one random magic item from enabled D&D Item compendiums. This premium GM utility has no quantity controls, vendor name, or duplicate checkbox.
+Open **Tools → Magic Item Generator**, select categories and a rarity, then select **Generate** to draw one random magic item from enabled D&D5e Item compendiums. This premium GM utility has no quantity controls, vendor name, or duplicate checkbox.
 
-Items without a recognized magic-item rarity and nonphysical documents are excluded. Legacy rarity fields and D&D rarity sets are supported; multi-rarity items use their lowest rarity, matching the shared Core item reader. Duplicate names within the same category/rarity prefer the configured source priority. Add Item omits items already in the draft.
+Items without a recognized magic-item rarity and nonphysical documents are excluded. Legacy rarity fields and D&D5e v6 rarity sets are supported; multi-rarity items use their lowest rarity, matching the shared Core item reader. Duplicate names within the same category/rarity prefer the configured source priority. Add Item omits items already in the draft.
 
 Open linked source Items, use **Add Item** to choose another item from the searchable catalog, remove entries, **Reroll**, or **Go Back** to change filters. **Display Results in Chat** shares the linked list. The draft lasts while the window remains open; generating and sharing do not change inventories.
 
@@ -471,13 +471,13 @@ Open linked source Items, use **Add Item** to choose another item from the searc
 
 Category changes immediately update the available counts for every rarity, including zero when all categories are disabled.
 
-Open **Potion Generator**, choose quantities with the numeric fields or visible up/down controls, and generate a result from enabled D&D sources. Use **Display Results in Chat** to share a draft—such as a shop's current stock—without creating or awarding Items. To award it, choose a recipient and create the award. The source is validated again before delivery.
+Open **Potion Generator**, choose quantities with the numeric fields or visible up/down controls, and generate a result from enabled dnd5e sources. Use **Display Results in Chat** to share a draft—such as a shop's current stock—without creating or awarding Items. To award it, choose a recipient and create the award. The source is validated again before delivery.
 
-![Potion Generator setup controls the number of random potions to draw.](/docs-assets/morelord-craftworks/assets/potion-generator-setup.png)
+![Potion Generator setup controls the number of random potions to draw.](assets/potion-generator-setup.png)
 
-![Generated potions show their names, sources, document links, recipient, and reroll control.](/docs-assets/morelord-craftworks/assets/potion-generator-results.png)
+![Generated potions show their names, sources, document links, recipient, and reroll control.](assets/potion-generator-results.png)
 
-![The potion award card records quantities, rarities, and recipient.](/docs-assets/morelord-craftworks/assets/potion-award-chat-card.png)
+![The potion award card records quantities, rarities, and recipient.](assets/potion-award-chat-card.png)
 
 ### Spell Scroll Generator
 
@@ -491,13 +491,13 @@ Below Schools of Magic, choose **Generate By → Spell Level** or **Rarity**. Th
 6. Choose the recipient.
 7. Select **Award Generated Spell Scrolls**.
 
-Generated scrolls use D&D's native scroll conversion, preserve the selected spell's usable mechanics, support levels above 1, and keep a link to the source spell. Craftworks also installs one scroll Item per spell into the Craftworks Spell Scrolls compendium. The recipe catalog does not add a separate generic recipe for spell levels 1 through 9.
+Generated scrolls use dnd5e's native scroll conversion, preserve the selected spell's usable mechanics, support levels above 1, and keep a link to the source spell. Craftworks also installs one scroll Item per spell into the Craftworks Spell Scrolls compendium. The recipe catalog does not add a separate generic recipe for spell levels 1 through 9.
 
-![Spell Scroll Generator accepts independent quantities for cantrips and spell levels 1 through 9.](/docs-assets/morelord-craftworks/assets/spell-scroll-generator-setup.png)
+![Spell Scroll Generator accepts independent quantities for cantrips and spell levels 1 through 9.](assets/spell-scroll-generator-setup.png)
 
-![Generated scrolls are grouped by level and retain visible source attribution.](/docs-assets/morelord-craftworks/assets/spell-scroll-generator-results.png)
+![Generated scrolls are grouped by level and retain visible source attribution.](assets/spell-scroll-generator-results.png)
 
-![The spell-scroll award card shows the created Items, rarities, quantities, and recipient.](/docs-assets/morelord-craftworks/assets/spell-scroll-award-chat-card.png)
+![The spell-scroll award card shows the created Items, rarities, quantities, and recipient.](assets/spell-scroll-award-chat-card.png)
 
 ### Customize potion and scroll results
 
@@ -517,11 +517,11 @@ Use an item's trash button to remove that individual entry; duplicates are separ
 
 Craftworks creates one custom spellbook Item containing clickable spell links and posts a public award card. When Core provides its item card, that card is the one posted. The book and its spells stay grouped by level.
 
-![Spellbook Generator accepts a book name and independent spell counts at every level.](/docs-assets/morelord-craftworks/assets/spellbook-generator-setup.png)
+![Spellbook Generator accepts a book name and independent spell counts at every level.](assets/spellbook-generator-setup.png)
 
-![The generated spellbook draft groups linked spells by level and supports rerolling before delivery.](/docs-assets/morelord-craftworks/assets/spellbook-generator-results.png)
+![The generated spellbook draft groups linked spells by level and supports rerolling before delivery.](assets/spellbook-generator-results.png)
 
-![The awarded spellbook card preserves its name, recipient, level structure, and clickable spell references.](/docs-assets/morelord-craftworks/assets/spellbook-award-chat-card.png)
+![The awarded spellbook card preserves its name, recipient, level structure, and clickable spell references.](assets/spellbook-award-chat-card.png)
 
 ## Exceptional content: Monsters of Drakkenheim
 
@@ -573,7 +573,7 @@ If the official Drakkenheim creature or harvesting data cannot be resolved, Craf
 
 ## Troubleshooting
 
-If Hoard or Loot reports **No eligible magic items were found**, check D&D **Configure Sources** and enable a visible Item compendium containing magic items. Special treasure searches those enabled compendiums; world Items are not included. Craftworks 0.5.5 fixes a compendium-index error that could cause this warning even when eligible sources were enabled. After updating, reload Foundry and generate a new result.
+If Hoard or Loot reports **No eligible magic items were found**, check D&D5e **Configure Sources** and enable a visible Item compendium containing magic items. Special treasure searches those enabled compendiums; world Items are not included. Craftworks 0.5.5 fixes a compendium-index error that could cause this warning even when eligible sources were enabled. After updating, reload Foundry and generate a new result.
 
 When harvesting gives unexpected materials, use Core's **Download Troubleshooting File** before **Sync with Compendiums**, and download a second file afterward. With updated Core and Craftworks, the report includes pack configuration and access, catalog counts, known compendium availability and source filters, sync status, and recent harvest fallback reasons. It contains no creature identities or raw console logs. Recent outcomes reset when that client reloads; reproduce the issue and export from the GM client that performed the harvest.
 
@@ -581,7 +581,7 @@ When harvesting gives unexpected materials, use Core's **Download Troubleshootin
 
 - Confirm the corresponding Content Pack is enabled and available.
 - Confirm required official content is installed.
-- Check D&D **Configure Sources** for the expected Item compendium.
+- Check dnd5e **Configure Sources** for the expected Item compendium.
 - Select **Sync with Compendiums** in Craftworks Settings.
 - Reopen the browser after synchronization finishes.
 
@@ -605,7 +605,7 @@ Claims are reservations. Select **Finalize Harvest** to commit them to the resol
 
 ### A generated reward is missing or cannot be awarded
 
-Confirm its compendium remains enabled in D&D **Configure Sources**. Craftworks validates source availability when generating and again when awarding.
+Confirm its compendium remains enabled in dnd5e **Configure Sources**. Craftworks validates source availability when generating and again when awarding.
 
 ### Drakkenheim components are not appearing
 
@@ -625,9 +625,9 @@ Check the selected **Ingredient Inventory**. A requirement can depend on canonic
 
 ## Support
 
-Report reproducible problems at [Morelord Craftworks Issues](https://github.com/tmoreland72/morelord-craftworks/issues). Include Craftworks, Foundry, and D&D versions; the active content packs; relevant console errors; and steps to reproduce the problem.
+Report reproducible problems at [Morelord Craftworks Issues](https://github.com/tmoreland72/morelord-craftworks/issues). Include Craftworks, Foundry, and dnd5e versions; the active content packs; relevant console errors; and steps to reproduce the problem.
 
-## D&D rarity compatibility
+## D&D 5e rarity compatibility
 
 Potion, treasure, recipe, and material workflows accept legacy rarity fields and v6 rarity collections. Where one rarity is needed, the lowest listed rarity is used, matching the system Item getter. Existing items and recipe identifiers do not need a migration.
 
@@ -648,8 +648,18 @@ Drakkenheim creatures require no separate creature check; the single session che
 
 ### Delerium Search skill choices
 
-Delerium Search opens a character-specific window using the same layout as Gather: character portrait, a Search Check panel with **Arcana**, **Investigation**, and **Survival** skill buttons and signed bonuses, followed by **Decline** and **Close** footer actions. Select a skill to open the native D&D roll dialog, where advantage, disadvantage, and roll adjustments are configured. Cancelling leaves the search pending. **Decline** submits no roll. The GM summary offers **Reopen Search / Roll as GM** for pending characters; it reopens the connected player's window or opens it for the GM when that player is offline. The GM can use the same controls for offline characters, including players who disconnect while a request is pending. Each character resolves only once; search results and awards keep their existing visibility.
+Delerium Search opens a character-specific window using the same layout as Gather: character portrait, a Search Check panel with **Arcana**, **Investigation**, and **Survival** skill buttons and signed bonuses, followed by **Decline** and **Close** footer actions. Select a skill to open the native D&D5e roll dialog, where advantage, disadvantage, and roll adjustments are configured. Cancelling leaves the search pending. **Decline** submits no roll. The GM summary offers **Reopen Search / Roll as GM** for pending characters; it reopens the connected player's window or opens it for the GM when that player is offline. The GM can use the same controls for offline characters, including players who disconnect while a request is pending. Each character resolves only once; search results and awards keep their existing visibility.
 
-## Upcoming Craft plan and Gathering features
+## Craft plan and Gathering features
 
-The development build adds plan-wide material totals, Marketplace shortage wishes, needed-material reward preferences, and deferred Gathering summaries. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan). These features are not yet in the published release.
+Version 0.5.9 adds plan-wide material totals, Marketplace shortage wishes, needed-material reward preferences, and deferred Gathering summaries. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
+
+
+## Research
+
+In the development build, **Recipes → Research** discovers recipes from acquired ingredients in the selected character and member Party inventories without consuming them. Purchased supplies such as vials can be missing. The GM setting **Discover Recipes Through Research** is enabled by default. See [Research](https://morelordgaming.com/docs/morelord-craftworks#research) for ingredient classification, quantities, character knowledge, and all controls. Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview) combines craft shortages and recent discoveries. This feature is not yet included in a published release.
+
+
+### Research chat card
+
+Each successful **Research** action posts one **Recipes Learned** chat card naming every newly learned recipe. The card is whispered to the character's owners and GMs. Click a recipe name to open it in **Recipes** for that character; normal ownership, Content Pack, and Configure Sources restrictions still apply. The count notification remains. Research with no new discoveries creates no card, and earlier discoveries are not retroactively posted. Cards remain in chat until deleted.
