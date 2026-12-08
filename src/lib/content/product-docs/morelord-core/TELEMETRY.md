@@ -1,10 +1,10 @@
 ---
-title: 'Morelord Core: Usage and Error Reporting'
-description: 'Reporting consent, privacy, event coverage, and troubleshooting.'
-slug: 'morelord-core/telemetry'
-product: 'morelord-core'
-audience: 'game-master'
-version: '0.9.4'
+title: "Morelord Core: Usage and Error Reporting"
+description: "Reporting consent, privacy, event coverage, and troubleshooting."
+slug: "morelord-core/telemetry"
+product: "morelord-core"
+audience: "game-master"
+version: "0.10.0"
 foundry: 14
 ---
 
@@ -34,14 +34,14 @@ Core sends up to 25 events every minute to /api/foundry/telemetry at the configu
 
 ## First instrumented features
 
-| Module           | Events                                                                                                                                                                                          |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Journeys         | Dashboard, journey creation/arrival and phase changes                                                                                                                                           |
-| Downtime         | Dashboard/training/sourcing/research windows; project create/collect/cancel, session create/start/finalize, time allocation                                                                     |
-| Craftworks       | Dashboard, recipes, crafting, harvesting, gathering, loot, hoards, delerium, potions and materials windows; crafting start/check/complete, harvest start/claim, loot and hoard roll/award calls |
-| Marketplace      | Marketplace and shop manager windows; shop checkout, catalog buys and sells                                                                                                                     |
-| Encounters       | Builder, custom/generated selection and roster windows; caught generation errors                                                                                                                |
-| Character Export | Export attempts/completion/failure when Core is active; Core remains optional                                                                                                                   |
+| Module | Events |
+| --- | --- |
+| Journeys | Dashboard, journey creation/arrival and phase changes |
+| Downtime | Dashboard/training/sourcing/research windows; project create/collect/cancel, session create/start/finalize, time allocation |
+| Craftworks | Dashboard, recipes, crafting, harvesting, gathering, loot, hoards, delerium, potions and materials windows; crafting start/check/complete, harvest start/claim, loot and hoard roll/award calls |
+| Marketplace | Marketplace and shop manager windows; shop checkout, catalog buys and sells |
+| Encounters | Builder, custom/generated selection and roster windows; caught generation errors |
+| Character Export | Export attempts/completion/failure when Core is active; Core remains optional |
 
 Morelord Compendium is private-game content and is excluded from usage, error and download reporting. No Campaign Manager events. Fixed event codes carry no actor, item, recipe, journey or world identifiers. Module integrations use optional Core API calls to preserve compatibility with existing Core versions.
 
@@ -59,7 +59,10 @@ The repeatable browser runner is tools/verify-telemetry-foundry.mjs. Set MORELOR
 
 September 18, 2026: Foundry 14.368 / D&D live checks passed: GM 7, player 4 with 2 intentional GM-only skips. The GM run includes a real Downtime window open/rerender (one event), local HTTP delivery, sanitized error frames and error-only consent without breadcrumbs. Privacy controls were rendered and inspected at 460px and 360px. The local website accepted unconnected reports and CORS preflight, rejected unexpected fields, protected the admin route, and stored duplicate retries once. Full gameplay completion coverage and additional theme verification remain outstanding; this is not a compatibility certification. No public deployment or module release was performed.
 
+
 Credential follow-up: automated client/server credential tests and the running local website API passed (missing credential 401, valid and retry 200, mismatched world 403). The final credential-enabled Foundry delivery rerun remains outstanding: the development data directory is in use by the existing Dev1 server, so the earlier demo1 instance was not restarted. Earlier in-game results above predate the reporting-credential handshake.
+
+
 
 ## September 20 release verification
 

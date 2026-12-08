@@ -1,4 +1,5 @@
 ---
+version: 0.5.0
 title: Player Guide
 description: Player participation and document access in Morelord Encounters.
 slug: morelord-encounters/player-guide
@@ -19,12 +20,12 @@ The GM presents scenes, places creatures, and shares appropriate handouts. Encou
 
 ## Pages and controls
 
-There are currently no player-editable Encounters forms or settings. The builder, configuration window, saved encounter library, and story authoring controls are GM tools. The **Morelord Encounters** button in **Morelord Tools** is GM-only and is hidden from players. Player-facing campaign documents are handouts the GM explicitly shares.
+There are currently no player-editable Encounters forms or settings. The builder, configuration window, saved encounter library, and story authoring controls are GM tools. The **Morelord Encounters** button in **Token Controls** is GM-only and is hidden from players. Player-facing campaign documents are handouts the GM explicitly shares.
 
-| Visible control or content        | Explanation                                                                                                                                              |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Documentation**                 | Opens the module's documentation on the Morelord Gaming website in a new browser tab. Use the website's nested navigation to select sections and guides. |
-| **Shared journal page / handout** | Campaign content shared by the GM. Access follows Foundry document permissions; private GM notes are not revealed automatically.                         |
+| Visible control or content | Explanation |
+| --- | --- |
+| **Documentation** | Opens the module's documentation on the Morelord Gaming website in a new browser tab. Use the website's nested navigation to select sections and guides. |
+| **Shared journal page / handout** | Campaign content shared by the GM. Access follows Foundry document permissions; private GM notes are not revealed automatically. |
 
 ## Troubleshooting
 
@@ -37,3 +38,8 @@ The [GM Manual](/docs/morelord-encounters/gm-manual) explains installation, conf
 **Mass Combat is an alpha feature.** It is available for testing and feedback, and its behavior may change.
 
 Mass Combat is GM-only. Your GM can deploy saved encounter rosters on their own initiative turns during scheduled rounds and resolve batches of ordinary attacks. It sends no player roll requests. Continue normal character turns unless your GM instructs otherwise.
+
+
+## Saved encounter notes and reinforcements (next update after 0.4.6)
+
+Saved encounter editing, Notes, and reinforcement preparation are GM-only. Notes are not posted to player chat or shared automatically. Mass Combat can schedule an entire encounter: starting creatures arrive at round one and reinforcements follow later; player turns remain unchanged.

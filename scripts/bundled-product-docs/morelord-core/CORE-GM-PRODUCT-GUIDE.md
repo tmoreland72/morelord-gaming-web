@@ -4,7 +4,7 @@ description: Connect a Foundry VTT world to Morelord Gaming and manage shared pr
 slug: morelord-core
 product: morelord-core
 audience: game-master
-version: 0.9.7
+version: 0.10.0
 foundry: 14
 ---
 
@@ -22,7 +22,6 @@ Morelord Core provides shared account access, Locations, user participation cont
 
 Reviewed against local Core 0.3.13 on September 23, 2026. This implementation review is not a new compatibility test or public-release announcement.
 
-Recording check: the public Core 0.3.13 package installed from Foundry's catalog does not include the one-time reporting notice described below from the development worktree. In that package, open **Connect or Manage Account → Core Settings** to choose reporting preferences directly. The video documentation must follow the installed package's actual controls.
 
 This guide is for Game Masters. **Token Distance Indicator** and **Reaction Used** are world settings changed by a GM. Players do not need to configure account access.
 
@@ -536,4 +535,123 @@ Integration authors can use `MorelordCore.ui.openOptionPicker({choices, selected
 
 ## Confirmation and numeric control styling
 
-The development build uses the standard orange primary action for **Yes** in Core confirmations, including destructive confirmations. **No** remains the safe default for destructive actions; closing still cancels. Shared numeric controls support compact width for short values. Journeys uses them for duration and Days fields.
+Version 0.10.0 uses the standard orange primary action for **Yes** in Core confirmations, including destructive confirmations. **No** remains the safe default for destructive actions; closing still cancels. Shared numeric controls support compact width for short values. Journeys uses them for duration and Days fields.
+
+
+## Integration Health (version 0.10.0)
+
+Open **Game Settings → Morelord Core → Integration Health → Inspect Integrations** as a GM. The menu is GM-only. Opening runs a read-only inspection of active public Morelord modules: required and optional module dependencies and supported versions, published runtime APIs, Core’s shared API/socket availability, packs excluded by D&D5e Configure Sources, and stored UUID or recognized document-ID references in world settings. Account credentials and token/cache/telemetry settings are excluded. Only active modules in the Morelord Tools catalog are included; unrelated modules are inspected only as declared dependencies or referenced content. It does not scan all world documents or all compendium content.
+
+Findings are grouped by module. **error** indicates a required integration or enabled trigger is unavailable; **warning** indicates a missing association, manual review, or an inspection that could not establish a result; **info** includes successful checks, optional integrations, source restrictions, disabled triggers, and retained history. A source-disabled document is not loaded or labeled broken. Each finding explains what is affected and a repair or review action. Scanning never changes module activation, Configure Sources, settings, permissions, or documents. A separately reviewed and confirmed Fix It action changes only its owning record.
+
+| Field or action | Values and effect |
+| --- | --- |
+| **Show** | **Needs attention** (default) or **All findings**, which includes informational findings. |
+| **Open Document** | When a finding has an affected document, opens its native sheet read-only. It respects Configure Sources and cannot open missing documents. |
+| **Scan Again** | Repeats the inspection; disabled with an explanation while scanning. Source changes refresh an open report. |
+| **Export Report** | Downloads `inspection-report.json` locally. Disabled while scanning. Reports may include private document names, settings paths, and UUIDs; no credentials or account tokens are included. Nothing is uploaded automatically. |
+| **Documentation** | Opens this website guide in a new browser tab. |
+| **Close** | Closes the report and cancels an active scan. |
+
+Long or unreadable records produce explicit incomplete-inspection findings. A clean result covers only the checks actually performed; it does not certify every integration, campaign document, asset, or external service.
+
+### Integration health and shared report APIs
+
+```js
+const report = await MorelordCore.health.scan(); // GM only: {findings, summary}
+await MorelordCore.health.open();
+await MorelordCore.ui.openChatMessage(game.messages.get(messageId));
+```
+
+`openChatMessage` reopens the existing native card at a readable on-screen size above other windows. It respects message visibility, creates no request or result, and changes no document data.
+
+`MorelordCore.ui.openFindingsReport({id, title, description, scan, documentation})` supplies the same shared report UI to independent consumers. `scan({signal, onProgress})` returns `{findings, summary}`; each finding has `group`, `severity` (`error`, `warning`, or `info`), `title`, `detail`, `remedy`, and optional `ownerUuid`. Only GMs may open reports. `signal` cancels work and `onProgress(text)` updates the status line. This UI helper does not register a consumer as a Morelord product.
+
+Dense panels can use Core’s compact label component, `<strong class="ml-section-label">Section title</strong>`, to match body-size section labels without local typography overrides.
+
+### Review and fix missing references (version 0.10.0)
+
+The scan remains read-only. **Show** defaults to **Needs attention**; **All findings** includes disabled triggers, retained project outcomes, optional integrations, and intentional source exclusions. Harmless shop exclusions and legacy trigger snapshots are suppressed. Findings name affected records and combine duplicate UUID/ID references. **Technical details** expands the original setting paths and identifiers.
+
+| Field or action | Values, default, and effect |
+| --- | --- |
+| **Open Shop** | Selects the affected shop in Marketplace Shop Manager; requires its normal premium access. |
+| **Open Project** | Opens the affected Downtime project for manual review. |
+| **Open Trigger** | Opens Game Master's Triggers tab and scrolls to the named card. |
+| **Open Roll Requests** | Opens Game Master's Roll Requests tab for a remembered Death Save selection. |
+| **Fix It** | Appears only for supported references verified missing; opens **Review Fix** without saving. |
+| **Action** | Defaults to the first applicable choice: **Remove missing token association**, **Clear missing character selection**, or **Disable global trigger**. Character selections may offer **Choose another character**. Triggers also offer **Replace RollTable** and **Delete global trigger definition**; disabled triggers offer replacement or deletion. |
+| **Replacement** | Shown only for replacement actions. Defaults to **Choose a replacement**; selection is required. Characters come from Player Settings; tables are current world RollTables. |
+| **What will change** | Explains the chosen action, data retained, and cross-world effects. |
+| **Continue** | Opens **Confirm Fix**, naming the exact record and replacement. Disabled until required selections are made and while applying. |
+| **Confirm Fix** | Applies only the reviewed change and rescans. The confirmation defaults to **Cancel**. |
+| **Cancel** | In review or confirmation, makes no changes. |
+
+Shop cleanup preserves the profile, stock, inventory settings, Actor, and other links. Remembered-character cleanup preserves other selections, sent requests, results, and roll settings. Global trigger changes save to the shared catalog and world mirror, survive reloads, and affect other worlds using that definition. Deleting a trigger removes its definition only; tables, Actors, counters, and chat results are retained. Projects and recorded outcomes always require manual review, with no automatic project deletion.
+
+Repairs are GM-only, serialized, and executed on the confirming GM's client with explicit acknowledgement. Records and asset availability are rechecked before writing. Changed records, restored assets, disabled sources, and uncheckable references prevent repair; resolve access/loading errors and use **Scan Again**. No bulk cleanup is provided. The separate personal Compendium inspector remains read-only.
+
+For example, remove the broken association in **Shop “Village Supplies”: missing token association** after reviewing its preservation warning. For an unavailable recorded project alternative, use **Open Project** to inspect it rather than deleting the project.
+
+#### Shared repair APIs
+
+Providers expose `api.integrationHealth.describeReference({settingKey,data,path,uuid})` with optional `recordLabel`, `dedupeKey`, `lookupUuid`, `severity`, `ignore`, `openAction`, and a narrowly scoped `repair` target. `prepareRepair(target)` supplies the record label, missing `referenceUuid`, exact `expected` snapshot, choices, optional replacements, and preservation warning. `applyRepair(payload)` revalidates and saves through the owning module; `open(target)` opens native UI. Core provides `health.prepare(reference)`, `health.apply(payload)`, `health.openFinding(reference)`, and `health.requireMissing(uuid)`. Scanning never invokes repair methods.
+
+`ui.openFindingsReport` optionally accepts `defaultFilter`, `prepareRepair`, and `openFinding`. Findings may include `technicalDetails`, `repair: {moduleId,target}`, and `openAction: {moduleId,label,target}`. Independent consumers without those callbacks remain read-only and default to all findings.
+
+Confirmation text scrolls when the window has limited height; **Confirm Fix** and **Cancel** remain fully visible in the fixed footer. This is shared Core confirmation behavior.
+
+Item previews use a separate read-only sheet window, including for GMs reviewing unlocked compendiums. The normal source sheet retains its editing permissions.
+
+
+<div id="party-overview"></div>
+
+## Party Overview
+
+Available in version 0.10.0. Open **Token Controls → Morelord Party Activity**. The window is titled **Party Overview**. Players see their permitted characters; GMs see participating characters. Opening the overview requires no account or premium access. Actions retain the owning module's normal requirements.
+
+| Field or action | Values, default, and effect |
+| --- | --- |
+| **Character** | **All permitted characters** by default, or one character. Narrows activities, supplies, and history. |
+| **Module** | **All modules** by default, or an active module with an overview provider. |
+| **Activities** | Current crafts, Downtime projects, the active Journey, pending Marketplace requests, and pending Game Master roll requests. Open buttons use the original workflow. |
+| **Supplies** | Marketplace manual wishes and Craftworks shortages for marked recipes and active crafts. Craft plans allocate shared inventory once across the selected characters. Required, On hand, Set aside, and Still needed are estimates; this view neither reserves nor spends items. Wishes remain separate from crafting requirements. |
+| **Recent Activity** | Newest-first craft completions, recipe discoveries, completed Downtime projects, travel milestones from the active Journey, Situation rewards, and visible Marketplace transaction cards. Old cards without structured metadata are not retroactively parsed. |
+| **Refresh** | Reads current records again. The open window also refreshes after relevant inventory, settings, chat, and Configure Sources changes. |
+| **Documentation** | Opens this website guide in a new browser tab. |
+| **Close** | Closes the overview without changing campaign records. |
+
+
+Activities and Supplies use compact tables with **Activity** or **Item**, **Details**, **Module**, and **Action** columns. Recent Activity also includes **When**. Column headings never wrap. Long data values stay on one line with ellipses; hover to read their full values. The arrow button in **Action** opens the related record; its tooltip names the destination. Wide tables scroll horizontally inside their own region on narrow windows, while the bottom actions remain outside the scrolling content.
+
+Under **Game Settings → Configure Settings → Morelord Core**, the GM can set **Activity History Days** (1–3,650; default **90**) and **Activity History Entry Limit** (1–2,000; default **250**). Both are world settings. Both limits apply to the displayed history; original records are preserved.
+
+Core creates no additional persistent event log. History reads existing Actor flags, projects, and visible chat messages. Deleting an original record removes its overview entry. Existing module record-management and chat-retention policies still apply. Research stores one discovery timestamp per learned recipe, rather than logging every click. Completed Marketplace cards add a short summary to the existing chat message. Disabling transaction cards means immediate purchases and sales have no history entry here.
+
+For example, select one character to review their unfinished work, or leave **All permitted characters** selected to plan shared crafting supplies.
+
+### Party Overview API
+
+`MorelordCore.party.open()` opens the shared window. `await MorelordCore.party.overview({actorUuid, moduleId})` returns permitted `actors`, `activities`, `supplies`, `history`, and `notices`. Omit either filter to include all permitted records. Core never writes returned records.
+
+An active module may expose `api.partyOverview({actors, user})`, returning optional `activities`, `supplies`, and `history` arrays. Rows have `name`, `detail`, `openLabel`, and an `open()` callback that revalidates permissions and uses the owning module. History also needs a stable `id` and a millisecond Unix `at` timestamp. Providers must return only permitted records for the supplied characters and current user. Core adds module labels, isolates provider failures, deduplicates history by module/id, and applies the configured limits. Providers create no second log.
+
+`MorelordCore.ui.participation.listGroupCharacterActors(group, {actors = game.actors} = {})` returns deduplicated character members of a specific Party/Group, including stored Actor references. It excludes NPCs and characters whose only participants are ignored. Situation Party XP uses this shared helper; the selection does not require player ownership.
+
+The shared `ui.numberControl` also accepts `layout: 'stacked'` for a labeled numeric field with stacked up/down arrows. The default remains `'inline'`. Both layouts use `ui.activateNumberControls`, integer bounds, keyboard editing, and shared disabled reasons. Game Master Situations uses six stacked controls in one reward row.
+
+`ui.openOptionPicker` accepts `optionLabel` (default `'training option'`) and `emptySelection` (default `'Any'`). These set search/count labels and the empty-selection message without changing selection behavior. Game Master document selectors use `'option'` and `'None selected.'`; document type labels are supplied as categories. Existing training consumers keep their labels and defaults.
+
+`ui.createDocumentDropZone({label, documentName, onDrop})` returns Core’s shared document-reference drop target. It accepts Foundry document drag data, validates the expected document type and Configure Sources before resolving, then awaits `onDrop(document)`. Invalid or unavailable drops show an error without invoking the callback. The caller owns reference storage, single versus multiple assignment, and duplicate handling. Game Master uses it for Scenes, Journal Entries and Macros; drops prepare references and never execute them.
+
+### Shared document references, reward browsing, and detached browsers
+
+`ui.createDocumentReferenceButton({name,thumbnail,icon,iconClass,layout,onClick,onRemove,removeLabel})` returns a shared reference component. `layout` defaults to `'compact'`; `'dropzone'` fills a drop-card footprint and includes the top-right remove ×. `thumbnail` is the background image; `icon` is a document image and `iconClass` supplies a basic icon when no image is supplied. Right-click **Remove** and the Context Menu key/Shift+F10 menu invoke `onRemove`; clicking the document invokes `onClick`. The caller owns draft updates and persistence. `ui.createDocumentDropZone` also accepts a `content` node so an assigned Scene card remains a replacement drop target.
+
+`ui.openItemCatalogPicker({selected: [], onConfirm, sourceElement})` opens Core's shared Marketplace-style reward browser. It includes physical world Items and indexes from `sources.getAllowedPacks({documentName:'Item'})`, applying source checks during indexing, selection and award. No purchasing service is called. `selected` contains Item UUIDs; **Confirm Rewards** calls `onConfirm(uuids)`. `sourceElement` keeps the picker in the originating detached browser. The shared catalog template is `modules/morelord-core/templates/components/item-catalog.hbs`; Marketplace uses its existing Buy data and actions, while reward mode uses Add Reward and Confirm Rewards. Shared presentation lives in `styles/morelord-item-catalog.css`; existing Marketplace class names preserve current consumers.
+
+`ui.openDetachedElement({element,title,id,classes:[],onClose})` moves a live UI element into a native Foundry 14 browser window and returns its host Application. `id` is a prefix for an ephemeral window identifier. Closing that host or its browser restores the element before invoking `onClose`; listeners and live state stay on the same node. The original Foundry tab must stay open. Popup errors leave the source UI intact. `ui.hostWindowOptions(sourceElement)` returns the render-window options for child forms in the same detached browser, or an empty object for the main workspace. `ui.confirm` accepts `renderOptions` and otherwise follows the focused native window. `ui.openItemPreview(item, renderOptions)` supports the same routing while preserving read-only behavior. These additions do not change Core's supported Foundry bounds; detached browser creation itself requires Foundry 14.
+
+`ui.openChatMessage(message, renderOptions)` can route a native chat card to the originating detached browser. Without explicit options it follows the focused native window; sizing and stacking use that window’s viewport. Message visibility and request identity remain unchanged. Game Master’s pending-request opener supplies its panel’s host window.
+
+`ui.createCollapsibleSection` accepts `compact: true` for a plain, single-line disclosure label without the standard section heading or description; the default remains unchanged. Saved Game Master Situation cards use this variant. Core’s `ml-field-action-row` places a labeled control and a natural-width action button side by side, aligned at their bottom edges; reward recipient and Award Rewards consume this component.

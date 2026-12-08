@@ -1,16 +1,19 @@
 ---
-title: 'Morelord Core: GM Product Guide'
-description: 'Connect a Foundry VTT world to Morelord Gaming and manage shared product access.'
-slug: 'morelord-core'
-product: 'morelord-core'
-audience: 'game-master'
-version: '0.9.4'
+title: "Morelord Core: GM Product Guide"
+description: "Connect a Foundry VTT world to Morelord Gaming and manage shared product access."
+slug: "morelord-core"
+product: "morelord-core"
+audience: "game-master"
+version: "0.10.0"
 foundry: 14
 ---
+
 
 # Morelord Core: GM Product Guide
 
 ## Documentation
+
+In Core Game Settings, **Morelord Account** is always the first menu for GMs, followed immediately by **Personal Performance**. Players can access Personal Performance but cannot see the GM-only account menu.
 
 **Documentation** opens the corresponding module's documentation on the Morelord Gaming website in a new browser tab. Use the website's module tree and nested section links to navigate the complete guides. Modules without a dedicated website page open the documentation index.
 
@@ -20,7 +23,6 @@ Morelord Core provides shared account access, Locations, user participation cont
 
 Reviewed against local Core 0.3.13 on September 23, 2026. This implementation review is not a new compatibility test or public-release announcement.
 
-Recording check: the public Core 0.3.13 package installed from Foundry's catalog does not include the one-time reporting notice described below from the development worktree. In that package, open **Connect or Manage Account → Core Settings** to choose reporting preferences directly. The video documentation must follow the installed package's actual controls.
 
 This guide is for Game Masters. **Token Distance Indicator** and **Reaction Used** are world settings changed by a GM. Players do not need to configure account access.
 
@@ -62,64 +64,25 @@ GMs can use **Select multiple** on the Compendium Packs sidebar tab, including i
 
 ### Token Distance Indicator
 
-**Token Distance Indicator** accepts checked (enabled) or unchecked (disabled), defaults to checked, and applies to every client in the world. Only a GM can change it. Choose **Save Core Settings** to apply it in **Connect or Manage Account → Core Settings**, or change the same checkbox directly in **Game Settings → Configure Settings → Morelord Core**. Players do not see that checkbox. No account connection or premium access is required. A world that has never saved the checkbox takes the previous per-client choice from the first GM who loads it, including off. When that GM had not saved a per-client choice, the world stays checked. Disable it when using another distance indicator such as TheRipper's Hover Distance to avoid duplicate displays.
+**Token Distance Indicator** accepts checked (enabled) or unchecked (disabled), defaults to checked, and applies to every client in the world. Only a GM can change it. Choose **Save Changes** to apply it in **Connect or Manage Account → Core Settings**, or change the same checkbox directly in **Game Settings → Configure Settings → Morelord Core**. Players do not see that checkbox. No account connection or premium access is required. A world that has never saved the checkbox takes the previous per-client choice from the first GM who loads it, including off. When that GM had not saved a per-client choice, the world stays checked. Disable it when using another distance indicator such as TheRipper's Hover Distance to avoid duplicate displays.
 
 Select exactly one token, then hover over another visible token to see distance between their nearest occupied spaces using native grid/diagonal rules. Adjacent tokens show 5 ft on feet-based scenes, and distances round up to 5-unit intervals in the scene's units. Token size does not add extra center-to-center distance. Gridless scenes measure nearest footprint edges with a half-space allowance for adjacency. Players can instead hover without selecting: Core uses their assigned character's token if exactly one owned, visible token exists. Multiple selections, ambiguous character tokens, and hovering the source itself show nothing. The indicator measures flat map distance without elevation, walls, reach, or movement costs; it never exposes hidden or unseen tokens to players.
 
 ### Reaction Used
 
-**Reaction Used** accepts checked (enabled) or unchecked (disabled), defaults to checked, and applies to the whole world. Only a GM can change it. Choose **Save Core Settings** to apply it in **Connect or Manage Account → Core Settings**, or change the same checkbox in **Game Settings → Configure Settings → Morelord Core**. No account connection or premium access is required. Automatic marking listens for a D&D activity whose activation type is reaction.
+**Reaction Used** accepts checked (enabled) or unchecked (disabled), defaults to checked, and applies to the whole world. Only a GM can change it. Choose **Save Changes** to apply it in **Connect or Manage Account → Core Settings**, or change the same checkbox in **Game Settings → Configure Settings → Morelord Core**. No account connection or premium access is required. Automatic marking listens for a D&D activity whose activation type is reaction.
 
 While **Reaction Used** is checked, a creature in a started combat that uses such an activity is marked on its token. In the right-click token HUD status effects the status is labeled **Reaction**, so the name fits the grid. Anyone allowed to update that token can toggle **Reaction** there, including for an opportunity attack, a readied action, or a mark that should not stay on. The active GM removes the mark when that creature's turn starts. When the turn is a shared mob turn from Morelord Encounters, the active GM removes it from every token in that mob on the scene. When combat is deleted, ends, or the round returns to 0, the active GM removes it from tokens on that combat's scene. A player client, and a GM who is not the active GM, does not clear marks. Unchecking **Reaction Used** stops automatic marking and clearing. The status remains on the token HUD for manual use.
 
 ### Morelord Tools
 
-**Morelord Tools** is a button on the left scene controls. Its icon is a sharp crown. It is shown to the current user only when at least one Morelord tool is visible to that user, and it is hidden when none are. Players and GMs use the same control. Choosing **Morelord Tools** opens its tool palette and leaves **Morelord Tools** selected. Choosing a tool runs that tool and does not switch the scene controls back to Tokens.
+Open **Token Controls** on the left scene-controls bar to find the Morelord tool icons below Foundry's native token tools. Selecting a Morelord tool opens it while **Token Controls** and the current token tool remain selected. Tool visibility still follows each module's permissions and access requirements.
 
-The tools are listed alphabetically by title, ignoring capitalization and a leading Morelord prefix. The button labels stay as registered, so **Morelord Craftworks** still reads **Morelord Craftworks**. With **Morelord Craftworks**, **Morelord Downtime**, **Morelord Encounters**, **Morelord Journeys**, **Manage Marketplace Shops**, and **Morelord Marketplace**, that is the palette order. A GM also sees a first entry labeled **Morelord Modules**, with an info icon. It stays selected. Choosing **Morelord Modules** opens a window of the same name. Players do not see **Morelord Modules**, and the window does not open for them. Players still see the other tools, including **Morelord Craftworks**, **Morelord Downtime**, and **Morelord Marketplace**. Choosing **Morelord Tools** still only opens the column, and choosing one of those tools leaves **Morelord Tools** selected. The window says "Each module shows whether it is active, installed but inactive, or not installed in this world." It lists **Morelord Core**, **Morelord Journeys**, **Morelord Encounters**, **Morelord Character Export**, **Morelord Craftworks**, **Morelord Marketplace**, **Morelord Downtime**, and **Morelord Game Master**. Each row shows that module's icon, name, one-line description, and one status: **Active**, **Installed but inactive**, or **Not installed**. **Documentation** opens the Morelord Gaming documentation index in a new browser tab. A module that is **Not installed** also has **Learn more**, which opens its Morelord Gaming tools page in a new browser tab. **Morelord Game Master** has no tools page, so **Learn more** opens its GitHub repository instead. **Support** contains **Get support**, which opens the Morelord Gaming Discord server, **Morelord Gaming**, which opens morelordgaming.com, and **YouTube**, which opens the Morelord Gaming channel. Choosing the crown does not open this window or a tool window. Core does not put **Connect or Manage Account** or the Game Master tray in this palette. The other entries come from the other Morelord modules. There is no Game Settings field for this control, and it does not require a Morelord account.
-
-## Personal Performance
-
-Available in Morelord Core **0.9.4**. Players and GMs can choose graphics settings for their own device without a Morelord account or premium membership.
-
-Open **Game Settings → Configure Settings → Morelord Core → Personal Performance → Open Performance Setup**. Refresh an already-open Foundry session after installing the update if the menu is missing. The menu remains available after dismissing the initial offer or disabling automatic offers.
-
-### Offer Performance Setup
-
-**Offer Performance Setup** is a GM-only world checkbox, enabled by default, under **Game Settings → Configure Settings → Morelord Core**. Its description is: “Show players the performance setup feature one time to automatically make game settings changes appropriate for their devices.”
-
-When enabled, players and GMs receive the **Performance Setup** window once per browser storage profile on that Foundry server. Opening the window does not change settings: each person chooses a preset and applies it. Unchecking the box suppresses automatic offers for the world; **Open Performance Setup** still works. Clearing browser storage can cause the offer to appear again.
-
-### Performance Setup
-
-**Choose a performance preset** offers **Low**, **Balanced**, and **High**. No preset is selected initially; reopening the window selects your last applied preset. Choose a starting point for your device:
-
-| Setting | Low | Balanced | High |
-| --- | --- | --- | --- |
-| Performance Mode | Low | Medium | Maximum |
-| Maximum Framerate | 10 FPS | 30 FPS | 60 FPS |
-| Pixel Ratio Resolution Scaling | Off | On | On |
-| Photosensitivity Mode | On | Off | Off |
-| Zoomed Texture Antialiasing | Off | On | On |
-| Token Vision Animation | Off | On | On |
-| Light Source Animation | Off | On | On |
-| Dice So Nice: Dice visibility, when active | Hide all | Show only mine | Show all players' dice |
-
-**Low** suits older laptops or devices that struggle with busy scenes. **Balanced** is a starting point for everyday computers. **High** uses maximum graphics and a higher frame-rate limit for gaming computers. These presets do not benchmark your hardware or guarantee a frame rate. **Zoomed Texture Antialiasing** reduces texture shimmering when zoomed out. Low turns **Photosensitivity Mode** on; Balanced and High turn it off.
-
-- **Apply Performance Settings** is disabled until a preset is selected. It applies the table's seven Foundry graphics settings to the current browser and, when Dice So Nice is active, changes that user's dice visibility. Reload Foundry when convenient to finish applying graphics changes; Core does not force a reload. You can fine-tune Foundry settings afterward. Later logins preserve those manual changes instead of reapplying the preset.
-- **Keep My Settings**, or closing the window, dismisses the offer without changing graphics settings. Reopen it with **Open Performance Setup** whenever needed.
-- **Documentation** opens this **Personal Performance** section on the Morelord Gaming website in a new browser tab.
-
-When **Dice So Nice** is active, Low hides all its 3D dice on that user's client, Balanced shows only their own dice, and High shows all players' dice permitted by each roll's normal visibility rules. Dice appearance, sounds, and world options are preserved. Dice So Nice can request a reload when switching to or from **Hide all**. It is optional: if absent or inactive, Core leaves it untouched. If an active version lacks the dice visibility API, update Dice So Nice before applying a preset.
-
-Foundry graphics settings, the last chosen preset, and the dismissed offer are remembered for the browser. Dice So Nice stores visibility on the current user's world account, so that user's other sessions can share the dice choice.
-
-For example, select **Low** on an older laptop, choose **Apply Performance Settings**, and reload. If the scene runs comfortably, adjust individual graphics settings later or return to **Open Performance Setup** to try **Balanced**.
+The tools are listed alphabetically by title, ignoring capitalization and a leading Morelord prefix. The button labels stay as registered, so **Morelord Craftworks** still reads **Morelord Craftworks**. With **Morelord Craftworks**, **Morelord Downtime**, **Morelord Encounters**, **Morelord Journeys**, **Manage Marketplace Shops**, and **Morelord Marketplace**, that is the palette order. A GM also sees **Morelord Modules**, with the king/crown icon, before the Morelord module tools. Choosing **Morelord Modules** opens a window of the same name. Players do not see **Morelord Modules**, and the window does not open for them. Players still see the other tools, including **Morelord Craftworks**, **Morelord Downtime**, and **Morelord Marketplace**. The window says "Each module shows whether it is active, installed but inactive, or not installed in this world." It lists **Morelord Core**, **Morelord Journeys**, **Morelord Encounters**, **Morelord Character Export**, **Morelord Craftworks**, **Morelord Marketplace**, **Morelord Downtime**, and **Morelord Game Master**. Each row shows that module's icon, name, one-line description, and one status: **Active**, **Installed but inactive**, or **Not installed**. **Documentation** opens the Morelord Gaming documentation index in a new browser tab. A module that is **Not installed** also has **Learn more**, which opens its Morelord Gaming tools page in a new browser tab. **Morelord Game Master** has no tools page, so **Learn more** opens its GitHub repository instead. **Support** contains **Get support**, which opens the Morelord Gaming Discord server, **Morelord Gaming**, which opens morelordgaming.com, and **YouTube**, which opens the Morelord Gaming channel. Core does not put **Connect or Manage Account** or the Game Master tray under Token Controls. The other entries come from the other Morelord modules. There is no Game Settings field for this control, and it does not require a Morelord account.
 
 ## Requirements
 
-- Foundry Virtual Tabletop 13 or later, within the installed manifest's supported range. The reviewed manifest records 14.368 as verified; this guide does not establish additional version testing.
+- Foundry Virtual Tabletop 13 or later, within the installed manifest's supported range. The reviewed manifest records 14.371 as verified; this guide does not establish additional version testing.
 - socketlib version 1.1.3 or later.
 - Permission to configure the world as a GM.
 - A Morelord Gaming account for account linking. Locations, reporting preferences, and troubleshooting do not require an account connection.
@@ -231,9 +194,9 @@ Disconnecting clears the account token, installation reference, connection label
 
 ## Core Settings and Reporting Preferences
 
-**Token Distance Indicator** and **Reaction Used** are documented above under What Morelord Core Does. Change either checkbox here with **Save Core Settings**, or in **Game Settings → Configure Settings → Morelord Core**. Both apply to the whole world, and only a GM can change them.
+**Token Distance Indicator** and **Reaction Used** are documented above under What Morelord Core Does. Change either checkbox here with **Save Changes**, or in **Game Settings → Configure Settings → Morelord Core**. Both apply to the whole world, and only a GM can change them.
 
-Open **Connect or Manage Account**, then scroll to **Core Settings**. These controls are available without connecting an account. Use **Save Core Settings** to apply changes.
+Open **Connect or Manage Account**, then scroll to **Core Settings**. These controls are available without connecting an account. Use **Save Changes** to apply changes. The window closes only after all settings have saved successfully; a failed save leaves it open for retry.
 
 | Control                 | Meaning                                                                                                                                                                                                                                                                                      |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -247,9 +210,48 @@ The elected active GM receives a one-time **Morelord Reporting Preferences** not
 
 Account activation separately supplies world and installation information needed to approve and label that connection. See [TELEMETRY.md](/docs/morelord-core/telemetry) for reporting details.
 
+## Personal Performance
+
+Available in Morelord Core **0.9.4**. Players and GMs can choose graphics settings for their own device without a Morelord account or premium membership.
+
+Open **Game Settings → Configure Settings → Morelord Core → Personal Performance → Open Performance Setup**. Refresh an already-open Foundry session after installing the update if the menu is missing. The menu remains available after dismissing the initial offer or disabling automatic offers.
+
+### Offer Performance Setup
+
+**Offer Performance Setup** is a GM-only world checkbox, enabled by default, under **Game Settings → Configure Settings → Morelord Core**. Its description is: “Show players the performance setup feature one time to automatically make game settings changes appropriate for their devices.”
+
+When enabled, players and GMs receive the **Performance Setup** window once per browser storage profile on that Foundry server. Opening the window does not change settings: each person chooses a preset and applies it. Unchecking the box suppresses automatic offers for the world; **Open Performance Setup** still works. Clearing browser storage can cause the offer to appear again.
+
+### Performance Setup
+
+**Choose a performance preset** offers **Low**, **Balanced**, and **High**. No preset is selected initially; reopening the window selects your last applied preset. Choose a starting point for your device:
+
+| Setting | Low | Balanced | High |
+| --- | --- | --- | --- |
+| Performance Mode | Low | Medium | Maximum |
+| Maximum Framerate | 10 FPS | 30 FPS | 60 FPS |
+| Pixel Ratio Resolution Scaling | Off | On | On |
+| Photosensitivity Mode | On | Off | Off |
+| Zoomed Texture Antialiasing | Off | On | On |
+| Token Vision Animation | Off | On | On |
+| Light Source Animation | Off | On | On |
+| Dice So Nice: Dice visibility, when active | Hide all | Show only mine | Show all players' dice |
+
+**Low** suits older laptops or devices that struggle with busy scenes. **Balanced** is a starting point for everyday computers. **High** uses maximum graphics and a higher frame-rate limit for gaming computers. These presets do not benchmark your hardware or guarantee a frame rate. **Zoomed Texture Antialiasing** reduces texture shimmering when zoomed out. Low turns **Photosensitivity Mode** on; Balanced and High turn it off.
+
+- **Save Changes** is disabled until a preset is selected. It closes the window after successfully applying the table's seven Foundry graphics settings to the current browser and, when Dice So Nice is active, changes that user's dice visibility. Reload Foundry when convenient to finish applying graphics changes; Core does not force a reload. You can fine-tune Foundry settings afterward. Later logins preserve those manual changes instead of reapplying the preset.
+- **Keep My Settings**, or closing the window, dismisses the offer without changing graphics settings. Reopen it with **Open Performance Setup** whenever needed.
+- **Documentation** opens this **Personal Performance** section on the Morelord Gaming website in a new browser tab.
+
+When **Dice So Nice** is active, Low hides all its 3D dice on that user's client, Balanced shows only their own dice, and High shows all players' dice permitted by each roll's normal visibility rules. Dice appearance, sounds, and world options are preserved. Dice So Nice can request a reload when switching to or from **Hide all**. It is optional: if absent or inactive, Core leaves it untouched. If an active version lacks the dice visibility API, update Dice So Nice before applying a preset.
+
+Foundry graphics settings, the last chosen preset, and the dismissed offer are remembered for the browser. Dice So Nice stores visibility on the current user's world account, so that user's other sessions can share the dice choice.
+
+For example, select **Low** on an older laptop, choose **Save Changes**, and reload. If the scene runs comfortably, adjust individual graphics settings later or return to **Open Performance Setup** to try **Balanced**.
+
 ## Ignored Users
 
-Open **Morelord Core → Select Ignored Users**. Check recording or observer accounts to exclude them, then select **Save**. Uncheck and save to include them again. Ignored accounts cannot send or receive routed Morelord Gaming module messages; do not ignore participating GMs or players. This does not delete users or change their Foundry role.
+Open **Morelord Core → Select Ignored Users**. Check recording or observer accounts to exclude them, then select **Save Changes**. The window closes after the settings save succeeds; a failed save leaves it open. Uncheck and save to include them again. Ignored accounts cannot send or receive routed Morelord Gaming module messages; do not ignore participating GMs or players. This does not delete users or change their Foundry role.
 
 Characters assigned to or owned only by ignored users are also excluded from shared character selections, including party-group members. Characters shared with a non-ignored player remain available, even if that player is offline. GM-managed party members without a player owner or assigned user remain available. Reopen a selection window after changing Ignored Users to refresh its options; existing stored participation records are preserved.
 
@@ -293,7 +295,7 @@ When the list is empty, the left side reads "No locations yet." The main panel s
 
 While you are editing, the heading is **New Location** or **Edit Location**. The introduction reads "Locations are shared by Marketplace, Craftworks, Downtime, and Journeys." **Documentation** sits to the right of that introduction, and it is also on the empty panel. It opens the Locations section of this guide on the Morelord Gaming website in a new browser tab: `https://morelordgaming.com/docs/morelord-core#locations`.
 
-**Save Location** before you select another location or choose **Create Location**. Those actions load a different record and drop edits that are still unsaved.
+**Save Changes** before you select another location or choose **Create Location**. Those actions load a different record and drop edits that are still unsaved.
 
 ![New location named Phandalin, with settlement type Village and a Forge capability set to Common.](/images/foundry/core-locations.png)
 
@@ -339,7 +341,7 @@ On an Instructor, each group also has **Any Language**, **Any Skill**, **Any Too
 
 ### Save and delete
 
-**Save Location** keeps the editor open and in front. Other open Morelord windows may refresh and stay behind this window. The notice reads "{Name} saved." These records stay in the world. **Export / Import Settings** does not copy them. Marketplace's **Enable Locations** setting is included with that transfer; the locations themselves are not.
+**Save Changes** saves the location and closes the window after success. A failed save leaves the editor open with your entries so you can correct the problem and retry. Other open Morelord windows may refresh in the background. The notice reads "{Name} saved." These records stay in the world. **Export / Import Settings** does not copy them. Marketplace's **Enable Locations** setting is included with that transfer; the locations themselves are not.
 
 **Delete** appears after the location has been saved. The dialog title is **Delete Morelord Location**. The dialog reads "Delete {Name}? Projects and integrations that reference it may become unavailable." **No** keeps the location. **Yes** removes the location record. The notice reads "Location deleted." The Foundry Scenes remain. If other locations remain, the editor opens the one that comes first by name. If none remain, the window returns to **Create First Location**.
 
@@ -417,7 +419,7 @@ A travel day can also store extra capabilities for that day. They remain on the 
 
 ### Example: a town forge
 
-Create a location named **Highmarket**. Set **Settlement Type** to Town (1,001–6,000 people). Associate the town scene and the smithy interior. Then add these capabilities and choose **Save Location**. The notice reads "Highmarket saved."
+Create a location named **Highmarket**. Set **Settlement Type** to Town (1,001–6,000 people). Associate the town scene and the smithy interior. Then add these capabilities and choose **Save Changes**. The notice reads "Highmarket saved."
 
 - **Forge**, tier **Rare**. Open **Specialty**, add Martial Weapons and Heavy Armor, and choose **Confirm**. The summary lists those two. Martial Weapons covers Martial Melee Weapons and Martial Ranged Weapons. In Craftworks **Crafting**, set Smith's Tools to **Forge**. Smith's Tools recipes of Rare, Uncommon, or Common can be worked in Highmarket. A Very Rare item needs the Forge tier raised to Very Rare or Legendary. Leave **Specialty** on **Any** when this forge should cover every armor and weapon category.
 - **Workshop**, tier **Common**. Check Cobbler and Leatherworker. A Common cobbler or leatherworker recipe can be worked here when those tools are assigned to **Workshop**. A carpenter recipe needs Carpenter checked, or **Specialty** left on **Any**, and a tier high enough for that item.
@@ -507,11 +509,150 @@ If needed, disconnect and reconnect the world to create a fresh account connecti
 | Check membership       | Morelord Core module settings  | Open **Connect or Manage Account**                              |
 | Update access          | Morelord Account window        | **Refresh Access**                                              |
 | Manage the web account | Morelord Account window        | **Open Account**                                                |
-| Change reporting       | Account window → Core Settings | Set the two reporting choices, then **Save Core Settings**      |
-| Mark reactions         | Account window → Core Settings | Check or uncheck **Reaction Used**, then **Save Core Settings** |
+| Change reporting       | Account window → Core Settings | Set the two reporting choices, then **Save Changes**      |
+| Mark reactions         | Account window → Core Settings | Check or uncheck **Reaction Used**, then **Save Changes** |
 | Exclude observers      | Morelord Core module settings  | **Select Ignored Users**                                        |
 | Manage locations       | Morelord Core module settings  | **Manage Locations**                                            |
 | Transfer configuration | Morelord Core module settings  | **Export / Import Settings**                                    |
 | Get a support report   | Morelord Core module settings  | **Download Troubleshooting File**                               |
 | Open the community     | Morelord Core module settings  | **Join Discord**                                                |
 | Remove the connection  | Morelord Account window        | **Disconnect**                                                  |
+
+
+## Shared confirmations and controls
+
+Morelord tools use Core's confirmation dialog. Closing it has the same effect as **No**. Destructive confirmations, including deleting a shop or Project and clearing a journey, default to **No**. The action occurs only after **Yes**.
+
+Numeric decrement and increment buttons explain when a minimum or maximum has been reached. Each feature retains its own quantities and increments. The **Select Training** and **Select Specialty** windows share Core's search, category filtering, and responsive layout. Selecting a training option applies that one choice; specialty selection retains **Selected**, **Clear all**, **Cancel**, and **Confirm**.
+
+
+### Shared UI API additions
+
+Integration authors can use `MorelordCore.ui.openOptionPicker({choices, selected, single: true, title, onConfirm})` for single selection. Each choice needs `value`, `label`, and `category`; other choice fields are preserved. `onConfirm(choice)` receives the full choice and must succeed before the picker closes. Omitting `single` retains multiple selection and `onConfirm(keys)`.
+
+`MorelordCore.ui.numberControl({name, label, value, min, max, step})` accepts an increment through `step` (default 1). Initialize newly inserted controls once with `MorelordCore.ui.activateNumberControls(root)`. Manually supplied Core stepper markup uses input `min`, `max`, and `step` and buttons with `data-ml-number-step="-1"` and `data-ml-number-step="1"`. An empty maximum is unbounded.
+
+`MorelordCore.inventory.addItems(actor, items, {stackIdentity})` accepts an optional synchronous `(item, sourceUuid) => identity` function for a module-owned material identity. It changes source matching only; type, name, identification, charges, attunement, and container checks still apply. Existing two-argument calls retain source-based matching. Return values remain `{created, updated}`.
+
+## Confirmation and numeric control styling
+
+Version 0.10.0 uses the standard orange primary action for **Yes** in Core confirmations, including destructive confirmations. **No** remains the safe default for destructive actions; closing still cancels. Shared numeric controls support compact width for short values. Journeys uses them for duration and Days fields.
+
+
+## Integration Health (version 0.10.0)
+
+Open **Game Settings → Morelord Core → Integration Health → Inspect Integrations** as a GM. The menu is GM-only. Opening runs a read-only inspection of active public Morelord modules: required and optional module dependencies and supported versions, published runtime APIs, Core’s shared API/socket availability, packs excluded by D&D Configure Sources, and stored UUID or recognized document-ID references in world settings. Account credentials and token/cache/telemetry settings are excluded. Only active modules in the Morelord Tools catalog are included; unrelated modules are inspected only as declared dependencies or referenced content. It does not scan all world documents or all compendium content.
+
+Findings are grouped by module. **error** indicates a required integration or enabled trigger is unavailable; **warning** indicates a missing association, manual review, or an inspection that could not establish a result; **info** includes successful checks, optional integrations, source restrictions, disabled triggers, and retained history. A source-disabled document is not loaded or labeled broken. Each finding explains what is affected and a repair or review action. Scanning never changes module activation, Configure Sources, settings, permissions, or documents. A separately reviewed and confirmed Fix It action changes only its owning record.
+
+| Field or action | Values and effect |
+| --- | --- |
+| **Show** | **Needs attention** (default) or **All findings**, which includes informational findings. |
+| **Open Document** | When a finding has an affected document, opens its native sheet read-only. It respects Configure Sources and cannot open missing documents. |
+| **Scan Again** | Repeats the inspection; disabled with an explanation while scanning. Source changes refresh an open report. |
+| **Export Report** | Downloads `inspection-report.json` locally. Disabled while scanning. Reports may include private document names, settings paths, and UUIDs; no credentials or account tokens are included. Nothing is uploaded automatically. |
+| **Documentation** | Opens this website guide in a new browser tab. |
+| **Close** | Closes the report and cancels an active scan. |
+
+Long or unreadable records produce explicit incomplete-inspection findings. A clean result covers only the checks actually performed; it does not certify every integration, campaign document, asset, or external service.
+
+### Integration health and shared report APIs
+
+```js
+const report = await MorelordCore.health.scan(); // GM only: {findings, summary}
+await MorelordCore.health.open();
+await MorelordCore.ui.openChatMessage(game.messages.get(messageId));
+```
+
+`openChatMessage` reopens the existing native card at a readable on-screen size above other windows. It respects message visibility, creates no request or result, and changes no document data.
+
+`MorelordCore.ui.openFindingsReport({id, title, description, scan, documentation})` supplies the same shared report UI to independent consumers. `scan({signal, onProgress})` returns `{findings, summary}`; each finding has `group`, `severity` (`error`, `warning`, or `info`), `title`, `detail`, `remedy`, and optional `ownerUuid`. Only GMs may open reports. `signal` cancels work and `onProgress(text)` updates the status line. This UI helper does not register a consumer as a Morelord product.
+
+Dense panels can use Core’s compact label component, `<strong class="ml-section-label">Section title</strong>`, to match body-size section labels without local typography overrides.
+
+### Review and fix missing references (version 0.10.0)
+
+The scan remains read-only. **Show** defaults to **Needs attention**; **All findings** includes disabled triggers, retained project outcomes, optional integrations, and intentional source exclusions. Harmless shop exclusions and legacy trigger snapshots are suppressed. Findings name affected records and combine duplicate UUID/ID references. **Technical details** expands the original setting paths and identifiers.
+
+| Field or action | Values, default, and effect |
+| --- | --- |
+| **Open Shop** | Selects the affected shop in Marketplace Shop Manager; requires its normal premium access. |
+| **Open Project** | Opens the affected Downtime project for manual review. |
+| **Open Trigger** | Opens Game Master's Triggers tab and scrolls to the named card. |
+| **Open Roll Requests** | Opens Game Master's Roll Requests tab for a remembered Death Save selection. |
+| **Fix It** | Appears only for supported references verified missing; opens **Review Fix** without saving. |
+| **Action** | Defaults to the first applicable choice: **Remove missing token association**, **Clear missing character selection**, or **Disable global trigger**. Character selections may offer **Choose another character**. Triggers also offer **Replace RollTable** and **Delete global trigger definition**; disabled triggers offer replacement or deletion. |
+| **Replacement** | Shown only for replacement actions. Defaults to **Choose a replacement**; selection is required. Characters come from Player Settings; tables are current world RollTables. |
+| **What will change** | Explains the chosen action, data retained, and cross-world effects. |
+| **Continue** | Opens **Confirm Fix**, naming the exact record and replacement. Disabled until required selections are made and while applying. |
+| **Confirm Fix** | Applies only the reviewed change and rescans. The confirmation defaults to **Cancel**. |
+| **Cancel** | In review or confirmation, makes no changes. |
+
+Shop cleanup preserves the profile, stock, inventory settings, Actor, and other links. Remembered-character cleanup preserves other selections, sent requests, results, and roll settings. Global trigger changes save to the shared catalog and world mirror, survive reloads, and affect other worlds using that definition. Deleting a trigger removes its definition only; tables, Actors, counters, and chat results are retained. Projects and recorded outcomes always require manual review, with no automatic project deletion.
+
+Repairs are GM-only, serialized, and executed on the confirming GM's client with explicit acknowledgement. Records and asset availability are rechecked before writing. Changed records, restored assets, disabled sources, and uncheckable references prevent repair; resolve access/loading errors and use **Scan Again**. No bulk cleanup is provided. The separate personal Compendium inspector remains read-only.
+
+For example, remove the broken association in **Shop “Village Supplies”: missing token association** after reviewing its preservation warning. For an unavailable recorded project alternative, use **Open Project** to inspect it rather than deleting the project.
+
+#### Shared repair APIs
+
+Providers expose `api.integrationHealth.describeReference({settingKey,data,path,uuid})` with optional `recordLabel`, `dedupeKey`, `lookupUuid`, `severity`, `ignore`, `openAction`, and a narrowly scoped `repair` target. `prepareRepair(target)` supplies the record label, missing `referenceUuid`, exact `expected` snapshot, choices, optional replacements, and preservation warning. `applyRepair(payload)` revalidates and saves through the owning module; `open(target)` opens native UI. Core provides `health.prepare(reference)`, `health.apply(payload)`, `health.openFinding(reference)`, and `health.requireMissing(uuid)`. Scanning never invokes repair methods.
+
+`ui.openFindingsReport` optionally accepts `defaultFilter`, `prepareRepair`, and `openFinding`. Findings may include `technicalDetails`, `repair: {moduleId,target}`, and `openAction: {moduleId,label,target}`. Independent consumers without those callbacks remain read-only and default to all findings.
+
+Confirmation text scrolls when the window has limited height; **Confirm Fix** and **Cancel** remain fully visible in the fixed footer. This is shared Core confirmation behavior.
+
+Item previews use a separate read-only sheet window, including for GMs reviewing unlocked compendiums. The normal source sheet retains its editing permissions.
+
+
+<div id="party-overview"></div>
+
+## Party Overview
+
+Available in version 0.10.0. Open **Token Controls → Morelord Party Activity**. The window is titled **Party Overview**. Players see their permitted characters; GMs see participating characters. Opening the overview requires no account or premium access. Actions retain the owning module's normal requirements.
+
+| Field or action | Values, default, and effect |
+| --- | --- |
+| **Character** | **All permitted characters** by default, or one character. Narrows activities, supplies, and history. |
+| **Module** | **All modules** by default, or an active module with an overview provider. |
+| **Activities** | Current crafts, Downtime projects, the active Journey, pending Marketplace requests, and pending Game Master roll requests. Open buttons use the original workflow. |
+| **Supplies** | Marketplace manual wishes and Craftworks shortages for marked recipes and active crafts. Craft plans allocate shared inventory once across the selected characters. Required, On hand, Set aside, and Still needed are estimates; this view neither reserves nor spends items. Wishes remain separate from crafting requirements. |
+| **Recent Activity** | Newest-first craft completions, recipe discoveries, completed Downtime projects, travel milestones from the active Journey, Situation rewards, and visible Marketplace transaction cards. Old cards without structured metadata are not retroactively parsed. |
+| **Refresh** | Reads current records again. The open window also refreshes after relevant inventory, settings, chat, and Configure Sources changes. |
+| **Documentation** | Opens this website guide in a new browser tab. |
+| **Close** | Closes the overview without changing campaign records. |
+
+
+Activities and Supplies use compact tables with **Activity** or **Item**, **Details**, **Module**, and **Action** columns. Recent Activity also includes **When**. Column headings never wrap. Long data values stay on one line with ellipses; hover to read their full values. The arrow button in **Action** opens the related record; its tooltip names the destination. Wide tables scroll horizontally inside their own region on narrow windows, while the bottom actions remain outside the scrolling content.
+
+Under **Game Settings → Configure Settings → Morelord Core**, the GM can set **Activity History Days** (1–3,650; default **90**) and **Activity History Entry Limit** (1–2,000; default **250**). Both are world settings. Both limits apply to the displayed history; original records are preserved.
+
+Core creates no additional persistent event log. History reads existing Actor flags, projects, and visible chat messages. Deleting an original record removes its overview entry. Existing module record-management and chat-retention policies still apply. Research stores one discovery timestamp per learned recipe, rather than logging every click. Completed Marketplace cards add a short summary to the existing chat message. Disabling transaction cards means immediate purchases and sales have no history entry here.
+
+For example, select one character to review their unfinished work, or leave **All permitted characters** selected to plan shared crafting supplies.
+
+### Party Overview API
+
+`MorelordCore.party.open()` opens the shared window. `await MorelordCore.party.overview({actorUuid, moduleId})` returns permitted `actors`, `activities`, `supplies`, `history`, and `notices`. Omit either filter to include all permitted records. Core never writes returned records.
+
+An active module may expose `api.partyOverview({actors, user})`, returning optional `activities`, `supplies`, and `history` arrays. Rows have `name`, `detail`, `openLabel`, and an `open()` callback that revalidates permissions and uses the owning module. History also needs a stable `id` and a millisecond Unix `at` timestamp. Providers must return only permitted records for the supplied characters and current user. Core adds module labels, isolates provider failures, deduplicates history by module/id, and applies the configured limits. Providers create no second log.
+
+`MorelordCore.ui.participation.listGroupCharacterActors(group, {actors = game.actors} = {})` returns deduplicated character members of a specific Party/Group, including stored Actor references. It excludes NPCs and characters whose only participants are ignored. Situation Party XP uses this shared helper; the selection does not require player ownership.
+
+The shared `ui.numberControl` also accepts `layout: 'stacked'` for a labeled numeric field with stacked up/down arrows. The default remains `'inline'`. Both layouts use `ui.activateNumberControls`, integer bounds, keyboard editing, and shared disabled reasons. Game Master Situations uses six stacked controls in one reward row.
+
+`ui.openOptionPicker` accepts `optionLabel` (default `'training option'`) and `emptySelection` (default `'Any'`). These set search/count labels and the empty-selection message without changing selection behavior. Game Master document selectors use `'option'` and `'None selected.'`; document type labels are supplied as categories. Existing training consumers keep their labels and defaults.
+
+`ui.createDocumentDropZone({label, documentName, onDrop})` returns Core’s shared document-reference drop target. It accepts Foundry document drag data, validates the expected document type and Configure Sources before resolving, then awaits `onDrop(document)`. Invalid or unavailable drops show an error without invoking the callback. The caller owns reference storage, single versus multiple assignment, and duplicate handling. Game Master uses it for Scenes, Journal Entries and Macros; drops prepare references and never execute them.
+
+### Shared document references, reward browsing, and detached browsers
+
+`ui.createDocumentReferenceButton({name,thumbnail,icon,iconClass,layout,onClick,onRemove,removeLabel})` returns a shared reference component. `layout` defaults to `'compact'`; `'dropzone'` fills a drop-card footprint and includes the top-right remove ×. `thumbnail` is the background image; `icon` is a document image and `iconClass` supplies a basic icon when no image is supplied. Right-click **Remove** and the Context Menu key/Shift+F10 menu invoke `onRemove`; clicking the document invokes `onClick`. The caller owns draft updates and persistence. `ui.createDocumentDropZone` also accepts a `content` node so an assigned Scene card remains a replacement drop target.
+
+`ui.openItemCatalogPicker({selected: [], onConfirm, sourceElement})` opens Core's shared Marketplace-style reward browser. It includes physical world Items and indexes from `sources.getAllowedPacks({documentName:'Item'})`, applying source checks during indexing, selection and award. No purchasing service is called. `selected` contains Item UUIDs; **Confirm Rewards** calls `onConfirm(uuids)`. `sourceElement` keeps the picker in the originating detached browser. The shared catalog template is `modules/morelord-core/templates/components/item-catalog.hbs`; Marketplace uses its existing Buy data and actions, while reward mode uses Add Reward and Confirm Rewards. Shared presentation lives in `styles/morelord-item-catalog.css`; existing Marketplace class names preserve current consumers.
+
+`ui.openDetachedElement({element,title,id,classes:[],onClose})` moves a live UI element into a native Foundry 14 browser window and returns its host Application. `id` is a prefix for an ephemeral window identifier. Closing that host or its browser restores the element before invoking `onClose`; listeners and live state stay on the same node. The original Foundry tab must stay open. Popup errors leave the source UI intact. `ui.hostWindowOptions(sourceElement)` returns the render-window options for child forms in the same detached browser, or an empty object for the main workspace. `ui.confirm` accepts `renderOptions` and otherwise follows the focused native window. `ui.openItemPreview(item, renderOptions)` supports the same routing while preserving read-only behavior. These additions do not change Core's supported Foundry bounds; detached browser creation itself requires Foundry 14.
+
+`ui.openChatMessage(message, renderOptions)` can route a native chat card to the originating detached browser. Without explicit options it follows the focused native window; sizing and stacking use that window’s viewport. Message visibility and request identity remain unchanged. Game Master’s pending-request opener supplies its panel’s host window.
+
+`ui.createCollapsibleSection` accepts `compact: true` for a plain, single-line disclosure label without the standard section heading or description; the default remains unchanged. Saved Game Master Situation cards use this variant. Core’s `ml-field-action-row` places a labeled control and a natural-width action button side by side, aligned at their bottom edges; reward recipient and Award Rewards consume this component.

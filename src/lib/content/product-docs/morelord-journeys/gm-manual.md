@@ -4,20 +4,20 @@ description: Install, configure, and run complete expeditions with Morelord Jour
 slug: morelord-journeys/gm-manual
 product: morelord-journeys
 audience: game-master
-version: 0.6.1
+version: 0.7.0
 foundry: 14
 order: 10
 ---
 
 # Morelord Journeys: Game Master Manual
 
-The **Morelord Journeys** button on **Morelord Tools**, and the expedition dashboard, are GM-only. Players follow public progress updates and respond to their characters’ chat roll requests; they cannot create, edit, advance, or clear journeys.
+The **Morelord Journeys** button on **Token Controls**, and the expedition dashboard, are GM-only. Players follow public progress updates and respond to their characters’ chat roll requests; they cannot create, edit, advance, or clear journeys.
 
 ## Requirements
 
 - Foundry Virtual Tabletop v14
 - D&D system
-- Morelord Core 0.8.2 or later
+- Morelord Core 0.10.0 or later
 - GM permission in the world
 
 Morelord Encounters is recommended for encounter construction. Morelord Craftworks is optional and adds Gather and Craft handoffs. Morelord Downtime is optional. When it is active, Camp shows **Open Downtime**.
@@ -30,13 +30,17 @@ Install the module using this manifest URL:
 
 Enable **Morelord Core** and **Morelord Journeys** in the world. Reload the world after installing or updating so Foundry loads the current module JavaScript and socket services.
 
+## Game Settings
+
+A GM can open **Configure Settings → Morelord Journeys → Configure Journeys**. **Save Changes** saves the world settings and closes the window after every write succeeds. A failed save leaves the window open for retry. Closing without saving discards edits.
+
 ## Opening Journeys
 
-Open **Morelord Tools** on the left scene-controls bar and select **Morelord Journeys**, the hiking-person button. If Journeys is not ready, that button warns "Morelord Journeys is still initializing." Opening Journeys refreshes the Supply Manifest from the current party and traveler inventories. The refresh button remains available when inventory changes while the window is already open.
+Open **Token Controls** on the left scene-controls bar and select **Morelord Journeys**, the hiking-person button. If Journeys is not ready, that button warns "Morelord Journeys is still initializing." Opening Journeys refreshes the Supply Manifest from the current party and traveler inventories. The refresh button remains available when inventory changes while the window is already open.
 
 ## Planning a journey
 
-**Save as Default**, **Save Journey**, and **Create Journey** stay visible in the bottom footer while the planner content scrolls.
+**Save as Default**, **Save Journey**, and **Start Journey** stay visible in the bottom footer while the planner content scrolls.
 
 Enter the origin and destination in **Journey Distance**, then choose the planned travel time. The journey is identified as Origin → Destination; separate journey and route names are not needed. The creation sections appear in this order: **Journey Distance**, **Expedition Party**, **Route Ratings**, **Expedition Roles**, and **Supply Manifest**. Every creation section includes a description and can be collapsed; its last state is remembered per user and world in the current browser.
 
@@ -95,7 +99,7 @@ Choose Slow (⅔ day and foraging advantage), Normal (1 day), Fast (1⅓ days, f
 
 Danger selects the encounter die: 0 → d20, 1 → d12, 2 → d10, 3 → d8, 4 → d6, 5 → d4. Each traveler rolls once during the day, including at Danger 0. Each 1 triggers an encounter. Maximums cancel encounters across the pool, except on d4 and d6. The count cannot be negative. Stopped travel skips daytime checks. There is no configurable encounter die.
 
-Select **Request Party Day Encounter Rolls**. Each active owning player receives a roll button for their character; the GM receives requests for absent players. Results are hidden from players and private roll cards are visible only to GMs. Wait for all requests to resolve before continuing; use Resend for an outstanding request. Route Traffic is no longer used.
+Select **Request Encounters Roll**. Each active owning player receives a roll button for their character; the GM receives requests for absent players. Results are hidden from players and private roll cards are visible only to GMs. Wait for all requests to resolve before continuing; use Resend for an outstanding request. Route Traffic is no longer used.
 
 When a complication occurs, **Open Morelord Encounters** appears as an orange action button. If Morelord Encounters is not installed, Journeys explains how to enable it.
 
@@ -151,7 +155,7 @@ Selecting Craft displays a GM reminder and an orange **Open Morelord Craftworks 
 
 ### Rolling night encounters
 
-Use the same Danger die at night. By default, roll four dice, one for each two-hour watch. **Journeys Settings → Encounter Dice → Night encounter frequency** can instead select eight hourly checks. Roll the whole night as a pool before playing it out: a 1 triggers an encounter, or a 1 or 2 with a visible campfire. Maximums cancel the latest triggered periods first, except on d4 and d6. Surviving encounters retain their hour range and watch. Each affected watch automatically gets one Perception request as a chat card with a single **Roll** button. **Roll** opens the D&D Perception dialog, including when the GM rolls for an offline or disconnected owner. Take a Watch starts as a normal roll. Any other camp action starts the dialog at disadvantage. Resolve and Continue waits for pending watch Perception checks. The GM chooses combat or non-combat and records each encounter’s actual rest interruptions. Weather, tents, and stopped travel do not modify these dice. The old d100 Peaceful Rest result is no longer generated; saved historical outcomes and existing rest benefits remain supported.
+Choose **Night encounter die** in **Encounter die override**, above **Roll Night Encounter** (next update after 0.6.3). It remembers the last world selection; before the first selection it uses the current Danger die. By default, roll four dice, one for each two-hour watch. **Journeys Settings → Encounter Dice → Night encounter frequency** can instead select eight hourly checks. Roll the whole night as a pool before playing it out: a 1 triggers an encounter, or a 1 or 2 with a visible campfire. Maximums cancel the latest triggered periods first, except on d4 and d6. Surviving encounters retain their hour range and watch. Each affected watch automatically gets one Perception request as a chat card with a single **Roll** button. **Roll** opens the D&D Perception dialog, including when the GM rolls for an offline or disconnected owner. Take a Watch starts as a normal roll. Any other camp action starts the dialog at disadvantage. Resolve and Continue waits for pending watch Perception checks. The GM chooses combat or non-combat and records each encounter’s actual rest interruptions. Weather, tents, and stopped travel do not modify these dice. The old d100 Peaceful Rest result is no longer generated; saved historical outcomes and existing rest benefits remain supported.
 
 A fire remains required for Craft, Cook, and Prepare. Night encounters can be disabled independently from Sleep & Shelter using journey step choices.
 
@@ -199,7 +203,7 @@ Journeys reads places from Morelord Core's shared Locations. Create and edit tho
 
 The shared Location linked to the open Scene is Core's current Location.
 
-**Create Journey** leaves the expedition without a shared Location. Each new travel day copies whatever place the expedition currently stores. With none stored, or when that place is no longer in Core, Journeys reports the day as **On the Road**. On the Road is a stand-in for the travel day. It has no settlement facilities, and Core's Location list is unchanged.
+**Start Journey** leaves the expedition without a shared Location. Each new travel day copies whatever place the expedition currently stores. With none stored, or when that place is no longer in Core, Journeys reports the day as **On the Road**. On the Road is a stand-in for the travel day. It has no settlement facilities, and Core's Location list is unchanged.
 
 The Journeys window has no list of shared Locations. **Origin** and **Destination** name the route. Another Morelord module can store a shared Location on the active expedition through Journeys' travel context. Only a GM can make that change. The place is saved on the expedition and on the current travel day, and Journeys records the change for modules that are listening. Facilities recorded only for the journey stay on the expedition. The Location in Core keeps the facilities saved there.
 
@@ -233,6 +237,7 @@ A triggered encounter is highlighted as combat or non-combat; the GM may close J
 
 Lost navigation removes base pace progress but balances delays against extra travel, with a minimum of zero travel credit. Thus a ⅓-day encounter delay plus ⅓-day Press On produces zero credit after a lost-navigation day. Previously completed historical logs are retained.
 
+
 ## Go Back
 
 The GM’s **Go Back** button restores the previous recorded step to its entry state, including journey progress, rolls, delays, and Journey-applied inventory, hunger, Exhaustion, and automatic Inspiration changes. It also undoes changes already applied in the current step. Resolve pending player requests first. Repeat the step to recalculate; old chat messages remain historical and are not deleted. Manually applied effects and activities in other modules are outside this undo record.
@@ -245,10 +250,56 @@ The GM can use the **Reject encounter** trash icon beside each rolled encounter 
 
 ## Saved Journeys
 
-Configure the full planner setup, then click **Save Journey**, between **Save as Default** and **Create Journey**. A popup asks for **Journey Name**; choose **Save Journey** to store it or close the popup to cancel. Saving the same name updates that setup.
+Configure the full planner setup, then click **Save Journey**, between **Save as Default** and **Start Journey**. A popup asks for **Journey Name**; choose **Save Journey** to store it or close the popup to cancel. Saving the same name updates that setup.
 
 **Choose Saved Journey** appears immediately above **Journey Steps**, only when a saved setup exists. It opens a manager with the same list-and-editor layout as Location Manager. Select a journey on the left to review its route and duration and edit **Journey Name**. **Select Journey** is the first, primary button; it fills the planner and closes the manager. The **Save Journey** button with its disk icon saves the edited name, and **Delete** with its trash icon removes the selected preset. Both actions close the manager after succeeding; errors leave it open. There is no Saved Journeys section on the planner.
 
-Choosing restores route, travel time, ratings, enabled steps, party, individual Long Rest hours, and roles. Saved journeys contain no inventory or supply quantities. Choosing a saved journey loads only its setup; creating a journey reads supplies from current actor inventories. Missing actors are omitted, and roles should be reviewed. Loading never starts travel or changes world defaults; click **Create Journey** to begin a fresh journey without old progress, rolls, or interruptions.
+Choosing restores route, travel time, ratings, enabled steps, party, individual Long Rest hours, and roles. Saved journeys contain no inventory or supply quantities. Choosing a saved journey loads only its setup; creating a journey reads supplies from current actor inventories. Missing actors are omitted, and roles should be reviewed. Loading never starts travel or changes world defaults; click **Start Journey** to begin a fresh journey without old progress, rolls, or interruptions.
 
 For a return trip, choose Neverwinter to Phandalin, exchange Origin and Destination, and save under Phandalin to Neverwinter. For camping, save the desired location and enabled Camp, Night Encounters, and Sleep & Shelter steps, disabling travel steps as appropriate. Existing positive route-length and role requirements apply. **Save as Default** remains independent of named journeys.
+
+
+### End and clear confirmations
+
+**End Journey** and the clear-journey action use Core's shared confirmation. **No** is selected by default. Choosing **No** or closing the dialog leaves the active expedition intact; **Yes** performs the requested action.
+
+## Skip Step
+
+Version 0.6.3 adds **Skip Step** to the GM's footer during an active travel-day step. It applies only to the current occurrence, leaves future days enabled, and records **Skipped by GM** in the expedition log and a step-skipped chat card.
+
+Choose **Skip Step**, then **Yes** to advance, or **No** to keep the current step. The shared confirmation explains that pending requests are cancelled and results already applied remain. Skipping does not perform missing rolls, grant rewards or rest, spend supplies, or apply a new delay or bonus. Skipping Pace assumes Normal pace; skipping Navigation assumes normal route progress without a bonus. Already applied costs or effects are not reversed. Use **Go Back** for the existing checkpoint/undo workflow.
+
+Disabled steps are still passed over normally. Skip Step is absent while planning, between travel days, after arrival, and at Day Complete; it does not complete the day or end the expedition. No new setting is required. Reload every connected GM client after updating so the authority GM has the new action available.
+
+## Camp, rest, and numeric controls
+
+Morelord Core 0.10.0 or later supplies these controls. **Encounter Interruption** uses a compact **Duration (hours)** number component, with minus/plus actions, whole hours from 0 to 8, and a default of 1. Direct typing remains disabled. At 0, the encounter does not interrupt the rest; at 8, the increment action is disabled. Disabled bounds explain why.
+
+Each night encounter has an **Optional combat encounter** callout with **Open Morelord Encounters**, matching the Camp Downtime callout. Its button retains that encounter's watch and Perception context. It is optional: the GM still chooses combat or non-combat.
+
+In **Sleep & Shelter**, the GM sees a **Long Rest Recovery** callout containing **Send Long Rest Buttons** once all travelers have rest results, no sleep rolls remain pending, and at least one traveler qualifies for a Long Rest. Sending creates the same eligible character chat requests; it does not itself apply recovery or reduce Exhaustion again.
+
+**Days** under **Route Length**, **Days** under **Time Delay**, and **Days remaining** use Core number components. Route Length accepts integers from 0 to 100 and initially uses 4 unless saved planner defaults apply. Time Delay starts at 0 and has no fixed upper bound. Days remaining starts at the journey's current remaining whole days and has a minimum of 0. **Thirds** and **Additional thirds** remain dropdowns. Route Length must still have positive total days/thirds; **Apply Adjustment** at zero remaining distance still marks arrival.
+
+Confirmation **Yes** actions, including **End Journey**, use Core's orange primary style. Destructive confirmations still default to **No** and closing cancels.
+
+
+## Encounter die controls (version 0.7.0)
+
+These controls are in development after version 0.6.3.
+
+In **Day Encounters**, the GM's **Encounter die override** section contains **Day encounter die**. It starts at **Use Danger die (dN)** for the current Danger score: 0 = d20, 1 = d12, 2 = d10, 3 = d8, 4 = d6, 5 = d4. Choose d4, d6, d8, d10, d12, d20, or d100 to override it before **Request Encounters Roll**. Each traveler still rolls once. The next encounter step starts on its own Danger die; daytime overrides are not remembered. The selected die is fixed in pending requests and reused by Resend and the GM fallback for offline players. Results remain GM-only.
+
+In **Camp**, **Night encounter die** offers the same seven dice in **Encounter die override**, above **Roll Night Encounter**. Choosing a die saves it immediately as a GM-only world setting. The last selected or rolled die is the default on later nights, even if Danger changes or another journey starts. Until a die has been used, the current Danger die is the initial default. For example, selecting d12 retains d12 on the next night with Danger 5. This control appears only before the night has been rolled and only for the GM. Frequency still comes from **Night encounter frequency**: four two-hour checks or eight hourly checks.
+
+Both workflows validate and resolve against the selected die. A 1 triggers an encounter; a visible campfire also triggers on 2 at night. Maximums cancel encounters on d8, d10, d12, d20, and d100; d4 and d6 do not cancel. Existing saved rolls and pending requests keep their original die and results.
+
+
+## Planner and day controls (version 0.7.0)
+
+In version 0.7.0, the planner primary action is **Start Journey**. It starts a fresh journey using the current planner setup; the underlying action and saved setup keys are unchanged. Every editable whole-day value uses Core number controls: **Days** in **Route Length**, **Days remaining** in **Adjust Remaining Travel**, **Days** in encounter **Time Delay**, and **Days** in Discovery **Time Cost**. Discovery Time Cost defaults to 0, accepts whole numbers of 0 or more with no fixed maximum, and is disabled at 0 after a failed check because no time is charged. Use **Thirds** to add 0, one third, or two thirds of a day. Investigating successfully charges the entered days plus thirds; ignoring the lead can remain at 0.
+
+
+## Party Overview
+
+Version 0.7.0 contributes the active Journey to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). Players see a Journey only when one of their permitted characters is a traveler. **Open Journey** remains GM-only. The overview adds no location or arrival workflows. Available in version 0.7.0.

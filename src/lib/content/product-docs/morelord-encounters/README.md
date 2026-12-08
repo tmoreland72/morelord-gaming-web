@@ -3,7 +3,7 @@ title: Morelord Encounters Documentation
 description: Build monster rosters and guided non-combat situations in Foundry VTT.
 slug: morelord-encounters
 product: morelord-encounters
-version: 0.4.3
+version: 0.5.0
 foundry: 14
 order: 0
 ---
@@ -56,7 +56,7 @@ The final roster contains Actor links that can be opened for inspection or dragg
 
 - [Game Master Manual](/docs/morelord-encounters/gm-manual) — installation, account access, encounter setup, guided non-combat situations, generation, saved encounters, Drakkenheim rivals, Actor sheets, and scene placement.
 
-These instructions describe Morelord Encounters 0.4.3, including the guided workflow, for Foundry Virtual Tabletop v14 and D&D, with Morelord Core 0.8.2 or later. GMs open the builder from **Morelord Tools** in the scene controls, or from a script macro with `MorelordEncounters.open()`.
+These instructions describe Morelord Encounters 0.4.5, including the guided workflow, for Foundry Virtual Tabletop v14 and D&D, with Morelord Core 0.9.4 or later. GMs open the builder from **Token Controls** in the scene controls, or from a script macro with `MorelordEncounters.open()`.
 
 Guide Me offers 60 original situations, twelve per interaction, and remembers recent choices in this browser to avoid repeats until matching options are exhausted. The [Encounter Story implementation notes](/docs/morelord-encounters/stories) describe the editable journal-based story workflow and its remaining integration boundaries.
 
@@ -66,6 +66,13 @@ The included Encounter Stories also offer **The Ninth Bell**, **The Ferry of Pro
 
 Encounter Stories uses a left-aligned **+ Create a Story** toolbar and top-right card copy/pencil icons. Story categories are Fantasy or Eldritch Horror; reading views omit campaign/region/plane metadata. Player-safe passages use **Read aloud** callouts, separate from private GM guidance.
 
-The fourth encounter type, **Mass Combat**, embeds its controls in Encounters and schedules saved combat rosters as repeated waves and provides group attack previews and explicit damage application. See [Mass Combat](/docs/morelord-encounters/gm-manual#mass-combat) for every field and action. Mass Combat is an alpha feature and requires Morelord Core 0.8.2 or later.
+The fourth encounter type, **Mass Combat**, embeds its controls in Encounters and schedules saved combat rosters as repeated waves and provides group attack previews and explicit damage application. See [Mass Combat](/docs/morelord-encounters/gm-manual#mass-combat) for every field and action. Mass Combat is an alpha feature and requires Morelord Core 0.9.4 or later.
 
 Start with [First session: deploy four Skeletons and ten Zombies](/docs/morelord-encounters/gm-manual#first-session-deploy-four-skeletons-and-ten-zombies) to save a roster, schedule three waves, and resolve a group attack. The same manual contains [deployment field reference](/docs/morelord-encounters/gm-manual#wave-fields-and-actions) and [attack controls](/docs/morelord-encounters/gm-manual#attack-fields-and-actions).
+
+
+## Saved encounter editing (next update after 0.4.6)
+
+Save an encounter, then use **Edit Saved Encounter** to change its name, **Notes**, starting creatures, and **Reinforcements**. **Save Changes** updates the existing record; **Cancel** discards the draft. **Add Reinforcement** opens a separate form; confirming creates a summary card, while Cancel adds nothing. **Edit Reinforcement** reopens its settings. The form selects a saved combat roster, **Arrival round**, and **Quantity (roster copies)**, with optional settings under **Repeat**.
+
+In **Mass Combat → Load Encounter**, select **Saved Encounter** and click **Load Encounter**. The starting roster becomes a round-one wave and reinforcements retain their saved timing. Start native combat to deploy the starting creatures automatically; no separate placement is needed. Encounters without reinforcements are supported, and loading again does not duplicate waves. Notes remain GM-only. See the [GM manual](/docs/morelord-encounters/gm-manual#saved-encounter-notes-and-reinforcements-next-update) for every field, bounds, examples, and existing-data behavior.
