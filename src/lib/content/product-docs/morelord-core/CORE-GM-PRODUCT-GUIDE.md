@@ -4,10 +4,9 @@ description: "Connect a Foundry VTT world to Morelord Gaming and manage shared p
 slug: "morelord-core"
 product: "morelord-core"
 audience: "game-master"
-version: "0.10.0"
+version: "0.10.1"
 foundry: 14
 ---
-
 
 # Morelord Core: GM Product Guide
 
@@ -656,3 +655,8 @@ The shared `ui.numberControl` also accepts `layout: 'stacked'` for a labeled num
 `ui.openChatMessage(message, renderOptions)` can route a native chat card to the originating detached browser. Without explicit options it follows the focused native window; sizing and stacking use that window’s viewport. Message visibility and request identity remain unchanged. Game Master’s pending-request opener supplies its panel’s host window.
 
 `ui.createCollapsibleSection` accepts `compact: true` for a plain, single-line disclosure label without the standard section heading or description; the default remains unchanged. Saved Game Master Situation cards use this variant. Core’s `ml-field-action-row` places a labeled control and a natural-width action button side by side, aligned at their bottom edges; reward recipient and Award Rewards consume this component.
+
+
+### Compact catalog variant selectors (version 0.10.1)
+
+The shared item catalog gives item-name links the available row width. Where a consumer offers equipment variants, the compact selector aligns to the right edge of the item cell. Reward selection continues to use the same shared item rows without adding equipment-variant controls.
