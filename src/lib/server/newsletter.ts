@@ -373,7 +373,7 @@ export function wrapNewsletterEmailHtml(
 						<div style="height:1px;background:#e5e7eb;margin:0 0 18px;"></div>
 						<p style="margin:0 0 12px;text-align:center;">${footerLinks}</p>
 						<p style="${footerMutedStyle}text-align:center;">You are receiving this because you subscribed to Morelord Gaming newsletter updates.</p>
-						<p style="${footerMutedStyle}margin:10px 0 0;text-align:center;"><a href="https://morelordgaming.com/newsletter" style="${EMAIL_LINK_STYLE}">Manage your subscription</a> · <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="${EMAIL_LINK_STYLE}">Unsubscribe</a></p>
+						<p style="${footerMutedStyle}margin:10px 0 0;text-align:center;"><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="${EMAIL_LINK_STYLE}">Manage preferences or unsubscribe</a></p>
 					</td>
 				</tr>
 			</table>

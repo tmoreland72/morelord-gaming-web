@@ -67,7 +67,7 @@ describe('renderNewsletterEmailMarkdown', () => {
 });
 
 describe('wrapNewsletterEmailHtml', () => {
-	it('includes hero image, topic badge, issue title, inline footer links, and unsubscribe placeholder', () => {
+	it('includes hero image, topic badge, issue title, site footer links, and Resend preferences link', () => {
 		const html = wrapNewsletterEmailHtml(
 			'<p style="margin:0 0 16px;font-size:16px;color:#1f2937;">Hi</p>',
 			{
@@ -77,6 +77,10 @@ describe('wrapNewsletterEmailHtml', () => {
 		);
 
 		expect(html).toContain('{{{RESEND_UNSUBSCRIBE_URL}}}');
+		expect(html).toContain('Manage preferences or unsubscribe');
+		expect(html).not.toContain('Manage your subscription');
+		expect(html).not.toContain('>Unsubscribe</a>');
+		expect(html).not.toContain('href="https://morelordgaming.com/newsletter"');
 		expect(html).toContain(`<img src="${NEWSLETTER_EMAIL_HERO_URL}"`);
 		expect(html).not.toMatch(/<img[^>]+\.svg/i);
 		expect(html).toContain('alt="Morelord Gaming"');
