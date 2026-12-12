@@ -1,6 +1,7 @@
 import { env } from '$env/dynamic/private';
 import {
 	NEWSLETTER_SUBSCRIBE_TOPICS,
+	topicLabel,
 	type NewsletterIssueTopic,
 	type NewsletterSubscribeTopic
 } from '$lib/newsletter-shared';
@@ -11,7 +12,7 @@ export {
 	type NewsletterIssueTopic,
 	type NewsletterSubscribeTopic
 } from '$lib/newsletter-shared';
-export { topicLabel } from '$lib/newsletter-shared';
+export { topicLabel };
 
 export const RESEND_API = 'https://api.resend.com';
 
@@ -106,7 +107,26 @@ export function slugifyNewsletterTitle(title: string): string {
 		.slice(0, 80);
 }
 
+export const NEWSLETTER_EMAIL_HERO_URL = 'https://morelordgaming.com/images/newsletter-hero.png';
+export const NEWSLETTER_EMAIL_HERO_ALT = 'Morelord Gaming';
+
+const EMAIL_FONT_STACK =
+	"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const EMAIL_LINK_STYLE = 'color:#e5b857;text-decoration:underline;';
+const EMAIL_BODY_TEXT_STYLE = `margin:0 0 16px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#eae0d0;`;
+const EMAIL_STRONG_STYLE = 'color:#faf3e8;font-weight:700;';
+const EMAIL_CODE_STYLE =
+	'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.92em;color:#f0d28a;background:#2a2118;padding:0.1em 0.35em;border-radius:4px;';
+
 function inlineMarkdown(text: string): string {
+	return inlineMarkdownWithOptions(text, { email: false });
+}
+
+function inlineMarkdownEmail(text: string): string {
+	return inlineMarkdownWithOptions(text, { email: true });
+}
+
+function inlineMarkdownWithOptions(text: string, options: { email: boolean }): string {
 	const codes: string[] = [];
 	const withCodes = text.replace(/`([^`]+)`/g, (_match, code: string) => {
 		codes.push(escapeHtml(code));
@@ -114,18 +134,30 @@ function inlineMarkdown(text: string): string {
 	});
 
 	let html = escapeHtml(withCodes);
-	html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-	html = html.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+	const strongOpen = options.email ? `<strong style="${EMAIL_STRONG_STYLE}">` : '<strong>';
+	html = html.replace(/\*\*([^*]+)\*\*/g, `${strongOpen}$1</strong>`);
+	html = html.replace(
+		/(^|[\s(])\*([^*\n]+)\*/g,
+		options.email ? '$1<em style="color:#f0d9c2;font-style:italic;">$2</em>' : '$1<em>$2</em>'
+	);
 	html = html.replace(
 		/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
 		(_match, label: string, href: string) =>
-			`<a href="${escapeHtml(href)}" rel="noreferrer noopener">${label}</a>`
+			options.email
+				? `<a href="${escapeHtml(href)}" style="${EMAIL_LINK_STYLE}" rel="noreferrer noopener">${label}</a>`
+				: `<a href="${escapeHtml(href)}" rel="noreferrer noopener">${label}</a>`
 	);
-	html = html.replace(
-		/@@CODE(\d+)@@/g,
-		(_match, index: string) => `<code>${codes[Number(index)]}</code>`
+	html = html.replace(/@@CODE(\d+)@@/g, (_match, index: string) =>
+		options.email
+			? `<code style="${EMAIL_CODE_STYLE}">${codes[Number(index)]}</code>`
+			: `<code>${codes[Number(index)]}</code>`
 	);
 	return html;
+}
+
+function newsletterEmailTopicBadge(topic: NewsletterIssueTopic | null | undefined): string {
+	if (!topic || topic === 'all') return 'ALL MORELORD GAMING';
+	return topicLabel(topic).toUpperCase();
 }
 
 /** Safe Markdown subset for newsletter bodies (web + email). Raw HTML in source is escaped. */
@@ -173,12 +205,177 @@ export function renderNewsletterMarkdown(value: string | null | undefined): stri
 	return parts.join('\n');
 }
 
-export function wrapNewsletterEmailHtml(bodyHtml: string, previewText?: string | null): string {
-	const preview = previewText?.trim()
-		? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${escapeHtml(previewText.trim())}</div>`
+/** Markdown subset with Gmail-safe inline styles for email bodies. */
+export function renderNewsletterEmailMarkdown(value: string | null | undefined): string {
+	if (!value?.trim()) return '';
+
+	const normalized = value.replace(/\r\n/g, '\n').trim();
+	const blocks = normalized.split(/\n{2,}/);
+	const parts: string[] = [];
+
+	for (const block of blocks) {
+		const lines = block.split('\n').map((line) => line.trimEnd());
+		const nonEmpty = lines.filter((line) => line.trim().length > 0);
+		if (nonEmpty.length === 0) continue;
+
+		if (nonEmpty.every((line) => /^>\s?/.test(line))) {
+			parts.push(
+				`<blockquote style="margin:0 0 18px;padding:14px 16px;border-left:3px solid #e5b857;background:#241c14;border-radius:0 8px 8px 0;color:#f0e4d3;font-family:${EMAIL_FONT_STACK};font-size:15px;line-height:1.65;">${nonEmpty
+					.map((line) => inlineMarkdownEmail(line.replace(/^>\s?/, '')))
+					.join('<br />')}</blockquote>`
+			);
+			continue;
+		}
+
+		const heading = nonEmpty[0].match(/^(#{1,3})\s+(.+)$/);
+		if (heading && nonEmpty.length === 1) {
+			const level = heading[1].length;
+			if (level === 1) {
+				parts.push(
+					`<h2 style="margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid #3a2d20;font-family:${EMAIL_FONT_STACK};font-size:24px;line-height:1.35;font-weight:800;color:#e5b857;">${inlineMarkdownEmail(heading[2])}</h2>`
+				);
+			} else if (level === 2) {
+				parts.push(
+					`<h3 style="margin:24px 0 10px;font-family:${EMAIL_FONT_STACK};font-size:20px;line-height:1.4;font-weight:800;color:#f0d28a;">${inlineMarkdownEmail(heading[2])}</h3>`
+				);
+			} else {
+				parts.push(
+					`<h4 style="margin:20px 0 8px;font-family:${EMAIL_FONT_STACK};font-size:17px;line-height:1.45;font-weight:700;color:#f0d28a;">${inlineMarkdownEmail(heading[2])}</h4>`
+				);
+			}
+			continue;
+		}
+
+		if (nonEmpty.every((line) => /^[-*]\s+/.test(line))) {
+			parts.push(
+				`<ul style="margin:0 0 16px;padding:0 0 0 22px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#eae0d0;">${nonEmpty
+					.map(
+						(line) =>
+							`<li style="margin:0 0 10px;color:#eae0d0;">${inlineMarkdownEmail(line.replace(/^[-*]\s+/, ''))}</li>`
+					)
+					.join('')}</ul>`
+			);
+			continue;
+		}
+
+		if (nonEmpty.every((line) => /^\d+\.\s+/.test(line))) {
+			parts.push(
+				`<ol style="margin:0 0 16px;padding:0 0 0 24px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#eae0d0;">${nonEmpty
+					.map(
+						(line) =>
+							`<li style="margin:0 0 10px;color:#eae0d0;">${inlineMarkdownEmail(line.replace(/^\d+\.\s+/, ''))}</li>`
+					)
+					.join('')}</ol>`
+			);
+			continue;
+		}
+
+		if (nonEmpty.length === 1 && /^(-{3,}|\*{3,}|_{3,})$/.test(nonEmpty[0].trim())) {
+			parts.push('<hr style="border:0;border-top:1px solid #3a2d20;margin:28px 0;" />');
+			continue;
+		}
+
+		parts.push(
+			`<p style="${EMAIL_BODY_TEXT_STYLE}">${inlineMarkdownEmail(nonEmpty.join(' '))}</p>`
+		);
+	}
+
+	return parts.join('\n');
+}
+
+export type NewsletterEmailWrapOptions = {
+	previewText?: string | null;
+	issueTitle?: string | null;
+	topic?: NewsletterIssueTopic | null;
+};
+
+export function buildNewsletterEmailHtml(input: {
+	bodyMarkdown: string;
+	previewText?: string | null;
+	issueTitle?: string | null;
+	topic?: NewsletterIssueTopic | null;
+}): string {
+	const bodyHtml = renderNewsletterEmailMarkdown(input.bodyMarkdown);
+	return wrapNewsletterEmailHtml(bodyHtml, {
+		previewText: input.previewText,
+		issueTitle: input.issueTitle,
+		topic: input.topic
+	});
+}
+
+export function wrapNewsletterEmailHtml(
+	bodyHtml: string,
+	options: NewsletterEmailWrapOptions = {}
+): string {
+	const preview = options.previewText?.trim()
+		? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${escapeHtml(options.previewText.trim())}</div>`
 		: '';
 
-	return `${preview}<div style="font-family:Georgia,'Times New Roman',serif;background:#1a120c;color:#e8dfd0;padding:24px;"><div style="max-width:640px;margin:0 auto;background:#21180f;border:1px solid #c9a22755;border-radius:8px;padding:28px;">${bodyHtml}<hr style="border:0;border-top:1px solid #c9a22744;margin:28px 0 16px;" /><p style="font-size:13px;color:#a89882;margin:0;">You are receiving this because you subscribed at <a href="https://morelordgaming.com/newsletter" style="color:#e5a62d;">morelordgaming.com/newsletter</a>.</p><p style="font-size:13px;color:#a89882;margin:12px 0 0;"><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#e5a62d;">Unsubscribe</a></p></div></div>`;
+	const issueTitle = options.issueTitle?.trim();
+	const topicBadge = newsletterEmailTopicBadge(options.topic);
+	const footerLinkStyle =
+		'color:#c9a45c;text-decoration:none;font-family:' + EMAIL_FONT_STACK + ';font-size:13px;';
+	const footerMutedStyle = `margin:0;font-family:${EMAIL_FONT_STACK};font-size:13px;line-height:1.6;color:#a89882;`;
+
+	const headerBlock = issueTitle
+		? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">
+			<tr>
+				<td style="padding:0 0 16px;">
+					<span style="display:inline-block;padding:6px 12px;border-radius:999px;background:#2f2418;border:1px solid #5c4528;color:#f0d28a;font-family:${EMAIL_FONT_STACK};font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;">${escapeHtml(topicBadge)}</span>
+					<h1 style="margin:14px 0 0;font-family:${EMAIL_FONT_STACK};font-size:28px;line-height:1.25;font-weight:800;color:#faf3e8;">${escapeHtml(issueTitle)}</h1>
+					<div style="height:1px;margin:18px 0 6px;background:linear-gradient(90deg,transparent,#5c4528,#e5b857,#5c4528,transparent);"></div>
+				</td>
+			</tr>
+		</table>`
+		: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">
+			<tr>
+				<td style="padding:12px 0 16px;">
+					<span style="display:inline-block;padding:6px 12px;border-radius:999px;background:#2f2418;border:1px solid #5c4528;color:#f0d28a;font-family:${EMAIL_FONT_STACK};font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;">${escapeHtml(topicBadge)}</span>
+					<div style="height:1px;margin:18px 0 6px;background:linear-gradient(90deg,transparent,#5c4528,#e5b857,#5c4528,transparent);"></div>
+				</td>
+			</tr>
+		</table>`;
+
+	const footerLinks = [
+		{ label: 'Website', href: 'https://morelordgaming.com/' },
+		{ label: 'Tools', href: 'https://morelordgaming.com/tools' },
+		{ label: 'Adventures', href: 'https://morelordgaming.com/adventures' },
+		{ label: 'Discord', href: 'https://discord.gg/B5YKQf579E' },
+		{ label: 'YouTube', href: 'https://www.youtube.com/@MorelordGaming' }
+	]
+		.map(
+			(link, index) =>
+				`<a href="${link.href}" style="${footerLinkStyle}">${link.label}</a>${index < 4 ? '<span style="color:#5c4528;padding:0 8px;">|</span>' : ''}`
+		)
+		.join('');
+
+	return `${preview}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;padding:0;background-color:#0e0b09;width:100%;">
+	<tr>
+		<td align="center" style="padding:24px 12px;background-color:#0e0b09;">
+			<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background-color:#1b1511;border:1px solid #3b2e22;border-collapse:separate;">
+				<tr>
+					<td style="padding:0;line-height:0;font-size:0;background-color:#1b1511;">
+						<img src="${NEWSLETTER_EMAIL_HERO_URL}" width="600" alt="${NEWSLETTER_EMAIL_HERO_ALT}" style="display:block;width:100%;max-width:600px;height:auto;border:0;line-height:100%;outline:none;text-decoration:none;" />
+					</td>
+				</tr>
+				<tr>
+					<td style="padding:28px 32px 24px;background-color:#1b1511;">
+						${headerBlock}
+						<div style="color:#eae0d0;">${bodyHtml}</div>
+					</td>
+				</tr>
+				<tr>
+					<td style="padding:0 32px 28px;background-color:#1b1511;">
+						<div style="height:1px;background:#3a2d20;margin:0 0 18px;"></div>
+						<p style="margin:0 0 12px;text-align:center;">${footerLinks}</p>
+						<p style="${footerMutedStyle}text-align:center;">You are receiving this because you subscribed to Morelord Gaming newsletter updates.</p>
+						<p style="${footerMutedStyle}margin:10px 0 0;text-align:center;"><a href="https://morelordgaming.com/newsletter" style="${EMAIL_LINK_STYLE}">Manage your subscription</a> · <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="${EMAIL_LINK_STYLE}">Unsubscribe</a></p>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>`;
 }
 
 export function buildTopicSubscriptions(
@@ -192,7 +389,7 @@ export function buildTopicSubscriptions(
 	}));
 }
 
-async function resendRequest<T>(
+export async function resendRequest<T>(
 	config: ResendConfig,
 	path: string,
 	init: { method?: string; body?: string; fetchFn?: FetchFn }
@@ -246,7 +443,7 @@ export async function subscribeToNewsletter(
 	},
 	config: ResendConfig,
 	options: { fetchFn?: FetchFn } = {}
-): Promise<void> {
+): Promise<{ contactId: string }> {
 	if (input.topics.length === 0) throw new Error('Select at least one newsletter topic.');
 	const topics = buildTopicSubscriptions(input.topics, config);
 	const firstName = input.firstName?.trim();
@@ -259,11 +456,12 @@ export async function subscribeToNewsletter(
 	};
 
 	try {
-		await resendRequest<{ id: string }>(config, '/contacts', {
+		const payload = await resendRequest<{ id: string }>(config, '/contacts', {
 			method: 'POST',
 			body: JSON.stringify(createBody),
 			fetchFn: options.fetchFn
 		});
+		return { contactId: payload.id };
 	} catch (error) {
 		if (!(error instanceof ResendApiError) || !contactAlreadyExists(error)) throw error;
 		const encoded = encodeURIComponent(input.email);
@@ -281,6 +479,10 @@ export async function subscribeToNewsletter(
 			fetchFn: options.fetchFn
 		});
 		await ensureContactInSegment(config, input.email, options.fetchFn);
+		const contact = await resendRequest<{ id: string }>(config, `/contacts/${encoded}`, {
+			fetchFn: options.fetchFn
+		});
+		return { contactId: contact.id };
 	}
 }
 
@@ -290,12 +492,18 @@ export async function sendTestNewsletterEmail(
 		subject: string;
 		previewText?: string | null;
 		bodyMarkdown: string;
+		issueTitle?: string | null;
+		topic?: NewsletterIssueTopic | null;
 	},
 	config: ResendConfig,
 	options: { fetchFn?: FetchFn } = {}
 ): Promise<string> {
-	const bodyHtml = renderNewsletterMarkdown(input.bodyMarkdown);
-	const html = wrapNewsletterEmailHtml(bodyHtml, input.previewText);
+	const html = buildNewsletterEmailHtml({
+		bodyMarkdown: input.bodyMarkdown,
+		previewText: input.previewText,
+		issueTitle: input.issueTitle ?? input.subject,
+		topic: input.topic
+	});
 	const payload = await resendRequest<{ id: string }>(config, '/emails', {
 		method: 'POST',
 		body: JSON.stringify({
@@ -320,8 +528,12 @@ export async function createResendBroadcast(
 	config: ResendConfig,
 	options: { fetchFn?: FetchFn } = {}
 ): Promise<string> {
-	const bodyHtml = renderNewsletterMarkdown(input.bodyMarkdown);
-	const html = wrapNewsletterEmailHtml(bodyHtml, input.previewText);
+	const html = buildNewsletterEmailHtml({
+		bodyMarkdown: input.bodyMarkdown,
+		previewText: input.previewText,
+		issueTitle: input.name,
+		topic: input.topic
+	});
 	const topicId = resendTopicIdForIssue(config, input.topic);
 	const body: Record<string, unknown> = {
 		segment_id: config.segmentId,

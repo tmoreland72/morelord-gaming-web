@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FaCheckbox from '$lib/components/FaCheckbox.svelte';
 	import { type NewsletterSubscribeTopic, topicLabel } from '$lib/newsletter-shared';
 
 	let {
@@ -70,14 +71,14 @@
 		<p>Thanks for joining. Watch your inbox for Morelord Adventures, Tools, and Shop updates.</p>
 	</div>
 {:else}
-	<form class="card newsletter-signup {compact ? 'compact' : ''}" onsubmit={submit}>
-		<div class="newsletter-signup-copy">
+	<form class="card newsletter-signup form-grid {compact ? 'compact' : ''}" onsubmit={submit}>
+		<div class="newsletter-signup-copy form-span-2">
 			<div class="eyebrow">Newsletter</div>
 			<h3>{heading}</h3>
 			<p>Choose the lists you want. Unsubscribe anytime from any email we send.</p>
 		</div>
 
-		{#if errorMessage}<p class="form-error">{errorMessage}</p>{/if}
+		{#if errorMessage}<p class="form-error form-span-2">{errorMessage}</p>{/if}
 
 		<label>
 			<span>Email *</span>
@@ -100,35 +101,38 @@
 				name="firstName"
 				autocomplete="given-name"
 				maxlength="80"
-				placeholder="Troy"
+				placeholder="Adventurer"
 				bind:value={firstName}
 				disabled={loading}
 			/>
 		</label>
 
-		<fieldset class="newsletter-topic-fieldset">
+		<fieldset class="newsletter-topic-fieldset form-span-2">
 			<legend>Lists</legend>
-			<label class="newsletter-topic-toggle">
-				<input
-					type="checkbox"
+			<div class="newsletter-topic-list">
+				<FaCheckbox
+					controlled
 					checked={allSelected}
-					onchange={(event) => setAll(event.currentTarget.checked)}
 					disabled={loading}
-				/>
-				<span><strong>All Morelord Gaming</strong></span>
-			</label>
-			<label class="newsletter-topic-toggle">
-				<input type="checkbox" bind:checked={adventures} disabled={loading} />
-				<span>{topicLabel('adventures')}</span>
-			</label>
-			<label class="newsletter-topic-toggle">
-				<input type="checkbox" bind:checked={tools} disabled={loading} />
-				<span>{topicLabel('tools')}</span>
-			</label>
-			<label class="newsletter-topic-toggle">
-				<input type="checkbox" bind:checked={shop} disabled={loading} />
-				<span>{topicLabel('shop')}</span>
-			</label>
+					onchange={(event) => setAll(event.currentTarget.checked)}
+				>
+					<strong>All Morelord Gaming</strong>
+					<small>Every topic below</small>
+				</FaCheckbox>
+				<div class="newsletter-topic-divider" role="presentation"></div>
+				<FaCheckbox bind:checked={adventures} disabled={loading}>
+					{topicLabel('adventures')}
+					<small>Adventure openings and campaign news</small>
+				</FaCheckbox>
+				<FaCheckbox bind:checked={tools} disabled={loading}>
+					{topicLabel('tools')}
+					<small>Foundry module updates and releases</small>
+				</FaCheckbox>
+				<FaCheckbox bind:checked={shop} disabled={loading}>
+					{topicLabel('shop')}
+					<small>Shop drops and product news</small>
+				</FaCheckbox>
+			</div>
 		</fieldset>
 
 		<label class="support-honeypot" aria-hidden="true">
@@ -140,7 +144,7 @@
 			/>
 		</label>
 
-		<button class="button primary" type="submit" disabled={loading}>
+		<button class="button primary form-span-2" type="submit" disabled={loading}>
 			{loading ? 'Subscribing…' : 'Subscribe'}
 		</button>
 	</form>
@@ -148,7 +152,6 @@
 
 <style>
 	.newsletter-signup {
-		display: grid;
 		gap: 1rem;
 	}
 
@@ -163,9 +166,10 @@
 
 	fieldset.newsletter-topic-fieldset {
 		margin: 0;
-		padding: 0.85rem 1rem;
-		border: 1px solid #d49b2c33;
+		padding: 0.65rem 0.85rem 0.75rem;
+		border: 1px solid #d7a53e55;
 		border-radius: 8px;
+		background: #100c09;
 	}
 
 	fieldset.newsletter-topic-fieldset legend {
@@ -177,15 +181,15 @@
 		color: #c9a227;
 	}
 
-	.newsletter-topic-toggle {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.65rem;
-		margin-top: 0.55rem;
-		font-size: 0.95rem;
+	.newsletter-topic-list {
+		display: grid;
+		gap: 0.1rem;
+		margin-top: 0.25rem;
 	}
 
-	.newsletter-topic-toggle input {
-		margin-top: 0.2rem;
+	.newsletter-topic-divider {
+		height: 1px;
+		margin: 0.35rem 0.5rem 0.5rem;
+		background: linear-gradient(90deg, transparent, #d49b2c44, transparent);
 	}
 </style>

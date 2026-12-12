@@ -8,6 +8,7 @@
 		async ({ update }) => {
 			await update({ reset: false, invalidateAll: true });
 		};
+	import FaCheckbox from '$lib/components/FaCheckbox.svelte';
 	import { topicLabel } from '$lib/newsletter-shared';
 	import type { PageData } from './$types';
 
@@ -174,10 +175,9 @@
 					</form>
 
 					<form method="POST" action="?/sendBroadcast" use:enhance={keepForm}>
-						<label class="newsletter-send-confirm">
-							<input type="checkbox" bind:checked={confirmSend} />
-							<span>I am ready to send this broadcast to the list.</span>
-						</label>
+						<FaCheckbox bind:checked={confirmSend}>
+							I am ready to send this broadcast to the list.
+						</FaCheckbox>
 						<button
 							class="button primary"
 							type="submit"
@@ -233,11 +233,42 @@
 		align-items: end;
 	}
 
-	.newsletter-send-confirm {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.55rem;
+	.newsletter-test-form label {
+		display: grid;
+		gap: 0.45rem;
+	}
+
+	.newsletter-test-form label > span {
+		color: #f3d58c;
+		font-weight: 800;
+	}
+
+	.newsletter-admin-side-actions :global(form:not(.newsletter-test-form) .fa-checkbox) {
 		margin-bottom: 0.75rem;
+	}
+
+	.newsletter-admin-layout :global(input:not([type='checkbox']):not([type='hidden'])),
+	.newsletter-admin-layout :global(textarea),
+	.newsletter-admin-layout :global(select) {
+		width: 100%;
+		padding: 0.78rem 0.9rem;
+		border: 1px solid #d7a53e55;
+		border-radius: 8px;
+		background: #100c09;
+		color: #fff0ca;
+		font: inherit;
+	}
+
+	.newsletter-admin-layout :global(textarea) {
+		resize: vertical;
+	}
+
+	.newsletter-admin-layout :global(input:not([type='checkbox']):not([type='hidden']):focus),
+	.newsletter-admin-layout :global(textarea:focus),
+	.newsletter-admin-layout :global(select:focus) {
+		outline: none;
+		border-color: var(--gold-light);
+		box-shadow: 0 0 0 3px #e5a51220;
 	}
 
 	.newsletter-body :global(a) {
