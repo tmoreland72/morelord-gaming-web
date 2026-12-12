@@ -5,31 +5,18 @@ import { activeEntitlements } from '$lib/server/db/schema';
 import { upsertStripeSubscription } from '$lib/server/billing';
 import { eq } from 'drizzle-orm';
 import {
-	getPlanFromPriceId,
 	listActiveEntitlements,
 	retrieveEntitlementFeature,
 	verifyStripeWebhook,
 	type StripeActiveEntitlement
 } from '$lib/server/stripe';
 import { syncDiscordRolesForStripeCustomer } from '$lib/server/discord';
+import { upsertInputFromStripeWebhookObject } from '$lib/server/stripe-subscription-sync';
 
 type StripeEvent = { id: string; type: string; data: { object: Record<string, unknown> } };
 
 function stringValue(value: unknown): string | null {
 	return typeof value === 'string' ? value : null;
-}
-
-function timestampMs(value: unknown): Date | null {
-	return typeof value === 'number' ? new Date(value * 1000) : null;
-}
-
-function currentPeriodEnd(object: Record<string, unknown>): Date | null {
-	const items = object.items as { data?: Array<Record<string, unknown>> } | undefined;
-	const itemEnds = (items?.data ?? [])
-		.map((item) => (typeof item.current_period_end === 'number' ? item.current_period_end : null))
-		.filter((value): value is number => value !== null);
-	if (itemEnds.length) return timestampMs(Math.max(...itemEnds));
-	return timestampMs(object.current_period_end);
 }
 
 function summaryEntitlements(object: Record<string, unknown>): StripeActiveEntitlement[] {
@@ -115,23 +102,13 @@ export const POST: RequestHandler = async ({ request, platform }) => {
 	let discordSyncCustomerId: string | null = null;
 	try {
 		if (event.type.startsWith('customer.subscription.')) {
-			const subscriptionId = stringValue(object.id);
-			const customerId = stringValue(object.customer);
-			if (subscriptionId && customerId) {
-				discordSyncCustomerId = customerId;
-				const items = object.items as { data?: Array<{ price?: { id?: string } }> } | undefined;
-				const priceId = items?.data?.[0]?.price?.id ?? null;
-				const plan = getPlanFromPriceId(priceId);
-				await upsertStripeSubscription(platform.env.DB, {
-					subscriptionId,
-					customerId,
-					status: stringValue(object.status) ?? 'unknown',
-					plan,
-					priceId,
-					currentPeriodEnd: currentPeriodEnd(object),
-					cancelAtPeriodEnd: Boolean(object.cancel_at_period_end),
-					deleted: event.type === 'customer.subscription.deleted'
-				});
+			const upsertInput = upsertInputFromStripeWebhookObject(
+				object,
+				event.type === 'customer.subscription.deleted'
+			);
+			if (upsertInput) {
+				discordSyncCustomerId = upsertInput.customerId;
+				await upsertStripeSubscription(platform.env.DB, upsertInput);
 			}
 		}
 

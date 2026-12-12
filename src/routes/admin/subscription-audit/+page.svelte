@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import type { PageData } from './$types';
-	let { data }: { data: PageData } = $props();
+	let { data, form }: { data: PageData; form?: import('./$types').ActionData } = $props();
 
 	let filter = $state<'all' | 'issues' | 'error' | 'warning' | 'healthy'>('all');
 	let search = $state('');
@@ -32,6 +33,21 @@
 		return plan.replaceAll('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 	}
 
+	function stripeMembershipLabel(record: PageData['records'][number]): string {
+		if (record.stripe?.productName) return record.stripe.productName;
+		if (record.stripe?.plan) return planLabel(record.stripe.plan);
+		return planLabel(record.local?.plan);
+	}
+
+	function cancellationLabel(
+		present: boolean,
+		scheduled: boolean | number | null | undefined
+	): string {
+		if (!present) return 'None';
+		if (scheduled) return 'Scheduled';
+		return 'Active';
+	}
+
 	function formatDate(value: number | null | undefined, seconds = false): string {
 		if (!value) return '—';
 		return new Date(seconds ? value * 1000 : value).toLocaleString();
@@ -55,6 +71,13 @@
 
 <section class="section brand-panel-section">
 	<div class="shell admin-dashboard audit-page">
+		{#if form?.subscriptionAuditSuccess}<div class="success-banner">
+				{form.subscriptionAuditSuccess}
+			</div>{/if}
+		{#if form?.subscriptionAuditError}<div class="error-banner">
+				{form.subscriptionAuditError}
+			</div>{/if}
+
 		<div class="audit-summary">
 			<button
 				class="card metric-filter"
@@ -89,23 +112,29 @@
 					placeholder="Name, email, subscription or customer ID"
 				/></label
 			>
-			<div class="filter-buttons" aria-label="Audit status filter">
-				<button class:active={filter === 'all'} onclick={() => (filter = 'all')}>All</button>
-				<button class:active={filter === 'issues'} onclick={() => (filter = 'issues')}
-					>Issues only</button
-				>
-				<button class:active={filter === 'healthy'} onclick={() => (filter = 'healthy')}
-					>Healthy</button
-				>
+			<div class="audit-toolbar">
+				<div class="filter-buttons" aria-label="Audit status filter">
+					<button class:active={filter === 'all'} onclick={() => (filter = 'all')}>All</button>
+					<button class:active={filter === 'issues'} onclick={() => (filter = 'issues')}
+						>Issues only</button
+					>
+					<button class:active={filter === 'healthy'} onclick={() => (filter = 'healthy')}
+						>Healthy</button
+					>
+				</div>
+				<form method="POST" action="?/syncAll" use:enhance>
+					<button type="submit" class="sync-button">Sync from Stripe</button>
+				</form>
 			</div>
 			<small
-				>Checked {new Date(data.checkedAt).toLocaleString()} · Reload this page to run the audit again.</small
+				>Checked {new Date(data.checkedAt).toLocaleString()} · Use Sync from Stripe or reload to refresh
+				the audit.</small
 			>
 		</div>
 
 		{#if visible.length}
 			<div class="audit-list">
-				{#each visible as record}
+				{#each visible as record (record.id)}
 					<article class="card audit-record {record.severity}">
 						<header>
 							<div>
@@ -120,7 +149,7 @@
 								{#if record.name && record.email}<p>{record.email}</p>{/if}
 							</div>
 							<div class="record-status">
-								<strong>{record.stripe?.productName ?? planLabel(record.local?.plan)}</strong><span
+								<strong>{stripeMembershipLabel(record)}</strong><span
 									>{record.stripe?.status ?? record.local?.status ?? 'Missing'}</span
 								>
 							</div>
@@ -128,7 +157,7 @@
 
 						{#if record.issues.length}
 							<div class="issue-list">
-								{#each record.issues as issue}<div class="issue {issue.severity}">
+								{#each record.issues as issue, index (`${record.id}-${index}`)}<div class="issue {issue.severity}">
 										<strong>{issue.severity === 'error' ? 'Mismatch' : 'Review'}</strong><span
 											>{issue.message}</span
 										>
@@ -142,7 +171,7 @@
 								<dl>
 									<div>
 										<dt>Membership</dt>
-										<dd>{record.stripe?.productName ?? planLabel(record.stripe?.priceId)}</dd>
+										<dd>{stripeMembershipLabel(record)}</dd>
 									</div>
 									<div>
 										<dt>Status</dt>
@@ -158,7 +187,9 @@
 									</div>
 									<div>
 										<dt>Cancellation</dt>
-										<dd>{record.stripe?.cancelAtPeriodEnd ? 'Scheduled' : 'No'}</dd>
+										<dd>
+											{cancellationLabel(Boolean(record.stripe), record.stripe?.cancelAtPeriodEnd)}
+										</dd>
 									</div>
 								</dl>
 							</section>
@@ -182,6 +213,12 @@
 										<dd>{formatDate(record.local?.currentPeriodEnd)}</dd>
 									</div>
 									<div>
+										<dt>Cancellation</dt>
+										<dd>
+											{cancellationLabel(Boolean(record.local), record.local?.cancelAtPeriodEnd)}
+										</dd>
+									</div>
+									<div>
 										<dt>Last synchronized</dt>
 										<dd>{formatDate(record.local?.updatedAt)}</dd>
 									</div>
@@ -192,7 +229,7 @@
 						<div class="entitlement-row">
 							<strong>Active entitlements</strong>
 							<div>
-								{#each record.entitlements as entitlement}<span
+								{#each record.entitlements as entitlement (entitlement.lookupKey)}<span
 										class="tag entitlement"
 										title={entitlement.lookupKey}
 										>{entitlement.displayName ?? entitlement.lookupKey}</span
@@ -200,9 +237,12 @@
 							</div>
 						</div>
 						<footer>
-							<code>{record.id}</code><span
-								>Customer <code>{record.customerId || 'unknown'}</code></span
-							>
+							<code>{record.id}</code>
+							<form method="POST" action="?/sync" use:enhance>
+								<input type="hidden" name="subscriptionId" value={record.id} />
+								<button type="submit" class="sync-one-button">Sync this subscription</button>
+							</form>
+							<span>Customer <code>{record.customerId || 'unknown'}</code></span>
 						</footer>
 					</article>
 				{/each}
@@ -258,12 +298,35 @@
 	.metric-filter.error strong {
 		color: #ef9b92;
 	}
+	.success-banner,
+	.error-banner {
+		padding: 0.85rem 1rem;
+		border-radius: 8px;
+		font-size: 0.92rem;
+	}
+	.success-banner {
+		border: 1px solid #789a6a88;
+		background: #233d1e66;
+		color: #b9dda9;
+	}
+	.error-banner {
+		border: 1px solid #b94d4388;
+		background: #461d1966;
+		color: #efaaa4;
+	}
 	.audit-controls {
 		display: grid;
 		grid-template-columns: minmax(260px, 1fr) auto;
 		gap: 0.8rem 1rem;
 		align-items: end;
 		padding: 1rem 1.15rem;
+	}
+	.audit-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		align-items: center;
+		justify-content: space-between;
 	}
 	.audit-controls label {
 		display: grid;
@@ -308,6 +371,24 @@
 		border-color: #d49b2c99;
 		color: #ffe09a;
 		background: #3a290f;
+	}
+	.sync-button,
+	.sync-one-button {
+		min-height: 39px;
+		padding: 0.55rem 0.85rem;
+		border: 1px solid #d49b2c99;
+		border-radius: 8px;
+		background: #3a290f;
+		color: #ffe09a;
+		font: inherit;
+		font-size: 0.78rem;
+		font-weight: 800;
+		cursor: pointer;
+	}
+	.sync-one-button {
+		min-height: 32px;
+		padding: 0.35rem 0.6rem;
+		font-size: 0.72rem;
 	}
 	.audit-list {
 		display: grid;
@@ -471,8 +552,10 @@
 	}
 	.audit-record footer {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 0.8rem;
+		align-items: center;
 		margin-top: 0.8rem;
 		color: #70675e;
 		font-size: 0.72rem;
