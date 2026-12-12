@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { APIError } from 'better-auth/api';
 import { configuredAuthProviders, type AuthProviderName } from '$lib/server/auth';
 import { safeReturnTo, socialSignInRedirects } from '$lib/server/return-to';
 import type { Actions, PageServerLoad } from './$types';
@@ -14,6 +15,39 @@ export const load: PageServerLoad = ({ locals, url }) => {
 };
 
 export const actions: Actions = {
+	signInEmail: async (event) => {
+		const formData = await event.request.formData();
+		const email = formData.get('email')?.toString().trim().toLowerCase() ?? '';
+		const password = formData.get('password')?.toString() ?? '';
+		const returnTo = safeReturnTo(formData.get('returnTo')?.toString() ?? null);
+
+		if (!email || !password) {
+			return fail(400, { message: 'Enter your email and password.' });
+		}
+
+		try {
+			const result = await event.locals.auth.api.signInEmail({
+				body: { email, password, callbackURL: returnTo },
+				headers: event.request.headers
+			});
+			if (result.user) redirect(302, returnTo);
+		} catch (error) {
+			if (error instanceof APIError) {
+				const verifyHint =
+					error.status === 'FORBIDDEN' && /verify/i.test(error.message)
+						? ' Check your inbox for the verification link we sent when you signed up.'
+						: '';
+				return fail(400, {
+					message: (error.message || 'Sign-in failed.') + verifyHint
+				});
+			}
+			console.error('Email sign-in failed.', error);
+			return fail(500, { message: 'Sign-in failed. Please try again.' });
+		}
+
+		return fail(400, { message: 'Sign-in failed. Please try again.' });
+	},
+
 	signInSocial: async (event) => {
 		const formData = await event.request.formData();
 		const provider = formData.get('provider')?.toString() as AuthProviderName | undefined;

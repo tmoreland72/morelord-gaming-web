@@ -5,6 +5,8 @@ import { betterAuth } from 'better-auth/minimal';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { getDb } from '$lib/server/db';
+import { sendAccountVerificationEmail } from '$lib/server/account-email';
+import { afterUserEmailVerified } from '$lib/server/account-signup';
 import { onDiscordSignInSession } from '$lib/server/discord-auth-link';
 
 export type AuthProviderName = 'google' | 'discord';
@@ -58,11 +60,59 @@ function normalizedBaseUrl(baseURL?: string): string {
 export const createAuth = (d1: D1Database, baseURL?: string) => {
 	const resolvedBaseURL = normalizedBaseUrl(baseURL);
 
+	const platform = { env: { DB: d1 } } as App.Platform;
+
 	return betterAuth({
 		baseURL: resolvedBaseURL,
 		secret: env.BETTER_AUTH_SECRET,
 		database: drizzleAdapter(getDb(d1), { provider: 'sqlite' }),
-		emailAndPassword: { enabled: false },
+		user: {
+			additionalFields: {
+				newsletterOptIn: {
+					type: 'boolean',
+					required: false,
+					defaultValue: false,
+					input: true,
+					returned: false
+				},
+				welcomeEmailSentAt: {
+					type: 'date',
+					required: false,
+					input: false,
+					returned: false
+				}
+			}
+		},
+		emailAndPassword: {
+			enabled: true,
+			requireEmailVerification: true,
+			autoSignIn: false
+		},
+		emailVerification: {
+			sendOnSignUp: true,
+			autoSignInAfterVerification: true,
+			expiresIn: 60 * 60,
+			async sendVerificationEmail({ user, url }) {
+				try {
+					await sendAccountVerificationEmail({ to: user.email, verificationUrl: url }, platform);
+				} catch (cause) {
+					console.error('Failed to send account verification email.', {
+						email: user.email,
+						cause
+					});
+				}
+			},
+			async afterEmailVerification(user) {
+				try {
+					await afterUserEmailVerified(d1, platform, user);
+				} catch (cause) {
+					console.error('Post-verification account onboarding failed.', {
+						userId: user.id,
+						cause
+					});
+				}
+			}
+		},
 		socialProviders: socialProviders(),
 		trustedOrigins: [resolvedBaseURL],
 		// Vitest skips origin checks unless this is set. Production already checks them.

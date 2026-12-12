@@ -471,7 +471,7 @@ export function productCallToAction(input: {
 	if (!input.loggedIn) {
 		return {
 			label: 'Create your free account',
-			href: `/login?returnTo=${encodeURIComponent(input.returnTo)}`
+			href: `/signup?returnTo=${encodeURIComponent(input.returnTo)}`
 		};
 	}
 	return { label: 'Unlock premium features', href: '/pricing' };

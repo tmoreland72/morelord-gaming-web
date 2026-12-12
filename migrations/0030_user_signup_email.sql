@@ -1,0 +1,2 @@
+ALTER TABLE user ADD COLUMN newsletter_opt_in INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE user ADD COLUMN welcome_email_sent_at INTEGER;
