@@ -10,13 +10,17 @@ import {
 	buildNewsletterEmailHtml,
 	buildTopicSubscriptions,
 	createResendBroadcast,
+	extractYouTubeVideoId,
 	parseNewsletterSubscribeBody,
+	parseStandaloneYouTubeMarkdown,
 	renderNewsletterEmailMarkdown,
 	renderNewsletterMarkdown,
 	subscribeToNewsletter,
 	type ResendConfig,
 	wrapNewsletterEmailHtml
 } from './newsletter';
+
+const SAMPLE_VIDEO_ID = 'dQw4w9WgXcQ';
 
 const config: ResendConfig = {
 	apiKey: 're_test_key',
@@ -36,7 +40,54 @@ function jsonResponse(status: number, body: unknown): Response {
 	});
 }
 
+describe('extractYouTubeVideoId', () => {
+	it('parses watch, youtu.be, and shorts URLs including extra query params', () => {
+		expect(extractYouTubeVideoId(`https://www.youtube.com/watch?v=${SAMPLE_VIDEO_ID}&t=42s`)).toBe(
+			SAMPLE_VIDEO_ID
+		);
+		expect(extractYouTubeVideoId(`https://youtu.be/${SAMPLE_VIDEO_ID}`)).toBe(SAMPLE_VIDEO_ID);
+		expect(extractYouTubeVideoId(`https://www.youtube.com/shorts/${SAMPLE_VIDEO_ID}`)).toBe(
+			SAMPLE_VIDEO_ID
+		);
+		expect(extractYouTubeVideoId('https://example.com/not-youtube')).toBeNull();
+	});
+});
+
+describe('parseStandaloneYouTubeMarkdown', () => {
+	it('detects bare URLs and titled markdown links only', () => {
+		expect(
+			parseStandaloneYouTubeMarkdown(`https://www.youtube.com/watch?v=${SAMPLE_VIDEO_ID}`)
+		)?.toMatchObject({ videoId: SAMPLE_VIDEO_ID });
+		expect(
+			parseStandaloneYouTubeMarkdown(
+				`[Craftworks walkthrough](https://www.youtube.com/watch?v=${SAMPLE_VIDEO_ID})`
+			)
+		)?.toMatchObject({ videoId: SAMPLE_VIDEO_ID, title: 'Craftworks walkthrough' });
+		expect(
+			parseStandaloneYouTubeMarkdown(
+				`See [the video](https://www.youtube.com/watch?v=${SAMPLE_VIDEO_ID}) for details`
+			)
+		).toBeNull();
+	});
+});
+
 describe('renderNewsletterMarkdown', () => {
+	it('renders standalone YouTube links as playable embeds and keeps inline links as anchors', () => {
+		const watchUrl = `https://www.youtube.com/watch?v=${SAMPLE_VIDEO_ID}&t=10`;
+		const webHtml = renderNewsletterMarkdown(
+			`Check this [same clip](${watchUrl}) in prose.\n\n${watchUrl}\n\n[Short guide](https://youtu.be/${SAMPLE_VIDEO_ID})\n\n- https://www.youtube.com/shorts/${SAMPLE_VIDEO_ID}`
+		);
+		expect(webHtml).toContain('same clip</a> in prose.');
+		expect(webHtml).toContain('rel="noreferrer noopener">same clip</a>');
+		expect(webHtml).not.toContain('newsletter-youtube__caption">same clip');
+		expect(webHtml).toContain('newsletter-youtube');
+		expect(webHtml).toContain(`https://www.youtube-nocookie.com/embed/${SAMPLE_VIDEO_ID}`);
+		expect(webHtml).toContain('allowfullscreen');
+		expect(webHtml).toContain('loading="lazy"');
+		expect(webHtml).toContain('newsletter-youtube__caption">Short guide</figcaption>');
+		expect(webHtml.match(/<iframe/g)?.length).toBe(3);
+	});
+
 	it('renders headings, lists, and inline formatting safely', () => {
 		const html = renderNewsletterMarkdown(
 			`# Welcome\n\nHello **world** and [Docs](https://example.com).\n\n- first\n- second`
@@ -50,6 +101,19 @@ describe('renderNewsletterMarkdown', () => {
 });
 
 describe('renderNewsletterEmailMarkdown', () => {
+	it('renders standalone YouTube links as thumbnail cards without iframes', () => {
+		const emailHtml = renderNewsletterEmailMarkdown(
+			`https://www.youtube.com/watch?v=${SAMPLE_VIDEO_ID}\n\n[Episode 12](https://youtu.be/${SAMPLE_VIDEO_ID})`
+		);
+		expect(emailHtml).not.toContain('<iframe');
+		expect(emailHtml).not.toContain('youtube-nocookie.com/embed');
+		expect(emailHtml).toContain(`img.youtube.com/vi/${SAMPLE_VIDEO_ID}/hqdefault.jpg`);
+		expect(emailHtml).toContain('color:#9a6700');
+		expect(emailHtml).toContain('Watch on YouTube');
+		expect(emailHtml).toContain('Episode 12');
+		expect(emailHtml.match(/<table role="presentation"/g)?.length).toBeGreaterThanOrEqual(2);
+	});
+
 	it('inlines typography on body elements for Gmail', () => {
 		const html = renderNewsletterEmailMarkdown(
 			`## Section\n\nHello **world** and [Docs](https://example.com).\n\n- first\n- second`

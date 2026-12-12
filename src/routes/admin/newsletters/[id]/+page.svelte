@@ -106,6 +106,10 @@
 			<label class="form-span-2">
 				<span>Markdown body *</span>
 				<textarea name="bodyMarkdown" rows="18" required>{data.issue?.bodyMarkdown ?? ''}</textarea>
+				<span class="newsletter-markdown-hint"
+					>Tip: Put a YouTube link on its own line to auto-render a clickable video card in emails
+					and a playable embed on the web archive.</span
+				>
 			</label>
 			<div class="form-span-2 newsletter-admin-actions">
 				<button class="button primary" type="submit">Save draft</button>
@@ -273,5 +277,42 @@
 
 	.newsletter-body :global(a) {
 		color: #e5a62d;
+	}
+
+	.newsletter-markdown-hint {
+		color: #a89882;
+		font-size: 0.9rem;
+		font-weight: 500;
+		line-height: 1.45;
+	}
+
+	.newsletter-body :global(.newsletter-youtube) {
+		margin: 1.25rem 0;
+		max-width: 100%;
+	}
+
+	.newsletter-body :global(.newsletter-youtube__frame) {
+		position: relative;
+		width: 100%;
+		padding-bottom: 56.25%;
+		height: 0;
+		overflow: hidden;
+		border-radius: 8px;
+		background: #0e0b09;
+	}
+
+	.newsletter-body :global(.newsletter-youtube__frame iframe) {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	.newsletter-body :global(.newsletter-youtube__caption) {
+		margin-top: 0.5rem;
+		font-size: 0.9rem;
+		color: #c9b89a;
 	}
 </style>

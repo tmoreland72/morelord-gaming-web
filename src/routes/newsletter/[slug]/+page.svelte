@@ -108,4 +108,34 @@
 		background: #5a3a12;
 		color: #ffd35b;
 	}
+
+	.newsletter-body :global(.newsletter-youtube) {
+		margin: 1.5rem 0;
+		max-width: 100%;
+	}
+
+	.newsletter-body :global(.newsletter-youtube__frame) {
+		position: relative;
+		width: 100%;
+		padding-bottom: 56.25%;
+		height: 0;
+		overflow: hidden;
+		border-radius: 8px;
+		background: #0e0b09;
+	}
+
+	.newsletter-body :global(.newsletter-youtube__frame iframe) {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	.newsletter-body :global(.newsletter-youtube__caption) {
+		margin-top: 0.5rem;
+		font-size: 0.95rem;
+		color: #c9b89a;
+	}
 </style>
