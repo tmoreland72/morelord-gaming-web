@@ -112,11 +112,14 @@ export const NEWSLETTER_EMAIL_HERO_ALT = 'Morelord Gaming';
 
 const EMAIL_FONT_STACK =
 	"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-const EMAIL_LINK_STYLE = 'color:#e5b857;text-decoration:underline;';
-const EMAIL_BODY_TEXT_STYLE = `margin:0 0 16px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#eae0d0;`;
-const EMAIL_STRONG_STYLE = 'color:#faf3e8;font-weight:700;';
+const EMAIL_LINK_STYLE = 'color:#9a6700;text-decoration:underline;';
+const EMAIL_BODY_TEXT_STYLE = `margin:0 0 16px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#1f2937;`;
+const EMAIL_STRONG_STYLE = 'color:#111827;font-weight:700;';
+const EMAIL_EM_STYLE = 'color:#374151;font-style:italic;';
 const EMAIL_CODE_STYLE =
-	'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.92em;color:#f0d28a;background:#2a2118;padding:0.1em 0.35em;border-radius:4px;';
+	'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.92em;color:#111827;background:#f3f4f6;padding:0.1em 0.35em;border-radius:4px;';
+const EMAIL_DIVIDER_STYLE = 'height:1px;background:#e5e7eb;margin:18px 0 0;';
+const EMAIL_SURFACE_BG = '#ffffff';
 
 function inlineMarkdown(text: string): string {
 	return inlineMarkdownWithOptions(text, { email: false });
@@ -138,7 +141,7 @@ function inlineMarkdownWithOptions(text: string, options: { email: boolean }): s
 	html = html.replace(/\*\*([^*]+)\*\*/g, `${strongOpen}$1</strong>`);
 	html = html.replace(
 		/(^|[\s(])\*([^*\n]+)\*/g,
-		options.email ? '$1<em style="color:#f0d9c2;font-style:italic;">$2</em>' : '$1<em>$2</em>'
+		options.email ? `$1<em style="${EMAIL_EM_STYLE}">$2</em>` : '$1<em>$2</em>'
 	);
 	html = html.replace(
 		/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
@@ -220,7 +223,7 @@ export function renderNewsletterEmailMarkdown(value: string | null | undefined):
 
 		if (nonEmpty.every((line) => /^>\s?/.test(line))) {
 			parts.push(
-				`<blockquote style="margin:0 0 18px;padding:14px 16px;border-left:3px solid #e5b857;background:#241c14;border-radius:0 8px 8px 0;color:#f0e4d3;font-family:${EMAIL_FONT_STACK};font-size:15px;line-height:1.65;">${nonEmpty
+				`<blockquote style="margin:0 0 18px;padding:14px 16px;border-left:3px solid #b45309;background:#f9fafb;border-radius:0 8px 8px 0;color:#374151;font-family:${EMAIL_FONT_STACK};font-size:15px;line-height:1.65;">${nonEmpty
 					.map((line) => inlineMarkdownEmail(line.replace(/^>\s?/, '')))
 					.join('<br />')}</blockquote>`
 			);
@@ -232,15 +235,15 @@ export function renderNewsletterEmailMarkdown(value: string | null | undefined):
 			const level = heading[1].length;
 			if (level === 1) {
 				parts.push(
-					`<h2 style="margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid #3a2d20;font-family:${EMAIL_FONT_STACK};font-size:24px;line-height:1.35;font-weight:800;color:#e5b857;">${inlineMarkdownEmail(heading[2])}</h2>`
+					`<h2 style="margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid #e5e7eb;font-family:${EMAIL_FONT_STACK};font-size:24px;line-height:1.35;font-weight:800;color:#111827;">${inlineMarkdownEmail(heading[2])}</h2>`
 				);
 			} else if (level === 2) {
 				parts.push(
-					`<h3 style="margin:24px 0 10px;font-family:${EMAIL_FONT_STACK};font-size:20px;line-height:1.4;font-weight:800;color:#f0d28a;">${inlineMarkdownEmail(heading[2])}</h3>`
+					`<h3 style="margin:24px 0 10px;font-family:${EMAIL_FONT_STACK};font-size:20px;line-height:1.4;font-weight:800;color:#111827;">${inlineMarkdownEmail(heading[2])}</h3>`
 				);
 			} else {
 				parts.push(
-					`<h4 style="margin:20px 0 8px;font-family:${EMAIL_FONT_STACK};font-size:17px;line-height:1.45;font-weight:700;color:#f0d28a;">${inlineMarkdownEmail(heading[2])}</h4>`
+					`<h4 style="margin:20px 0 8px;font-family:${EMAIL_FONT_STACK};font-size:17px;line-height:1.45;font-weight:700;color:#111827;">${inlineMarkdownEmail(heading[2])}</h4>`
 				);
 			}
 			continue;
@@ -248,10 +251,10 @@ export function renderNewsletterEmailMarkdown(value: string | null | undefined):
 
 		if (nonEmpty.every((line) => /^[-*]\s+/.test(line))) {
 			parts.push(
-				`<ul style="margin:0 0 16px;padding:0 0 0 22px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#eae0d0;">${nonEmpty
+				`<ul style="margin:0 0 16px;padding:0 0 0 22px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#1f2937;">${nonEmpty
 					.map(
 						(line) =>
-							`<li style="margin:0 0 10px;color:#eae0d0;">${inlineMarkdownEmail(line.replace(/^[-*]\s+/, ''))}</li>`
+							`<li style="margin:0 0 10px;color:#1f2937;">${inlineMarkdownEmail(line.replace(/^[-*]\s+/, ''))}</li>`
 					)
 					.join('')}</ul>`
 			);
@@ -260,10 +263,10 @@ export function renderNewsletterEmailMarkdown(value: string | null | undefined):
 
 		if (nonEmpty.every((line) => /^\d+\.\s+/.test(line))) {
 			parts.push(
-				`<ol style="margin:0 0 16px;padding:0 0 0 24px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#eae0d0;">${nonEmpty
+				`<ol style="margin:0 0 16px;padding:0 0 0 24px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#1f2937;">${nonEmpty
 					.map(
 						(line) =>
-							`<li style="margin:0 0 10px;color:#eae0d0;">${inlineMarkdownEmail(line.replace(/^\d+\.\s+/, ''))}</li>`
+							`<li style="margin:0 0 10px;color:#1f2937;">${inlineMarkdownEmail(line.replace(/^\d+\.\s+/, ''))}</li>`
 					)
 					.join('')}</ol>`
 			);
@@ -271,7 +274,7 @@ export function renderNewsletterEmailMarkdown(value: string | null | undefined):
 		}
 
 		if (nonEmpty.length === 1 && /^(-{3,}|\*{3,}|_{3,})$/.test(nonEmpty[0].trim())) {
-			parts.push('<hr style="border:0;border-top:1px solid #3a2d20;margin:28px 0;" />');
+			parts.push('<hr style="border:0;border-top:1px solid #e5e7eb;margin:28px 0;" />');
 			continue;
 		}
 
@@ -313,25 +316,26 @@ export function wrapNewsletterEmailHtml(
 
 	const issueTitle = options.issueTitle?.trim();
 	const topicBadge = newsletterEmailTopicBadge(options.topic);
+	const topicBadgeStyle = `display:inline-block;padding:6px 12px;border-radius:999px;background:#fef3c7;border:1px solid #d97706;color:#92400e;font-family:${EMAIL_FONT_STACK};font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;`;
 	const footerLinkStyle =
-		'color:#c9a45c;text-decoration:none;font-family:' + EMAIL_FONT_STACK + ';font-size:13px;';
-	const footerMutedStyle = `margin:0;font-family:${EMAIL_FONT_STACK};font-size:13px;line-height:1.6;color:#a89882;`;
+		'color:#9a6700;text-decoration:none;font-family:' + EMAIL_FONT_STACK + ';font-size:13px;';
+	const footerMutedStyle = `margin:0;font-family:${EMAIL_FONT_STACK};font-size:13px;line-height:1.6;color:#6b7280;`;
 
 	const headerBlock = issueTitle
-		? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">
+		? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;">
 			<tr>
-				<td style="padding:0 0 16px;">
-					<span style="display:inline-block;padding:6px 12px;border-radius:999px;background:#2f2418;border:1px solid #5c4528;color:#f0d28a;font-family:${EMAIL_FONT_STACK};font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;">${escapeHtml(topicBadge)}</span>
-					<h1 style="margin:14px 0 0;font-family:${EMAIL_FONT_STACK};font-size:28px;line-height:1.25;font-weight:800;color:#faf3e8;">${escapeHtml(issueTitle)}</h1>
-					<div style="height:1px;margin:18px 0 6px;background:linear-gradient(90deg,transparent,#5c4528,#e5b857,#5c4528,transparent);"></div>
+				<td style="padding:0 0 20px;background-color:${EMAIL_SURFACE_BG};">
+					<span style="${topicBadgeStyle}">${escapeHtml(topicBadge)}</span>
+					<h1 style="margin:14px 0 0;font-family:${EMAIL_FONT_STACK};font-size:28px;line-height:1.25;font-weight:800;color:#111827;">${escapeHtml(issueTitle)}</h1>
+					<div style="${EMAIL_DIVIDER_STYLE}"></div>
 				</td>
 			</tr>
 		</table>`
-		: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">
+		: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;">
 			<tr>
-				<td style="padding:12px 0 16px;">
-					<span style="display:inline-block;padding:6px 12px;border-radius:999px;background:#2f2418;border:1px solid #5c4528;color:#f0d28a;font-family:${EMAIL_FONT_STACK};font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;">${escapeHtml(topicBadge)}</span>
-					<div style="height:1px;margin:18px 0 6px;background:linear-gradient(90deg,transparent,#5c4528,#e5b857,#5c4528,transparent);"></div>
+				<td style="padding:12px 0 20px;background-color:${EMAIL_SURFACE_BG};">
+					<span style="${topicBadgeStyle}">${escapeHtml(topicBadge)}</span>
+					<div style="${EMAIL_DIVIDER_STYLE}"></div>
 				</td>
 			</tr>
 		</table>`;
@@ -345,28 +349,28 @@ export function wrapNewsletterEmailHtml(
 	]
 		.map(
 			(link, index) =>
-				`<a href="${link.href}" style="${footerLinkStyle}">${link.label}</a>${index < 4 ? '<span style="color:#5c4528;padding:0 8px;">|</span>' : ''}`
+				`<a href="${link.href}" style="${footerLinkStyle}">${link.label}</a>${index < 4 ? '<span style="color:#e5e7eb;padding:0 8px;">|</span>' : ''}`
 		)
 		.join('');
 
-	return `${preview}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;padding:0;background-color:#0e0b09;width:100%;">
+	return `${preview}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;padding:0;background-color:${EMAIL_SURFACE_BG};width:100%;">
 	<tr>
-		<td align="center" style="padding:24px 12px;background-color:#0e0b09;">
-			<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background-color:#1b1511;border:1px solid #3b2e22;border-collapse:separate;">
+		<td align="center" style="padding:0;background-color:${EMAIL_SURFACE_BG};">
+			<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background-color:${EMAIL_SURFACE_BG};border-collapse:collapse;">
 				<tr>
-					<td style="padding:0;line-height:0;font-size:0;background-color:#1b1511;">
-						<img src="${NEWSLETTER_EMAIL_HERO_URL}" width="600" alt="${NEWSLETTER_EMAIL_HERO_ALT}" style="display:block;width:100%;max-width:600px;height:auto;border:0;line-height:100%;outline:none;text-decoration:none;" />
+					<td style="padding:0;line-height:0;font-size:0;background-color:${EMAIL_SURFACE_BG};">
+						<img src="${NEWSLETTER_EMAIL_HERO_URL}" width="600" alt="${NEWSLETTER_EMAIL_HERO_ALT}" style="display:block;width:100%;max-width:600px;height:auto;border:0;line-height:100%;outline:none;text-decoration:none;border-radius:6px;" />
 					</td>
 				</tr>
 				<tr>
-					<td style="padding:28px 32px 24px;background-color:#1b1511;">
+					<td style="padding:24px 0 20px;background-color:${EMAIL_SURFACE_BG};">
 						${headerBlock}
-						<div style="color:#eae0d0;">${bodyHtml}</div>
+						<div style="color:#1f2937;">${bodyHtml}</div>
 					</td>
 				</tr>
 				<tr>
-					<td style="padding:0 32px 28px;background-color:#1b1511;">
-						<div style="height:1px;background:#3a2d20;margin:0 0 18px;"></div>
+					<td style="padding:20px 0 8px;background-color:${EMAIL_SURFACE_BG};">
+						<div style="height:1px;background:#e5e7eb;margin:0 0 18px;"></div>
 						<p style="margin:0 0 12px;text-align:center;">${footerLinks}</p>
 						<p style="${footerMutedStyle}text-align:center;">You are receiving this because you subscribed to Morelord Gaming newsletter updates.</p>
 						<p style="${footerMutedStyle}margin:10px 0 0;text-align:center;"><a href="https://morelordgaming.com/newsletter" style="${EMAIL_LINK_STYLE}">Manage your subscription</a> · <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="${EMAIL_LINK_STYLE}">Unsubscribe</a></p>
