@@ -1,10 +1,10 @@
 ---
-title: "Morelord Core: GM Product Guide"
-description: "Connect a Foundry VTT world to Morelord Gaming and manage shared product access."
-slug: "morelord-core"
-product: "morelord-core"
-audience: "game-master"
-version: "0.10.1"
+title: Morelord Core: GM Product Guide
+description: Connect a Foundry VTT world to Morelord Gaming and manage shared product access.
+slug: morelord-core
+product: morelord-core
+audience: game-master
+version: "0.10.3"
 foundry: 14
 ---
 
@@ -24,6 +24,21 @@ Reviewed against local Core 0.3.13 on September 23, 2026. This implementation re
 
 
 This guide is for Game Masters. **Token Distance Indicator** and **Reaction Used** are world settings changed by a GM. Players do not need to configure account access.
+
+## Window Compatibility
+
+Core 0.10.3 and Game Master 0.6.3 register their global window patches with libWrapper when it is enabled. This fixes unregistered window-wrapping warnings with Monk's Little Details. libWrapper remains optional. Update both modules, then reload Foundry. Moving, resizing, focusing, background refreshes, and Monk's monitor placement continue to work together.
+
+### Module integration
+
+Module authors can reuse Core's `scripts/ui/method-wrapper.js` helper for global window patches. Register during `init` or later, and keep the final callback in the consuming module so libWrapper recognizes the owner:
+
+```js
+import {registerMethodWrapper} from '../../morelord-core/scripts/ui/method-wrapper.js';
+registerMethodWrapper(MODULE_ID, 'foundry.applications.api.ApplicationV2.prototype.setPosition',
+  function(wrapped, ...args) { return wrapped(...args); }, 'WRAPPER', globalThis,
+  (...args) => libWrapper.register(...args));
+```
 
 ## What Morelord Core Does
 
@@ -69,7 +84,7 @@ Select exactly one token, then hover over another visible token to see distance 
 
 ### Reaction Used
 
-**Reaction Used** accepts checked (enabled) or unchecked (disabled), defaults to checked, and applies to the whole world. Only a GM can change it. Choose **Save Changes** to apply it in **Connect or Manage Account → Core Settings**, or change the same checkbox in **Game Settings → Configure Settings → Morelord Core**. No account connection or premium access is required. Automatic marking listens for a D&D activity whose activation type is reaction.
+**Reaction Used** accepts checked (enabled) or unchecked (disabled), defaults to checked, and applies to the whole world. Only a GM can change it. Choose **Save Changes** to apply it in **Connect or Manage Account → Core Settings**, or change the same checkbox in **Game Settings → Configure Settings → Morelord Core**. No account connection or premium access is required. Automatic marking listens for a D&D 5e activity whose activation type is reaction.
 
 While **Reaction Used** is checked, a creature in a started combat that uses such an activity is marked on its token. In the right-click token HUD status effects the status is labeled **Reaction**, so the name fits the grid. Anyone allowed to update that token can toggle **Reaction** there, including for an opportunity attack, a readied action, or a mark that should not stay on. The active GM removes the mark when that creature's turn starts. When the turn is a shared mob turn from Morelord Encounters, the active GM removes it from every token in that mob on the scene. When combat is deleted, ends, or the round returns to 0, the active GM removes it from tokens on that combat's scene. A player client, and a GM who is not the active GM, does not clear marks. Unchecking **Reaction Used** stops automatic marking and clearing. The status remains on the token HUD for manual use.
 
@@ -207,7 +222,7 @@ Open **Connect or Manage Account**, then scroll to **Core Settings**. These cont
 
 The elected active GM receives a one-time **Morelord Reporting Preferences** notice. Both reporting choices are preselected unless a previous choice was saved. Uncheck either to opt out, then choose **Save Reporting Preferences**. Closing without saving leaves preferences unchanged and offers the notice at the next GM session. Existing version-only consent does not automatically authorize broader reporting. Change either choice later in Core Settings without affecting account linking or premium access.
 
-Account activation separately supplies world and installation information needed to approve and label that connection. See [TELEMETRY.md](/docs/morelord-core/telemetry) for reporting details.
+Account activation separately supplies world and installation information needed to approve and label that connection. See [TELEMETRY.md](TELEMETRY.md) for reporting details.
 
 ## Personal Performance
 
@@ -540,7 +555,7 @@ Version 0.10.0 uses the standard orange primary action for **Yes** in Core confi
 
 ## Integration Health (version 0.10.0)
 
-Open **Game Settings → Morelord Core → Integration Health → Inspect Integrations** as a GM. The menu is GM-only. Opening runs a read-only inspection of active public Morelord modules: required and optional module dependencies and supported versions, published runtime APIs, Core’s shared API/socket availability, packs excluded by D&D Configure Sources, and stored UUID or recognized document-ID references in world settings. Account credentials and token/cache/telemetry settings are excluded. Only active modules in the Morelord Tools catalog are included; unrelated modules are inspected only as declared dependencies or referenced content. It does not scan all world documents or all compendium content.
+Open **Game Settings → Morelord Core → Integration Health → Inspect Integrations** as a GM. The menu is GM-only. Opening runs a read-only inspection of active public Morelord modules: required and optional module dependencies and supported versions, published runtime APIs, Core’s shared API/socket availability, packs excluded by D&D5e Configure Sources, and stored UUID or recognized document-ID references in world settings. Account credentials and token/cache/telemetry settings are excluded. Only active modules in the Morelord Tools catalog are included; unrelated modules are inspected only as declared dependencies or referenced content. It does not scan all world documents or all compendium content.
 
 Findings are grouped by module. **error** indicates a required integration or enabled trigger is unavailable; **warning** indicates a missing association, manual review, or an inspection that could not establish a result; **info** includes successful checks, optional integrations, source restrictions, disabled triggers, and retained history. A source-disabled document is not loaded or labeled broken. Each finding explains what is affected and a repair or review action. Scanning never changes module activation, Configure Sources, settings, permissions, or documents. A separately reviewed and confirmed Fix It action changes only its owning record.
 

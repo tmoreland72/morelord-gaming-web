@@ -4,7 +4,7 @@ description: Connect a Foundry VTT world to Morelord Gaming and manage shared pr
 slug: morelord-core
 product: morelord-core
 audience: game-master
-version: 0.10.1
+version: "0.10.3"
 foundry: 14
 ---
 
@@ -24,6 +24,21 @@ Reviewed against local Core 0.3.13 on September 23, 2026. This implementation re
 
 
 This guide is for Game Masters. **Token Distance Indicator** and **Reaction Used** are world settings changed by a GM. Players do not need to configure account access.
+
+## Window Compatibility
+
+Core 0.10.3 and Game Master 0.6.3 register their global window patches with libWrapper when it is enabled. This fixes unregistered window-wrapping warnings with Monk's Little Details. libWrapper remains optional. Update both modules, then reload Foundry. Moving, resizing, focusing, background refreshes, and Monk's monitor placement continue to work together.
+
+### Module integration
+
+Module authors can reuse Core's `scripts/ui/method-wrapper.js` helper for global window patches. Register during `init` or later, and keep the final callback in the consuming module so libWrapper recognizes the owner:
+
+```js
+import {registerMethodWrapper} from '../../morelord-core/scripts/ui/method-wrapper.js';
+registerMethodWrapper(MODULE_ID, 'foundry.applications.api.ApplicationV2.prototype.setPosition',
+  function(wrapped, ...args) { return wrapped(...args); }, 'WRAPPER', globalThis,
+  (...args) => libWrapper.register(...args));
+```
 
 ## What Morelord Core Does
 
