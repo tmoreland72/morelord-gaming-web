@@ -192,7 +192,7 @@ export function buildTopicSubscriptions(
 	}));
 }
 
-async function resendRequest<T>(
+export async function resendRequest<T>(
 	config: ResendConfig,
 	path: string,
 	init: { method?: string; body?: string; fetchFn?: FetchFn }
@@ -246,7 +246,7 @@ export async function subscribeToNewsletter(
 	},
 	config: ResendConfig,
 	options: { fetchFn?: FetchFn } = {}
-): Promise<void> {
+): Promise<{ contactId: string }> {
 	if (input.topics.length === 0) throw new Error('Select at least one newsletter topic.');
 	const topics = buildTopicSubscriptions(input.topics, config);
 	const firstName = input.firstName?.trim();
@@ -259,11 +259,12 @@ export async function subscribeToNewsletter(
 	};
 
 	try {
-		await resendRequest<{ id: string }>(config, '/contacts', {
+		const payload = await resendRequest<{ id: string }>(config, '/contacts', {
 			method: 'POST',
 			body: JSON.stringify(createBody),
 			fetchFn: options.fetchFn
 		});
+		return { contactId: payload.id };
 	} catch (error) {
 		if (!(error instanceof ResendApiError) || !contactAlreadyExists(error)) throw error;
 		const encoded = encodeURIComponent(input.email);
@@ -281,6 +282,10 @@ export async function subscribeToNewsletter(
 			fetchFn: options.fetchFn
 		});
 		await ensureContactInSegment(config, input.email, options.fetchFn);
+		const contact = await resendRequest<{ id: string }>(config, `/contacts/${encoded}`, {
+			fetchFn: options.fetchFn
+		});
+		return { contactId: contact.id };
 	}
 }
 

@@ -2,6 +2,10 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { clientAddressKey, requireD1 } from '$lib/server/http';
 import {
+	optInsFromSubscribeTopics,
+	upsertNewsletterSubscriber
+} from '$lib/server/newsletter-subscribers';
+import {
 	getResendConfig,
 	parseNewsletterSubscribeBody,
 	subscribeToNewsletter
@@ -86,7 +90,7 @@ export const POST: RequestHandler = async (event) => {
 	}
 
 	try {
-		await subscribeToNewsletter(
+		const { contactId } = await subscribeToNewsletter(
 			{
 				email: parsed.email,
 				firstName: parsed.firstName || undefined,
@@ -94,6 +98,14 @@ export const POST: RequestHandler = async (event) => {
 			},
 			resend
 		);
+		await upsertNewsletterSubscriber(db, {
+			email: parsed.email,
+			resendContactId: contactId,
+			firstName: parsed.firstName || null,
+			unsubscribed: false,
+			...optInsFromSubscribeTopics(parsed.topics),
+			lastSyncedAt: Date.now()
+		});
 	} catch (error) {
 		const message =
 			error instanceof Error && error.message

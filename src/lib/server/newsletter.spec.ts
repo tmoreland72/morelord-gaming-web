@@ -88,12 +88,13 @@ describe('subscribeToNewsletter', () => {
 			return jsonResponse(200, { id: 'contact-1' });
 		});
 
-		await subscribeToNewsletter(
+		const result = await subscribeToNewsletter(
 			{ email: 'reader@example.com', firstName: 'Alex', topics: ['tools', 'shop'] },
 			config,
 			{ fetchFn }
 		);
 
+		expect(result.contactId).toBe('contact-1');
 		expect(calls[0]?.url).toBe('https://api.resend.com/contacts');
 		expect(calls[0]?.method).toBe('POST');
 		const body = JSON.parse(calls[0]?.body ?? '{}') as {
@@ -119,11 +120,15 @@ describe('subscribeToNewsletter', () => {
 			return jsonResponse(200, { id: 'ok' });
 		});
 
-		await subscribeToNewsletter({ email: 'reader@example.com', topics: ['adventures'] }, config, {
+		const result = await subscribeToNewsletter({ email: 'reader@example.com', topics: ['adventures'] }, config, {
 			fetchFn
 		});
 
+		expect(result.contactId).toBe('ok');
 		expect(calls.some((call) => call.method === 'PATCH' && call.url.includes('/topics'))).toBe(
+			true
+		);
+		expect(calls.some((call) => call.method === 'GET' && call.url.includes('/contacts/'))).toBe(
 			true
 		);
 	});

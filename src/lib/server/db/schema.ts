@@ -315,3 +315,18 @@ export const newsletters = sqliteTable('newsletters', {
 	broadcastSentAt: integer('broadcast_sent_at', { mode: 'timestamp_ms' }),
 	...timestamps
 });
+
+export const newsletterSubscribers = sqliteTable('newsletter_subscribers', {
+	email: text('email').primaryKey(),
+	resendContactId: text('resend_contact_id'),
+	firstName: text('first_name'),
+	unsubscribed: integer('unsubscribed', { mode: 'boolean' }).notNull().default(false),
+	adventuresOptedIn: integer('adventures_opted_in', { mode: 'boolean' })
+		.notNull()
+		.default(false),
+	toolsOptedIn: integer('tools_opted_in', { mode: 'boolean' }).notNull().default(false),
+	shopOptedIn: integer('shop_opted_in', { mode: 'boolean' }).notNull().default(false),
+	createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+	updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull(),
+	lastSyncedAt: integer('last_synced_at', { mode: 'timestamp_ms' })
+});
