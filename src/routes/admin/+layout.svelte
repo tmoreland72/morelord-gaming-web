@@ -6,6 +6,7 @@
 	const menu = [
 		{ label: 'Overview', links: [{ href: '/admin', label: 'Overview' }] },
 		{ label: 'Products', links: [{ href: '/admin/products', label: 'Products' }] },
+		{ label: 'Newsletters', links: [{ href: '/admin/newsletters', label: 'Newsletters' }] },
 		{
 			label: 'Finance',
 			links: [
