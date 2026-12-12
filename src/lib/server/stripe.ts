@@ -1,5 +1,6 @@
 import { env } from '$env/dynamic/private';
 import { timingSafeEqual } from '$lib/server/crypto';
+import { subscriptionScheduledToCancel } from '$lib/server/stripe-cancel-state';
 
 const STRIPE_API = 'https://api.stripe.com/v1';
 
@@ -356,7 +357,7 @@ async function listSubscriptionPromotionRedemptions(): Promise<
 				status: subscription.status,
 				created: subscription.created,
 				currentPeriodEnd,
-				cancelAtPeriodEnd: Boolean(subscription.cancel_at_period_end || subscription.cancel_at),
+				cancelAtPeriodEnd: subscriptionScheduledToCancel(subscription),
 				customerId:
 					customer?.id ??
 					(typeof subscription.customer === 'string' ? subscription.customer : null),
@@ -483,6 +484,7 @@ export type StripeAuditSubscription = {
 	customerName: string | null;
 	customerEmail: string | null;
 	priceId: string | null;
+	plan: StripePlan | null;
 	productId: string | null;
 	productName: string | null;
 	currentPeriodEnd: number | null;
@@ -548,6 +550,33 @@ function expandedPromotion(subscription: StripeAuditRawSubscription): {
 	return { code: null, id: null, couponDeleted: false };
 }
 
+function auditSubscriptionFromRaw(
+	subscription: StripeAuditRawSubscription
+): StripeAuditSubscription {
+	const customer = typeof subscription.customer === 'string' ? null : subscription.customer;
+	const item = subscription.items?.data?.[0];
+	const product = item?.price?.product;
+	const promotion = expandedPromotion(subscription);
+	const priceId = item?.price?.id ?? null;
+	return {
+		id: subscription.id,
+		status: subscription.status,
+		customerId:
+			customer?.id ?? (typeof subscription.customer === 'string' ? subscription.customer : ''),
+		customerName: customer && !customer.deleted ? (customer.name ?? null) : null,
+		customerEmail: customer && !customer.deleted ? (customer.email ?? null) : null,
+		priceId,
+		plan: getPlanFromPriceId(priceId),
+		productId: typeof product === 'string' ? product : (product?.id ?? null),
+		productName: typeof product === 'object' ? (product.name ?? null) : null,
+		currentPeriodEnd: item?.current_period_end ?? subscription.current_period_end ?? null,
+		cancelAtPeriodEnd: subscriptionScheduledToCancel(subscription),
+		promotionCode: promotion.code,
+		promotionCodeId: promotion.id,
+		promotionCouponDeleted: promotion.couponDeleted
+	};
+}
+
 export type StripeSubscriptionBillingDetails = {
 	promotionCode: string | null;
 	isFriendsAndFamily: boolean;
@@ -571,7 +600,7 @@ export async function getStripeSubscriptionBillingDetails(
 	const scheduledCancelAt = subscription.cancel_at ?? null;
 	const baseDetails = {
 		status: subscription.status,
-		cancelAtPeriodEnd: Boolean(subscription.cancel_at_period_end || scheduledCancelAt),
+		cancelAtPeriodEnd: subscriptionScheduledToCancel(subscription),
 		currentPeriodEnd:
 			scheduledCancelAt ?? item?.current_period_end ?? subscription.current_period_end ?? null
 	};
@@ -610,26 +639,7 @@ export async function listStripeSubscriptionsForAudit(): Promise<StripeAuditSubs
 		);
 
 		for (const subscription of page.data) {
-			const customer = typeof subscription.customer === 'string' ? null : subscription.customer;
-			const item = subscription.items?.data?.[0];
-			const product = item?.price?.product;
-			const promotion = expandedPromotion(subscription);
-			result.push({
-				id: subscription.id,
-				status: subscription.status,
-				customerId:
-					customer?.id ?? (typeof subscription.customer === 'string' ? subscription.customer : ''),
-				customerName: customer && !customer.deleted ? (customer.name ?? null) : null,
-				customerEmail: customer && !customer.deleted ? (customer.email ?? null) : null,
-				priceId: item?.price?.id ?? null,
-				productId: typeof product === 'string' ? product : (product?.id ?? null),
-				productName: typeof product === 'object' ? (product.name ?? null) : null,
-				currentPeriodEnd: item?.current_period_end ?? subscription.current_period_end ?? null,
-				cancelAtPeriodEnd: Boolean(subscription.cancel_at_period_end || subscription.cancel_at),
-				promotionCode: promotion.code,
-				promotionCodeId: promotion.id,
-				promotionCouponDeleted: promotion.couponDeleted
-			});
+			result.push(auditSubscriptionFromRaw(subscription));
 		}
 
 		startingAfter = page.has_more ? page.data.at(-1)?.id : undefined;
@@ -667,4 +677,14 @@ export async function listStripeSubscriptionsForAudit(): Promise<StripeAuditSubs
 	}
 
 	return result;
+}
+
+export async function retrieveStripeSubscriptionForAudit(
+	subscriptionId: string
+): Promise<StripeAuditSubscription> {
+	const subscription = await stripeRequest<StripeAuditRawSubscription>(
+		`/subscriptions/${encodeURIComponent(subscriptionId)}`,
+		{ query: new URLSearchParams({ 'expand[]': 'customer' }) }
+	);
+	return auditSubscriptionFromRaw(subscription);
 }
