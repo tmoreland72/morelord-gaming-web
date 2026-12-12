@@ -83,7 +83,7 @@
 					<a
 						class="button"
 						href={callToAction.label === 'Create your free account'
-							? resolve(`/login?returnTo=${encodeURIComponent(`/tools/${data.product.slug}`)}`)
+							? resolve(`/signup?returnTo=${encodeURIComponent(`/tools/${data.product.slug}`)}`)
 							: resolve('/pricing')}>{callToAction.label}</a
 					>
 				{/if}

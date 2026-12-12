@@ -276,7 +276,7 @@ for (const product of productLandings) {
 		await expect(signup).toBeVisible();
 		await expect(signup).toHaveAttribute(
 			'href',
-			`/login?returnTo=${encodeURIComponent(product.path)}`
+			`/signup?returnTo=${encodeURIComponent(product.path)}`
 		);
 		await expect(page.getByRole('link', { name: 'Unlock premium features' })).toHaveCount(0);
 		await expect(page.getByText('paste this manifest URL')).toHaveCount(0);

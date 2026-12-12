@@ -145,7 +145,7 @@ describe('productCallToAction', () => {
 			})
 		).toEqual({
 			label: 'Create your free account',
-			href: '/login?returnTo=%2Ftools%2Fmorelord-journeys'
+			href: '/signup?returnTo=%2Ftools%2Fmorelord-journeys'
 		});
 	});
 

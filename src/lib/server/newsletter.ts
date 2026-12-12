@@ -290,6 +290,8 @@ export type NewsletterEmailWrapOptions = {
 	previewText?: string | null;
 	issueTitle?: string | null;
 	topic?: NewsletterIssueTopic | null;
+	/** Replaces the broadcast unsubscribe footer (transactional account emails). */
+	transactionalFooterHtml?: string | null;
 };
 
 export function buildNewsletterEmailHtml(input: {
@@ -297,12 +299,14 @@ export function buildNewsletterEmailHtml(input: {
 	previewText?: string | null;
 	issueTitle?: string | null;
 	topic?: NewsletterIssueTopic | null;
+	transactionalFooterHtml?: string | null;
 }): string {
 	const bodyHtml = renderNewsletterEmailMarkdown(input.bodyMarkdown);
 	return wrapNewsletterEmailHtml(bodyHtml, {
 		previewText: input.previewText,
 		issueTitle: input.issueTitle,
-		topic: input.topic
+		topic: input.topic,
+		transactionalFooterHtml: input.transactionalFooterHtml
 	});
 }
 
@@ -353,6 +357,12 @@ export function wrapNewsletterEmailHtml(
 		)
 		.join('');
 
+	const transactionalFooter = options.transactionalFooterHtml?.trim();
+	const subscriptionFooter = transactionalFooter
+		? transactionalFooter
+		: `<p style="${footerMutedStyle}text-align:center;">You are receiving this because you subscribed to Morelord Gaming newsletter updates.</p>
+						<p style="${footerMutedStyle}margin:10px 0 0;text-align:center;"><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="${EMAIL_LINK_STYLE}">Manage preferences or unsubscribe</a></p>`;
+
 	return `${preview}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;padding:0;background-color:${EMAIL_SURFACE_BG};width:100%;">
 	<tr>
 		<td align="center" style="padding:0;background-color:${EMAIL_SURFACE_BG};">
@@ -372,8 +382,7 @@ export function wrapNewsletterEmailHtml(
 					<td style="padding:20px 0 8px;background-color:${EMAIL_SURFACE_BG};">
 						<div style="height:1px;background:#e5e7eb;margin:0 0 18px;"></div>
 						<p style="margin:0 0 12px;text-align:center;">${footerLinks}</p>
-						<p style="${footerMutedStyle}text-align:center;">You are receiving this because you subscribed to Morelord Gaming newsletter updates.</p>
-						<p style="${footerMutedStyle}margin:10px 0 0;text-align:center;"><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="${EMAIL_LINK_STYLE}">Manage preferences or unsubscribe</a></p>
+						${subscriptionFooter}
 					</td>
 				</tr>
 			</table>

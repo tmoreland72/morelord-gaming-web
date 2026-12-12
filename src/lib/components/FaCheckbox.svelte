@@ -8,12 +8,14 @@
 		checked = $bindable(false),
 		controlled = false,
 		disabled = false,
+		name,
 		onchange,
 		children
 	}: {
 		checked?: boolean;
 		controlled?: boolean;
 		disabled?: boolean;
+		name?: string;
 		onchange?: (event: Event & { currentTarget: HTMLInputElement }) => void;
 		children: Snippet;
 	} = $props();
@@ -29,7 +31,15 @@
 </script>
 
 <label class="fa-checkbox" class:fa-checkbox-disabled={disabled}>
-	<input type="checkbox" class="fa-checkbox-native" {checked} {disabled} onchange={handleChange} />
+	<input
+		type="checkbox"
+		class="fa-checkbox-native"
+		{checked}
+		{disabled}
+		{name}
+		value="on"
+		onchange={handleChange}
+	/>
 	<span class="fa-checkbox-icon" aria-hidden="true">
 		<FontAwesomeIcon {icon} fixedWidth />
 	</span>
