@@ -120,6 +120,107 @@ const EMAIL_CODE_STYLE =
 	'font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:0.92em;color:#111827;background:#f3f4f6;padding:0.1em 0.35em;border-radius:4px;';
 const EMAIL_DIVIDER_STYLE = 'height:1px;background:#e5e7eb;margin:18px 0 0;';
 const EMAIL_SURFACE_BG = '#ffffff';
+const EMAIL_YOUTUBE_CTA_BRONZE = '#9a6700';
+
+/** Parses a watch, youtu.be, or Shorts URL and returns the 11-character video id. */
+export function extractYouTubeVideoId(url: string): string | null {
+	try {
+		const parsed = new URL(url.trim());
+		const host = parsed.hostname.replace(/^www\./, '');
+		if (host === 'youtu.be') {
+			const id = parsed.pathname.replace(/^\//, '').split('/')[0];
+			return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+		}
+		if (host === 'youtube.com' || host === 'm.youtube.com') {
+			if (parsed.pathname === '/watch') {
+				const id = parsed.searchParams.get('v');
+				return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+			}
+			const shorts = /^\/shorts\/([a-zA-Z0-9_-]{11})/.exec(parsed.pathname);
+			if (shorts) return shorts[1];
+		}
+	} catch {
+		return null;
+	}
+	return null;
+}
+
+export function youTubeWatchUrl(videoId: string): string {
+	return `https://www.youtube.com/watch?v=${videoId}`;
+}
+
+export type StandaloneYouTubeLink = {
+	videoId: string;
+	watchUrl: string;
+	title?: string;
+};
+
+/** Detects content that is only a bare YouTube URL or a single markdown link to YouTube. */
+export function parseStandaloneYouTubeMarkdown(content: string): StandaloneYouTubeLink | null {
+	const trimmed = content.trim();
+	if (!trimmed) return null;
+
+	const markdownLink = /^\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)$/.exec(trimmed);
+	if (markdownLink) {
+		const videoId = extractYouTubeVideoId(markdownLink[2]);
+		if (!videoId) return null;
+		const label = markdownLink[1].trim();
+		return {
+			videoId,
+			watchUrl: youTubeWatchUrl(videoId),
+			...(label ? { title: label } : {})
+		};
+	}
+
+	if (/^https?:\/\/\S+$/.test(trimmed)) {
+		const videoId = extractYouTubeVideoId(trimmed);
+		if (!videoId) return null;
+		return { videoId, watchUrl: youTubeWatchUrl(videoId) };
+	}
+
+	return null;
+}
+
+function buildYouTubeEmailCard(link: StandaloneYouTubeLink): string {
+	const thumb = `https://img.youtube.com/vi/${link.videoId}/hqdefault.jpg`;
+	const heading = link.title?.trim() || 'Watch on YouTube';
+	const watchUrl = escapeHtml(link.watchUrl);
+	return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;border:1px solid #e5e7eb;border-collapse:separate;">
+	<tr>
+		<td style="padding:0;line-height:0;font-size:0;background:#f3f4f6;">
+			<a href="${watchUrl}" style="text-decoration:none;border:0;">
+				<img src="${thumb}" width="536" alt="" style="display:block;width:100%;max-width:100%;height:auto;border:0;line-height:100%;outline:none;text-decoration:none;" />
+			</a>
+		</td>
+	</tr>
+	<tr>
+		<td style="padding:14px 16px;background:#f9fafb;border-top:1px solid #e5e7eb;font-family:${EMAIL_FONT_STACK};">
+			<p style="margin:0 0 8px;font-size:16px;line-height:1.4;font-weight:700;color:#111827;">${escapeHtml(heading)}</p>
+			<p style="margin:0;font-size:15px;line-height:1.5;">
+				<a href="${watchUrl}" style="color:${EMAIL_YOUTUBE_CTA_BRONZE};text-decoration:none;font-weight:800;font-family:${EMAIL_FONT_STACK};">&#9654; Watch on YouTube</a>
+			</p>
+		</td>
+	</tr>
+</table>`;
+}
+
+function buildYouTubeWebEmbed(link: StandaloneYouTubeLink): string {
+	const embedUrl = `https://www.youtube-nocookie.com/embed/${link.videoId}`;
+	const iframeTitle = escapeHtml(link.title?.trim() || 'YouTube video');
+	const caption = link.title?.trim()
+		? `<figcaption class="newsletter-youtube__caption">${escapeHtml(link.title.trim())}</figcaption>`
+		: '';
+	return `<figure class="newsletter-youtube">
+	<div class="newsletter-youtube__frame">
+		<iframe src="${embedUrl}" title="${iframeTitle}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+	</div>
+	${caption}
+</figure>`;
+}
+
+function renderYouTubeStandalone(link: StandaloneYouTubeLink, email: boolean): string {
+	return email ? buildYouTubeEmailCard(link) : buildYouTubeWebEmbed(link);
+}
 
 function inlineMarkdown(text: string): string {
 	return inlineMarkdownWithOptions(text, { email: false });
@@ -163,10 +264,17 @@ function newsletterEmailTopicBadge(topic: NewsletterIssueTopic | null | undefine
 	return topicLabel(topic).toUpperCase();
 }
 
-/** Safe Markdown subset for newsletter bodies (web + email). Raw HTML in source is escaped. */
-export function renderNewsletterMarkdown(value: string | null | undefined): string {
+type NewsletterMarkdownRenderOptions = {
+	email: boolean;
+};
+
+function renderNewsletterMarkdownBlocks(
+	value: string | null | undefined,
+	options: NewsletterMarkdownRenderOptions
+): string {
 	if (!value?.trim()) return '';
 
+	const inline = options.email ? inlineMarkdownEmail : inlineMarkdown;
 	const normalized = value.replace(/\r\n/g, '\n').trim();
 	const blocks = normalized.split(/\n{2,}/);
 	const parts: string[] = [];
@@ -176,55 +284,18 @@ export function renderNewsletterMarkdown(value: string | null | undefined): stri
 		const nonEmpty = lines.filter((line) => line.trim().length > 0);
 		if (nonEmpty.length === 0) continue;
 
-		const heading = nonEmpty[0].match(/^(#{1,3})\s+(.+)$/);
-		if (heading && nonEmpty.length === 1) {
-			const level = heading[1].length;
-			const tag = level === 1 ? 'h2' : level === 2 ? 'h3' : 'h4';
-			parts.push(`<${tag}>${inlineMarkdown(heading[2])}</${tag}>`);
-			continue;
+		if (nonEmpty.length === 1) {
+			const standaloneYoutube = parseStandaloneYouTubeMarkdown(nonEmpty[0]);
+			if (standaloneYoutube) {
+				parts.push(renderYouTubeStandalone(standaloneYoutube, options.email));
+				continue;
+			}
 		}
 
-		if (nonEmpty.every((line) => /^[-*]\s+/.test(line))) {
-			parts.push(
-				`<ul>${nonEmpty
-					.map((line) => `<li>${inlineMarkdown(line.replace(/^[-*]\s+/, ''))}</li>`)
-					.join('')}</ul>`
-			);
-			continue;
-		}
-
-		if (nonEmpty.every((line) => /^\d+\.\s+/.test(line))) {
-			parts.push(
-				`<ol>${nonEmpty
-					.map((line) => `<li>${inlineMarkdown(line.replace(/^\d+\.\s+/, ''))}</li>`)
-					.join('')}</ol>`
-			);
-			continue;
-		}
-
-		parts.push(`<p>${inlineMarkdown(nonEmpty.join(' '))}</p>`);
-	}
-
-	return parts.join('\n');
-}
-
-/** Markdown subset with Gmail-safe inline styles for email bodies. */
-export function renderNewsletterEmailMarkdown(value: string | null | undefined): string {
-	if (!value?.trim()) return '';
-
-	const normalized = value.replace(/\r\n/g, '\n').trim();
-	const blocks = normalized.split(/\n{2,}/);
-	const parts: string[] = [];
-
-	for (const block of blocks) {
-		const lines = block.split('\n').map((line) => line.trimEnd());
-		const nonEmpty = lines.filter((line) => line.trim().length > 0);
-		if (nonEmpty.length === 0) continue;
-
-		if (nonEmpty.every((line) => /^>\s?/.test(line))) {
+		if (options.email && nonEmpty.every((line) => /^>\s?/.test(line))) {
 			parts.push(
 				`<blockquote style="margin:0 0 18px;padding:14px 16px;border-left:3px solid #b45309;background:#f9fafb;border-radius:0 8px 8px 0;color:#374151;font-family:${EMAIL_FONT_STACK};font-size:15px;line-height:1.65;">${nonEmpty
-					.map((line) => inlineMarkdownEmail(line.replace(/^>\s?/, '')))
+					.map((line) => inline(line.replace(/^>\s?/, '')))
 					.join('<br />')}</blockquote>`
 			);
 			continue;
@@ -233,57 +304,98 @@ export function renderNewsletterEmailMarkdown(value: string | null | undefined):
 		const heading = nonEmpty[0].match(/^(#{1,3})\s+(.+)$/);
 		if (heading && nonEmpty.length === 1) {
 			const level = heading[1].length;
-			if (level === 1) {
-				parts.push(
-					`<h2 style="margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid #e5e7eb;font-family:${EMAIL_FONT_STACK};font-size:24px;line-height:1.35;font-weight:800;color:#111827;">${inlineMarkdownEmail(heading[2])}</h2>`
-				);
-			} else if (level === 2) {
-				parts.push(
-					`<h3 style="margin:24px 0 10px;font-family:${EMAIL_FONT_STACK};font-size:20px;line-height:1.4;font-weight:800;color:#111827;">${inlineMarkdownEmail(heading[2])}</h3>`
-				);
+			if (options.email) {
+				if (level === 1) {
+					parts.push(
+						`<h2 style="margin:28px 0 12px;padding:0 0 10px;border-bottom:1px solid #e5e7eb;font-family:${EMAIL_FONT_STACK};font-size:24px;line-height:1.35;font-weight:800;color:#111827;">${inline(heading[2])}</h2>`
+					);
+				} else if (level === 2) {
+					parts.push(
+						`<h3 style="margin:24px 0 10px;font-family:${EMAIL_FONT_STACK};font-size:20px;line-height:1.4;font-weight:800;color:#111827;">${inline(heading[2])}</h3>`
+					);
+				} else {
+					parts.push(
+						`<h4 style="margin:20px 0 8px;font-family:${EMAIL_FONT_STACK};font-size:17px;line-height:1.45;font-weight:700;color:#111827;">${inline(heading[2])}</h4>`
+					);
+				}
 			} else {
-				parts.push(
-					`<h4 style="margin:20px 0 8px;font-family:${EMAIL_FONT_STACK};font-size:17px;line-height:1.45;font-weight:700;color:#111827;">${inlineMarkdownEmail(heading[2])}</h4>`
-				);
+				const tag = level === 1 ? 'h2' : level === 2 ? 'h3' : 'h4';
+				parts.push(`<${tag}>${inline(heading[2])}</${tag}>`);
 			}
 			continue;
 		}
 
 		if (nonEmpty.every((line) => /^[-*]\s+/.test(line))) {
-			parts.push(
-				`<ul style="margin:0 0 16px;padding:0 0 0 22px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#1f2937;">${nonEmpty
-					.map(
-						(line) =>
-							`<li style="margin:0 0 10px;color:#1f2937;">${inlineMarkdownEmail(line.replace(/^[-*]\s+/, ''))}</li>`
-					)
-					.join('')}</ul>`
-			);
+			const itemBodies = nonEmpty.map((line) => line.replace(/^[-*]\s+/, ''));
+			const itemParts = itemBodies.map((body) => {
+				const yt = parseStandaloneYouTubeMarkdown(body);
+				if (yt) return renderYouTubeStandalone(yt, options.email);
+				const liInner = inline(body);
+				return options.email
+					? `<li style="margin:0 0 10px;color:#1f2937;">${liInner}</li>`
+					: `<li>${liInner}</li>`;
+			});
+			if (itemBodies.every((body) => parseStandaloneYouTubeMarkdown(body))) {
+				parts.push(itemParts.join('\n'));
+			} else {
+				parts.push(
+					options.email
+						? `<ul style="margin:0 0 16px;padding:0 0 0 22px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#1f2937;">${itemParts.join('')}</ul>`
+						: `<ul>${itemParts.join('')}</ul>`
+				);
+			}
 			continue;
 		}
 
 		if (nonEmpty.every((line) => /^\d+\.\s+/.test(line))) {
-			parts.push(
-				`<ol style="margin:0 0 16px;padding:0 0 0 24px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#1f2937;">${nonEmpty
-					.map(
-						(line) =>
-							`<li style="margin:0 0 10px;color:#1f2937;">${inlineMarkdownEmail(line.replace(/^\d+\.\s+/, ''))}</li>`
-					)
-					.join('')}</ol>`
-			);
+			const itemBodies = nonEmpty.map((line) => line.replace(/^\d+\.\s+/, ''));
+			const itemParts = itemBodies.map((body) => {
+				const yt = parseStandaloneYouTubeMarkdown(body);
+				if (yt) return renderYouTubeStandalone(yt, options.email);
+				const liInner = inline(body);
+				return options.email
+					? `<li style="margin:0 0 10px;color:#1f2937;">${liInner}</li>`
+					: `<li>${liInner}</li>`;
+			});
+			if (itemBodies.every((body) => parseStandaloneYouTubeMarkdown(body))) {
+				parts.push(itemParts.join('\n'));
+			} else {
+				parts.push(
+					options.email
+						? `<ol style="margin:0 0 16px;padding:0 0 0 24px;font-family:${EMAIL_FONT_STACK};font-size:16px;line-height:1.65;color:#1f2937;">${itemParts.join('')}</ol>`
+						: `<ol>${itemParts.join('')}</ol>`
+				);
+			}
 			continue;
 		}
 
-		if (nonEmpty.length === 1 && /^(-{3,}|\*{3,}|_{3,})$/.test(nonEmpty[0].trim())) {
+		if (
+			options.email &&
+			nonEmpty.length === 1 &&
+			/^(-{3,}|\*{3,}|_{3,})$/.test(nonEmpty[0].trim())
+		) {
 			parts.push('<hr style="border:0;border-top:1px solid #e5e7eb;margin:28px 0;" />');
 			continue;
 		}
 
 		parts.push(
-			`<p style="${EMAIL_BODY_TEXT_STYLE}">${inlineMarkdownEmail(nonEmpty.join(' '))}</p>`
+			options.email
+				? `<p style="${EMAIL_BODY_TEXT_STYLE}">${inline(nonEmpty.join(' '))}</p>`
+				: `<p>${inline(nonEmpty.join(' '))}</p>`
 		);
 	}
 
 	return parts.join('\n');
+}
+
+/** Safe Markdown subset for newsletter bodies (web + email). Raw HTML in source is escaped. */
+export function renderNewsletterMarkdown(value: string | null | undefined): string {
+	return renderNewsletterMarkdownBlocks(value, { email: false });
+}
+
+/** Markdown subset with Gmail-safe inline styles for email bodies. */
+export function renderNewsletterEmailMarkdown(value: string | null | undefined): string {
+	return renderNewsletterMarkdownBlocks(value, { email: true });
 }
 
 export type NewsletterEmailWrapOptions = {
