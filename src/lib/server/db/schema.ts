@@ -298,3 +298,20 @@ export const rateLimitEvents = sqliteTable('rate_limit_events', {
 	key: text('key').notNull(),
 	createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull()
 });
+
+export const newsletters = sqliteTable('newsletters', {
+	id: text('id').primaryKey(),
+	slug: text('slug').notNull().unique(),
+	title: text('title').notNull(),
+	subject: text('subject').notNull(),
+	previewText: text('preview_text'),
+	topic: text('topic', { enum: ['adventures', 'tools', 'shop', 'all'] }).notNull(),
+	bodyMarkdown: text('body_markdown').notNull(),
+	status: text('status', { enum: ['draft', 'published'] })
+		.notNull()
+		.default('draft'),
+	publishedAt: integer('published_at', { mode: 'timestamp_ms' }),
+	resendBroadcastId: text('resend_broadcast_id'),
+	broadcastSentAt: integer('broadcast_sent_at', { mode: 'timestamp_ms' }),
+	...timestamps
+});

@@ -61,6 +61,7 @@
 			<h3>Resources</h3>
 			<a href="/docs">Documentation</a>
 			<a href="/releases">Product updates</a>
+			<a href="/newsletter">Newsletter</a>
 			<a href="/account">Customer account</a>
 		</div>
 		<div>
