@@ -6,7 +6,13 @@
 	const menu = [
 		{ label: 'Overview', links: [{ href: '/admin', label: 'Overview' }] },
 		{ label: 'Products', links: [{ href: '/admin/products', label: 'Products' }] },
-		{ label: 'Newsletters', links: [{ href: '/admin/newsletters', label: 'Newsletters' }] },
+		{
+			label: 'Newsletters',
+			links: [
+				{ href: '/admin/newsletters', label: 'Issues' },
+				{ href: '/admin/newsletters/subscribers', label: 'Subscribers' }
+			]
+		},
 		{
 			label: 'Finance',
 			links: [
@@ -32,9 +38,16 @@
 		},
 		{ label: 'Docs', links: [{ href: '/admin/docs', label: 'Docs' }] }
 	] as const;
-	function active(href: string) {
-		return (
-			page.url.pathname === href || (href !== '/admin' && page.url.pathname.startsWith(`${href}/`))
+	function active(href: string, groupLinks: readonly { href: string }[]) {
+		const pathname = page.url.pathname;
+		if (pathname === href) return true;
+		if (href === '/admin' || !pathname.startsWith(`${href}/`)) return false;
+		return !groupLinks.some(
+			(link) =>
+				link.href !== href &&
+				link.href.length > href.length &&
+				link.href.startsWith(`${href}/`) &&
+				(pathname === link.href || pathname.startsWith(`${link.href}/`))
 		);
 	}
 </script>
@@ -45,20 +58,21 @@
 			{#if group.links.length === 1}
 				<a
 					href={resolve(group.links[0].href)}
-					class:active={active(group.links[0].href)}
-					aria-current={active(group.links[0].href) ? 'page' : undefined}>{group.label}</a
+					class:active={active(group.links[0].href, group.links)}
+					aria-current={active(group.links[0].href, group.links) ? 'page' : undefined}
+					>{group.label}</a
 				>
 			{:else}
 				<details>
-					<summary class:active={group.links.some((link) => active(link.href))}
+					<summary class:active={group.links.some((link) => active(link.href, group.links))}
 						>{group.label}</summary
 					>
 					<div class="admin-submenu">
 						{#each group.links as link (link.href)}
 							<a
 								href={resolve(link.href)}
-								class:active={active(link.href)}
-								aria-current={active(link.href) ? 'page' : undefined}
+								class:active={active(link.href, group.links)}
+								aria-current={active(link.href, group.links) ? 'page' : undefined}
 								onclick={(event) => {
 									event.currentTarget.closest('details')?.removeAttribute('open');
 								}}>{link.label}</a

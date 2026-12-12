@@ -55,20 +55,21 @@ describe('renderNewsletterEmailMarkdown', () => {
 			`## Section\n\nHello **world** and [Docs](https://example.com).\n\n- first\n- second`
 		);
 		expect(html).toContain('<h3 style=');
-		expect(html).toContain('color:#f0d28a');
+		expect(html).toContain('color:#111827');
 		expect(html).toContain('<p style=');
 		expect(html).toContain('line-height:1.65');
+		expect(html).toContain('color:#1f2937');
 		expect(html).toContain('<ul style=');
 		expect(html).toContain('<li style=');
-		expect(html).toContain('style="color:#e5b857;text-decoration:underline;"');
+		expect(html).toContain('style="color:#9a6700;text-decoration:underline;"');
 		expect(html).toContain('<strong style=');
 	});
 });
 
 describe('wrapNewsletterEmailHtml', () => {
-	it('includes hero image, topic badge, issue title, inline footer links, and unsubscribe placeholder', () => {
+	it('includes hero image, topic badge, issue title, site footer links, and Resend preferences link', () => {
 		const html = wrapNewsletterEmailHtml(
-			'<p style="margin:0;font-size:16px;color:#eae0d0;">Hi</p>',
+			'<p style="margin:0 0 16px;font-size:16px;color:#1f2937;">Hi</p>',
 			{
 				issueTitle: 'March Tools Update',
 				topic: 'tools'
@@ -76,23 +77,35 @@ describe('wrapNewsletterEmailHtml', () => {
 		);
 
 		expect(html).toContain('{{{RESEND_UNSUBSCRIBE_URL}}}');
+		expect(html).toContain('Manage preferences or unsubscribe');
+		expect(html).not.toContain('Manage your subscription');
+		expect(html).not.toContain('>Unsubscribe</a>');
+		expect(html).not.toContain('href="https://morelordgaming.com/newsletter"');
 		expect(html).toContain(`<img src="${NEWSLETTER_EMAIL_HERO_URL}"`);
 		expect(html).not.toMatch(/<img[^>]+\.svg/i);
 		expect(html).toContain('alt="Morelord Gaming"');
 		expect(html).toContain('MORELORD TOOLS');
 		expect(html).toContain('March Tools Update');
 		expect(html).toContain('<table role="presentation"');
+		expect(html).toContain('background-color:#ffffff');
+		expect(html).not.toContain('background-color:#0e0b09');
+		expect(html).not.toContain('background-color:#1b1511');
+		expect(html).not.toContain('border:1px solid #e4e4e7');
+		expect(html).not.toContain('border:1px solid #3b2e22');
+		expect(html).toContain('background:#fef3c7');
+		expect(html).toContain('color:#111827');
+		expect(html).toContain('background:#e5e7eb');
 		expect(html).toContain('https://morelordgaming.com/tools');
 		expect(html).toContain('https://www.youtube.com/@MorelordGaming');
 	});
 
-	it('styles footer and body links in warm gold', () => {
+	it('styles footer and body links in warm bronze on white', () => {
 		const html = buildNewsletterEmailHtml({
 			bodyMarkdown: 'Read [the docs](https://morelordgaming.com/docs).',
 			issueTitle: 'Issue',
 			topic: 'adventures'
 		});
-		expect(html).toContain('style="color:#e5b857;text-decoration:underline;"');
+		expect(html).toContain('style="color:#9a6700;text-decoration:underline;"');
 		expect(html).not.toMatch(/<a href="https:\/\/morelordgaming.com\/docs"(?! style=)/);
 	});
 });
@@ -217,7 +230,8 @@ describe('createResendBroadcast', () => {
 		expect(html).toContain('MORELORD TOOLS');
 		expect(html).toContain('March Tools update');
 		expect(html).toContain('<h3 style=');
-		expect(html).toContain('color:#e5b857;text-decoration:underline;');
+		expect(html).toContain('color:#9a6700;text-decoration:underline;');
+		expect(html).toContain('background-color:#ffffff');
 	});
 
 	it('omits topic_id for all-audience issues', async () => {
