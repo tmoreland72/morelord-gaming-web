@@ -159,7 +159,9 @@ export const actions: Actions = {
 					to,
 					subject: issue.subject,
 					previewText: issue.previewText,
-					bodyMarkdown: issue.bodyMarkdown
+					bodyMarkdown: issue.bodyMarkdown,
+					issueTitle: issue.title,
+					topic: issue.topic
 				},
 				config
 			);

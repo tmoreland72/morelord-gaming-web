@@ -6,9 +6,12 @@ import {
 	DEFAULT_RESEND_TOPIC_SHOP_ID,
 	DEFAULT_RESEND_TOPIC_TOOLS_ID,
 	ResendApiError,
+	NEWSLETTER_EMAIL_HERO_URL,
+	buildNewsletterEmailHtml,
 	buildTopicSubscriptions,
 	createResendBroadcast,
 	parseNewsletterSubscribeBody,
+	renderNewsletterEmailMarkdown,
 	renderNewsletterMarkdown,
 	subscribeToNewsletter,
 	type ResendConfig,
@@ -46,9 +49,51 @@ describe('renderNewsletterMarkdown', () => {
 	});
 });
 
+describe('renderNewsletterEmailMarkdown', () => {
+	it('inlines typography on body elements for Gmail', () => {
+		const html = renderNewsletterEmailMarkdown(
+			`## Section\n\nHello **world** and [Docs](https://example.com).\n\n- first\n- second`
+		);
+		expect(html).toContain('<h3 style=');
+		expect(html).toContain('color:#f0d28a');
+		expect(html).toContain('<p style=');
+		expect(html).toContain('line-height:1.65');
+		expect(html).toContain('<ul style=');
+		expect(html).toContain('<li style=');
+		expect(html).toContain('style="color:#e5b857;text-decoration:underline;"');
+		expect(html).toContain('<strong style=');
+	});
+});
+
 describe('wrapNewsletterEmailHtml', () => {
-	it('includes the Resend unsubscribe placeholder', () => {
-		expect(wrapNewsletterEmailHtml('<p>Hi</p>')).toContain('{{{RESEND_UNSUBSCRIBE_URL}}}');
+	it('includes hero image, topic badge, issue title, inline footer links, and unsubscribe placeholder', () => {
+		const html = wrapNewsletterEmailHtml(
+			'<p style="margin:0;font-size:16px;color:#eae0d0;">Hi</p>',
+			{
+				issueTitle: 'March Tools Update',
+				topic: 'tools'
+			}
+		);
+
+		expect(html).toContain('{{{RESEND_UNSUBSCRIBE_URL}}}');
+		expect(html).toContain(`<img src="${NEWSLETTER_EMAIL_HERO_URL}"`);
+		expect(html).not.toMatch(/<img[^>]+\.svg/i);
+		expect(html).toContain('alt="Morelord Gaming"');
+		expect(html).toContain('MORELORD TOOLS');
+		expect(html).toContain('March Tools Update');
+		expect(html).toContain('<table role="presentation"');
+		expect(html).toContain('https://morelordgaming.com/tools');
+		expect(html).toContain('https://www.youtube.com/@MorelordGaming');
+	});
+
+	it('styles footer and body links in warm gold', () => {
+		const html = buildNewsletterEmailHtml({
+			bodyMarkdown: 'Read [the docs](https://morelordgaming.com/docs).',
+			issueTitle: 'Issue',
+			topic: 'adventures'
+		});
+		expect(html).toContain('style="color:#e5b857;text-decoration:underline;"');
+		expect(html).not.toMatch(/<a href="https:\/\/morelordgaming.com\/docs"(?! style=)/);
 	});
 });
 
@@ -120,9 +165,13 @@ describe('subscribeToNewsletter', () => {
 			return jsonResponse(200, { id: 'ok' });
 		});
 
-		const result = await subscribeToNewsletter({ email: 'reader@example.com', topics: ['adventures'] }, config, {
-			fetchFn
-		});
+		const result = await subscribeToNewsletter(
+			{ email: 'reader@example.com', topics: ['adventures'] },
+			config,
+			{
+				fetchFn
+			}
+		);
 
 		expect(result.contactId).toBe('ok');
 		expect(calls.some((call) => call.method === 'PATCH' && call.url.includes('/topics'))).toBe(
@@ -162,8 +211,13 @@ describe('createResendBroadcast', () => {
 
 		expect(capturedBody.segment_id).toBe(DEFAULT_RESEND_NEWSLETTER_SEGMENT_ID);
 		expect(capturedBody.topic_id).toBe(DEFAULT_RESEND_TOPIC_TOOLS_ID);
-		expect(String(capturedBody.html)).toContain('{{{RESEND_UNSUBSCRIBE_URL}}}');
-		expect(String(capturedBody.html)).toContain('<h3>Hello</h3>');
+		const html = String(capturedBody.html);
+		expect(html).toContain('{{{RESEND_UNSUBSCRIBE_URL}}}');
+		expect(html).toContain(NEWSLETTER_EMAIL_HERO_URL);
+		expect(html).toContain('MORELORD TOOLS');
+		expect(html).toContain('March Tools update');
+		expect(html).toContain('<h3 style=');
+		expect(html).toContain('color:#e5b857;text-decoration:underline;');
 	});
 
 	it('omits topic_id for all-audience issues', async () => {
