@@ -675,3 +675,21 @@ The shared `ui.numberControl` also accepts `layout: 'stacked'` for a labeled num
 ### Compact catalog variant selectors (version 0.10.1)
 
 The shared item catalog gives item-name links the available row width. Where a consumer offers equipment variants, the compact selector aligns to the right edge of the item cell. Reward selection continues to use the same shared item rows without adding equipment-variant controls.
+
+## Creature source origins (development preview)
+
+This section describes unreleased development behavior. Upcoming creature catalogs retain every eligible Actor from the selected sources, including same-name world and compendium copies. **World** identifies a native world Actor; **Server** identifies a compendium entry. Each copy retains its own UUID and CR. World Actors do not silently replace selected server entries. Configure Sources and the module's source selections continue to apply.
+
+The shared monster-card component accepts `showOrigin: true` (default: false). It shows World or Server beside source details, or on a compact card even when `showDetails: false`. Existing consumers keep their current presentation by default. For module integrations using the matching development version of Core:
+
+```js
+import {createMonsterCard} from '/modules/morelord-core/scripts/ui/monster-card.js';
+const card = createMonsterCard({
+  name: 'Urban Ranger',
+  uuid: 'Actor.local-copy',
+  sourceLabel: 'Dungeons of Drakkenheim',
+  cr: 3
+}, {showOrigin: true});
+```
+
+Core's `actorSourceOrigin` helper in `scripts/ui/actor-identity.js` supplies the same storage label for custom creature rows. Actor names, original source-book metadata, and saved UUIDs remain unchanged.
