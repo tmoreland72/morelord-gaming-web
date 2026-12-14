@@ -96,7 +96,7 @@ The tools are listed alphabetically by title, ignoring capitalization and a lead
 
 ## Requirements
 
-- Foundry Virtual Tabletop 13 or later, within the installed manifest's supported range. The reviewed manifest records 14.371 as verified; this guide does not establish additional version testing.
+- New Morelord releases require Foundry Virtual Tabletop 14 or later. Previously published packages retain the compatibility bounds declared in their manifests. The reviewed Foundry 14 build is 14.371; this guide does not establish additional version testing.
 - socketlib version 1.1.3 or later.
 - Permission to configure the world as a GM.
 - A Morelord Gaming account for account linking. Locations, reporting preferences, and troubleshooting do not require an account connection.
