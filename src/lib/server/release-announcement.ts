@@ -24,6 +24,7 @@ const categoryLabels = {
 function discordReleaseTitle(release: ReleaseAnnouncement): string {
 	const releaseLabel = `${release.productName} ${release.version}`;
 	const title = release.title.trim();
+	if (title.replace(/^v/i, '') === release.version) return releaseLabel.slice(0, 256);
 	const beginsWithReleaseLabel = title
 		.toLocaleLowerCase()
 		.startsWith(releaseLabel.toLocaleLowerCase());

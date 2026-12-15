@@ -46,6 +46,19 @@ describe('Discord release announcements', () => {
 		expect(message.embeds[0].title).toBe('Morelord Encounters 0.1.7');
 	});
 
+	it.each(['0.11.0', 'v0.11.0', ' V0.11.0 '])(
+		'uses the product and version once for a version-only title: %s',
+		(title) => {
+			const message = buildDiscordReleaseMessage({
+				...release,
+				productName: 'Morelord Core',
+				version: '0.11.0',
+				title
+			});
+			expect(message.embeds[0].title).toBe('Morelord Core 0.11.0');
+		}
+	);
+
 	it('requests a response and returns the Discord message ID', async () => {
 		const fetcher = vi.fn<typeof fetch>().mockResolvedValue(
 			new Response(JSON.stringify({ id: 'discord-message-id' }), {
