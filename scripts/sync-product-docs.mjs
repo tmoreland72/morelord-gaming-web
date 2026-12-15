@@ -63,7 +63,7 @@ function configuredMarkdown(markdown, product, document) {
 		slug: document.slug,
 		product: product.slug,
 		audience: document.audience,
-		version: document.version,
+		version: frontmatterValue(markdown, 'version') ?? document.version,
 		foundry: document.foundry,
 		order: document.order
 	};
@@ -109,6 +109,13 @@ function bundledDocumentPath(product, document) {
 	return join(projectRoot, 'scripts', 'bundled-product-docs', product.slug, document.source);
 }
 
+export function copyBundledDocumentIfMissing(bundled, target) {
+	if (existsSync(target)) return;
+	if (!existsSync(bundled)) throw new Error(`Bundled document not found: ${bundled}`);
+	mkdirSync(dirname(target), { recursive: true });
+	cpSync(bundled, target);
+}
+
 export { configuredMarkdown, stripFrontmatter };
 
 const isCli =
@@ -126,14 +133,8 @@ if (isCli) for (const product of registry.products) {
 	for (const document of product.documents ?? []) {
 		if (!document.bundled) continue;
 		const bundled = bundledDocumentPath(product, document);
-		if (!existsSync(bundled)) {
-			throw new Error(
-				`Bundled document not found for ${product.slug}: ${relative(projectRoot, bundled)}`
-			);
-		}
 		const target = resolve(docsSource, document.source);
-		mkdirSync(dirname(target), { recursive: true });
-		cpSync(bundled, target);
+		copyBundledDocumentIfMissing(bundled, target);
 	}
 
 	const configuredDocuments = new Map(
