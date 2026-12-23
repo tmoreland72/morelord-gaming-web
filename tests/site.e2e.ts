@@ -61,7 +61,7 @@ test('home page and footer link to the configured Discord server', async ({ page
 	await expect(discord).toHaveAttribute('rel', 'external noreferrer');
 });
 
-test('footer social icons link to Discord, Etsy, and Facebook', async ({ page }) => {
+test('footer social icons link to Discord, Etsy, Facebook, and Pinterest', async ({ page }) => {
 	await page.goto('/');
 	const social = page.getByRole('contentinfo').getByRole('navigation', { name: 'Social media' });
 	const links = [
@@ -70,10 +70,14 @@ test('footer social icons link to Discord, Etsy, and Facebook', async ({ page })
 		{
 			name: 'Follow us on Facebook',
 			href: 'https://www.facebook.com/profile.php?id=61595274225719'
+		},
+		{
+			name: 'Morelord Gaming on Pinterest',
+			href: 'https://www.pinterest.com/morelordgaming/'
 		}
 	];
 
-	await expect(social.getByRole('link')).toHaveCount(3);
+	await expect(social.getByRole('link')).toHaveCount(4);
 	for (const link of links) {
 		const anchor = social.getByRole('link', { name: link.name });
 		await expect(anchor).toHaveAttribute('href', link.href);
@@ -85,6 +89,9 @@ test('footer social icons link to Discord, Etsy, and Facebook', async ({ page })
 	await expect(social.getByRole('link', { name: /X|Instagram/ })).toHaveCount(0);
 	await expect(page.getByRole('contentinfo').getByText('Shop on Etsy')).toHaveCount(0);
 	await expect(page.getByRole('contentinfo').getByText('Follow us on Facebook')).toHaveCount(0);
+	await expect(page.getByRole('contentinfo').getByText('Morelord Gaming on Pinterest')).toHaveCount(
+		0
+	);
 	await expect(page.getByRole('contentinfo').getByText('Join our Discord')).toHaveCount(0);
 });
 
